@@ -107,15 +107,16 @@ prime tower off, then turn it on for the print in either of these ways:
 
 - Tick **Notower** in [OpenCreator Send](https://github.com/FlashForge-C5-Modding-Group/opencreator-send)
   and set the grams.
-- Add a line `; poop=2` to the G-code, for example in the slicer's start
-  G-code. The number is grams per tool change; without one it's 2 g.
+- Add a line `; poop=0.05` to the G-code, for example in the slicer's start
+  G-code. The number is grams per tool change; without one it's 0.05 g.
 
 After every tool change in the print, the new tool goes to the bucket at
 300 mm/s (20 000 mm/s² acceleration), heats to its print temperature, purges
-that much filament at 10 mm³/s, retracts 1 mm and goes back to the print. The
-weight becomes a length with the filament density
-from the slicer (PLA's 1.24 g/cm³ if it has none). 2 g of PLA takes about
-2 min 40 s per tool change.
+that much filament at 10 mm³/s, retracts 1 mm, moves 5 mm straight out of the
+bucket along X so it doesn't clip a docked toolhead, and goes back to the
+print. The weight becomes a length with the filament density
+from the slicer (PLA's 1.24 g/cm³ if it has none). 0.05 g of PLA, the default,
+takes about 4 s per tool change.
 
 The tool changes during print start (priming, purge lines, picking up the first
 tool) don't purge, nor does a tool change by hand while paused. The bucket is
