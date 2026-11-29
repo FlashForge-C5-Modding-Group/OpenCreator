@@ -18,7 +18,7 @@ Other details that help:
 - `driver.sh` is started by stock's rootfs, which is read-only while the printer runs, so mods can't change that. A FlashForge update can ship a new rootfs (squashfs); one that drops the `driver.sh` call is unlikely, but then OpenCreator boots the old way through `app_startup.sh`.
 - `driver.sh` and `firmwareExe` are written to a temporary file first and renamed into place, so a power loss never leaves half a file.
 - A boot lock makes sure OpenCreator starts once, whichever of `driver.sh` and `app_startup.sh` gets there first.
-- Klipper and the rest only start once Wi-Fi has an address (or after 15 s), so SSH is there when you need it.
+- Klipper and the rest start straight away, with or without Wi-Fi; only setting the clock from the network waits for it.
 
 ## Boot order
 
@@ -47,7 +47,7 @@ flowchart TD
 | a control-board update is pending | stock updates the boards first |
 | `firmwareExe` is an older OpenCreator one without the boot lock | it would start OpenCreator twice |
 
-Before starting Klipper and the rest, `firmwareExe` waits until Wi-Fi has an address, at most 15 s. Without one it starts anyway, and keeps trying Wi-Fi in the background.
+`firmwareExe` starts Wi-Fi and then Klipper and the rest straight away; it doesn't wait for a network. The clock is restored from the last saved time at once and set from the network whenever that answers, and Wi-Fi keeps being retried in the background.
 
 ## Recovery stick
 
