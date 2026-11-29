@@ -112,7 +112,23 @@ All take `UNIT=ACE_1` (your unit's name).
 | `AFC_ACE_FLASH [FILE=<file>]` | Flash ACE 2 Pro firmware; without `FILE` it lists the firmware you've uploaded. See below. |
 
 The normal AFC commands work too: `TOOL_LOAD LANE=lane1`, `TOOL_UNLOAD`,
-`LANE_UNLOAD LANE=lane1` (eject), `SET_MATERIAL`, `SET_COLOR`.
+`LANE_UNLOAD LANE=lane1` (eject), `SET_MATERIAL`, `SET_COLOR`, and
+`SET_FILAMENT_INFO LANE=lane1 VENDOR="Polymaker" NAME="PolyTerra PLA"` for the
+brand and filament name.
+
+## NFC spool tags
+
+When you put a spool with an NFC tag into the ACE, the lane fills in by itself:
+material, colour, temperatures and brand. The ACE's firmware reads the tag;
+the stock firmware only reads Anycubic's tags, while
+[OpenCubic](https://github.com/Jupsi/OpenCubic) also reads Bambu Lab, Elegoo,
+TigerTag, OpenSpool and OpenPrintTag (flash it with `AFC_ACE_FLASH`, below).
+The tag often only passes the reader once the ACE turns the spool, so it can
+take up to about 20 seconds after you insert it. The brand comes from the
+tag's SKU (Anycubic and Bambu Lab so far); for other tags, or spools without
+one, set it with `SET_FILAMENT_INFO`. A temperature the tag gets wrong is
+ignored, and the lane loads at its material's usual temperature instead.
+`AFC_ACE_RFID_RESCAN UNIT=ACE_1 LANE=<lane>` reads a lane's tag again.
 
 ## Flashing ACE 2 Pro firmware
 
