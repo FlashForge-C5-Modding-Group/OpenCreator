@@ -55,7 +55,8 @@ flowchart TD
 3. If flow calibration or purge is enabled, prepare each used tool in turn:
    select it, establish its nozzle Z reference, heat it to its material
    temperature, run the selected flow and/or purge operation, cool it for
-   docking, and release it.
+   docking, and release it. A used tool whose filament was put in by hand,
+   without a load, is purged by the load amount (80 mm) even when both are off.
 4. Wait for every used tool to reach its preheat (re-applied, since docking
    after priming may have left it cooler). Then clear the old mesh. When bed leveling is enabled, create an adaptive mesh.
    Otherwise, load the saved default mesh if one exists.
