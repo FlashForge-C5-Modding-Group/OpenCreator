@@ -118,11 +118,22 @@ running on a Raspberry Pi or similar microcomputer that has several times the po
     Pinned to 4 ports, `C5_BUZZER` can optionally fall back to sending the beep over the network
     instead of going silent; see `network_host` in `[creator5_remote_beeper]`.
 
+### Known Working SBCs
+| Company | SBC | Port | Caviats |
+| --- | --- | --- | --- |
+| Raspberry Pi | RPI Zero 2w | Micro-USB Power | Needs to be overclocked by 200 MHZ |
+| Raspberry Pi | RPI 4b | USB-C Power | Must have a power blocker and OTG to get full performance | 
+| Raspberry Pi | RPI 5 | USB-C Power | Same as Pi 4 |
+| Mellow | Fly Pi Lite v2.1 | Right USB-A | Must use [FlyBian](https://github.com/0dysseusRex/fly-bian) and is slowest out of the bunch |
+| OrangePi | OPI Zero 2w | ??? | Unofficial support, should work out of the box | 
+| OrangePi | OPI Zero 3w | ??? | Unofficial support, comes with fixes |
+| Radxa | RPI Zero 3w | ??? | Unofficial support, comes with fixes |
+
 ## Installation
 
 ### On the printer
 
-1. Make sure the printer is on FlashForge firmware 1.9.9, then plug in the
+1. Make sure the printer is on any FlashForge firmware, then plug in the
    [OpenCreator Installer](installer.md) media as outlined on the [installation page](installation-and-safety.md)
 2. Click to use "Tunneled", and choose whether to install the GrumpyScreen touchscreen
 3. Wait for installation to finish. The printer needs internet: it installs Entware, LoopScript
