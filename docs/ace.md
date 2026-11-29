@@ -109,9 +109,37 @@ All take `UNIT=ACE_1` (your unit's name).
 | `AFC_ACE_STUCK_SPOOL_DETECTION ENABLE=0\|1 [STUCK_TIME=<s>]` | Turn tangle detection on or off until the next restart. |
 | `AFC_ACE_SET_MATERIAL SLOT=<n> NAME=<text>` | Store a material name in a slot (ACE 2). |
 | `AFC_ACE_BUFFER_STATE` | Each slot's buffer and filament sensors, for troubleshooting. |
+| `AFC_ACE_FLASH [FILE=<file>]` | Flash ACE 2 Pro firmware; without `FILE` it lists the firmware you've uploaded. See below. |
 
 The normal AFC commands work too: `TOOL_LOAD LANE=lane1`, `TOOL_UNLOAD`,
 `LANE_UNLOAD LANE=lane1` (eject), `SET_MATERIAL`, `SET_COLOR`.
+
+## Flashing ACE 2 Pro firmware
+
+You can flash an ACE 2 Pro from the printer with a firmware file you supply,
+for example AFC's `AFC_ACE2PRO.bin` (RFID passthrough and 140 mm/s feeds) or
+Anycubic's stock image to go back. A Kobra S1 `.swu` update package works too:
+the updater takes the ACE firmware out of it.
+
+1. Run `AFC_ACE_FLASH UNIT=ACE_1`. It creates an `ace_firmware` folder next to
+   `printer.cfg`; upload your `.bin` or `.swu` into it from Fluidd or Mainsail.
+   Running it again lists what's there.
+2. Optional: `AFC_ACE_FLASH UNIT=ACE_1 FILE=AFC_ACE2PRO.bin DRY_RUN=1` reads the
+   unit's current version and checks the file without writing anything.
+3. `AFC_ACE_FLASH UNIT=ACE_1 FILE=AFC_ACE2PRO.bin` flashes it. It takes about a
+   minute, with progress in the console. AFC lets go of the ACE meanwhile, so
+   don't print or restart Klipper.
+4. When the console says so, switch the ACE off, then on again. It only runs
+   the new firmware after a power cycle. AFC reconnects by itself once it's
+   back; the `ACE device info` line in the AFC log shows the version it runs
+   (`AFCACE2PRO` for AFC's build, `V1.1.31` for stock).
+
+It won't run during a print or a pause. It skips a flash when the unit already
+reports the `VERSION=` you give (default `1.0.0`); add `FORCE=1` to flash
+anyway, for example after an interrupted flash. An interrupted flash leaves the
+ACE in its loader, from which it can be flashed again: power cycle it and run
+the same command with `FORCE=1`. If AFC never found the unit, give its port
+with `PORT=/dev/ttyACM0`. Keep a copy of the stock firmware before you start.
 
 ## The ACE's temperature and humidity
 
