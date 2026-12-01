@@ -27,6 +27,10 @@ and can be changed.
 
 </div>
 
+!!! tip "Beta 1"
+    OpenCreator CFW is in public beta. [What's new in Beta 1](beta-1.md), and
+    the one thing to do after updating.
+
 Running a Raspberry Pi or another SBC? [OpenCreator for SBC](rpi-klipper.md)
 runs the same stack there, with the printer's boards tunnelled over USB. Want to
 stay close to stock? [OpenCreator Legacy](opencreator-legacy.md) works around
@@ -109,10 +113,10 @@ FlashForge's software instead of replacing it.
 
 </div>
 
-!!! warning "Development software"
-    Don't treat any full custom firmware from us as complete. What you've seen
-    from reviews, videos, or anything related outside of this wiki
-    may be out of date, different, or not working. 
+!!! warning "Beta software"
+    OpenCreator CFW is a beta: expect the odd bug, and know how to go back to
+    stock. What you've seen in reviews, videos or anywhere outside this wiki
+    may be out of date or different.
 
 Not sure which one? [Is OpenCreator CFW for you?](is-cfw-for-you.md) walks
 through what you gain and what you give up. The [feature list](cfwfeatures.md)

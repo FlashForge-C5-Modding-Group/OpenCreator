@@ -1,10 +1,10 @@
 # Installation and safety
 
-OpenCreator CFW is in public alpha. Download the
+OpenCreator CFW is in public beta ([what's new in Beta 1](beta-1.md)). Download the
 [latest release on GitHub](https://github.com/FlashForge-C5-Modding-Group/OpenCreator/releases/latest).
 
-!!! warning "Alpha"
-    This is an alpha. Expect bugs, keep a backup, and know how to go back to stock.
+!!! warning "Beta"
+    This is a beta. Expect the odd bug, keep a backup, and know how to go back to stock.
     Report problems on the [Discord](https://discord.gg/RsdkqDtfww).
 
 CFW is installed with the [OpenCreator Installer](installer.md), a touchscreen app

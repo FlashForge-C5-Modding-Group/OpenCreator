@@ -1,7 +1,7 @@
 # Is OpenCreator CFW for you?
 
 OpenCreator CFW replaces FlashForge's software on the Creator 5 and Creator 5 Pro with Kalico, Moonraker
-and a web UI. It's in public alpha, so it suits some people more than others.
+and a web UI. It's in public beta, so it suits some people more than others.
 
 ## You'll like CFW if you
 

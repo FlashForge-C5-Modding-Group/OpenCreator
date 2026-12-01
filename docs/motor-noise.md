@@ -8,6 +8,13 @@ description: How OpenCreator makes the Creator 5's X and Y motors quieter, step 
     This is in testing on the Kalico `phase-stepping` branch and needs its
     mainboard firmware. It isn't in a release yet.
 
+!!! danger "After updating: recalibrate VFA"
+    This version changes how the mainboard corrects the motors. Motor
+    corrections saved before it (`ripple_<n>` in `printer.cfg`) **don't work
+    with it and are switched off** until you calibrate again. Run **VFA**
+    (`VFA_MOTORS`, or **Calibrate now** in the dialog), about 5 minutes. Until then the
+    printer shows a red warning and a dialog at every start.
+
 The Creator 5's mainboard drives the X, Y and Z motors itself, through
 FlashForge's MCLib motor control (see
 [VFA compensation](vfa-compensation.md)). OpenCreator changes two things in
@@ -47,59 +54,69 @@ once-per-step wobble is at 49 Hz, at 20 mm/s at 99 Hz. That is most of the
 hum you hear at printing speeds.
 
 Ripple correction adds a small opposite current to each motor at those
-multiples, timed to the motor's position. The right current depends on the
-speed: for the once-per-step wobble it shrinks as the speed nears the motor's
-resonance, flips over, and grows again above it. So each multiple has a table
-of corrections at five speeds, and the mainboard picks the value for the
-current speed from the step rate. Just above the fastest and below the
-slowest calibrated speed the correction fades out, as nothing was measured
-there.
+multiples, timed to the motor's position. What the motor needs is the same at
+every speed, but the mainboard's current control lags behind what it's told,
+more so the faster the ripple. So the mainboard works out that lag from its own
+settings and sends each correction ahead of it, by the right amount for the
+current speed. A correction measured at slow speed then holds at fast speed:
+each multiple has up to six calibrated points, and past the fastest one the
+last value carries on instead of fading out. That covers travel speeds up to
+about 560 mm/s of belt travel, where the mainboard's high-speed mode takes over.
 
 It is calibrated per motor, and per direction of travel, with the toolhead
 accelerometer.
 
 ### Calibrating
 
-Dock all the toolheads, then send:
+Run **VFA** from Calibrations in Fluidd or on the touchscreen, or send
+`VFA_MOTORS` in the console. It homes, docks the tool on the toolhead if there
+is one, picks up the first tool (the weight it prints with), parks in the
+middle, calibrates
+X and then Y, and ends with `SAVE_CONFIG`. Add `AXIS=X` or `AXIS=Y` for one
+motor, or `SAVE=0` to leave saving for later. Underneath it runs
+`MCLIB_RIPPLE_CALIBRATE STEPPER=stepper_x` (and `stepper_y`).
+
+For each motor it moves along the diagonal that turns only that motor, at five
+speeds from 8 to 120 mm/s, and calibrates the 1, 2, 4, 6 and 8 times
+ripples together. It takes about two and a half minutes a motor. Each speed
+prints the vibration before and after, in nm:
 
 ```
-RIPPLE_CALIBRATE
+stepper_x at 15 mm/s motor (nm): h2 fwd 2002.7 -> 63.0, rev 2063.6 -> 73.6; h4 fwd 2186.9 -> 162.7, rev 1321.3 -> 248.1; ...
 ```
 
-It homes, picks up the first tool and parks in the middle. Then, for each
-motor, it moves along the diagonal that turns only that motor and measures the
-vibration at each multiple. It takes about 10 minutes a motor and ends with
-`SAVE_CONFIG`. Add `AXIS=X` or `AXIS=Y` to do one motor, or `SAVE=0` to leave
-saving for later.
-
-Each speed it tries prints the vibration before and after:
-
-```
-stepper_x harmonic 4 at 297 Hz (60 mm/s motor): forward 565 -> 33, reverse 567 -> 13 mm/s^2
-```
-
-Run it again after changing motors or belts.
+Run it again after changing motors or belts. Corrections saved before this
+version (`ripple_<n>` in `printer.cfg`) are ignored, because they had the lag
+inside them; the new ones are saved as `vfa_<n>`. While a motor has only old
+ones, Klipper lists a warning, and every start shows a red console error and a
+**RECALIBRATE VFA NOW** dialog with a red **Calibrate now** button.
 
 ### How it finds the correction
 
-At one speed, the vibration's strength at a multiple is a simple curve
-(a quadratic) in the correction's size and timing. Measuring it with no
-change and with three small test corrections fixes that curve, and the best
-correction is at its bottom. One more move checks it, and it is only kept if
-the vibration went down. It does this twice, the second time with smaller
-test corrections. Both directions are measured on the same out-and-back move.
+Each multiple shakes the toolhead at its own frequency, so one move measures
+all of them. At each speed it measures with the corrections as they are, then
+with two small test corrections on every multiple at once; the vibration
+changes in proportion, which gives the correction that cancels each one. Two
+more moves refine them together, and a correction is only kept if it takes off
+at least 20%. Both directions are measured on the same out-and-back move, and
+each speed starts from the last one's corrections.
+
+Then it checks the mainboard's lag: if any were left over, each multiple's
+corrections would turn steadily with speed. It finds the delay that makes them
+agree best and saves it with them (`vfa_delay`). Last, the new corrections are
+measured against the old ones at the same speeds, and only kept if they leave
+at least 10% less vibration.
 
 `MCLIB_RIPPLE_MEASURE STEPPER=stepper_x SPEED=30` shows the vibration at each
 multiple at one speed, and `MCLIB_SET_RIPPLE STEPPER=stepper_x` shows the
-saved tables.
+saved corrections and delay.
 
 ### With VFA compensation
 
-[VFA compensation](vfa-compensation.md) also corrects the 1, 2 and 4 times
-ripples, but tuned near the frame's resonance, so mostly at higher speeds.
-The mainboard hands over by speed: where a ripple table covers the motor's
-current speed, it replaces the VFA value for that ripple; outside the table
-VFA takes over again, blended in between. Keep both calibrated.
+[VFA compensation](vfa-compensation.md) corrects the 1, 2 and 4 times
+ripples with one value each. On the mainboard both are now one correction: a
+ripple with a calibrated table uses the table at every speed, and one without
+uses its VFA value as before.
 
 ### Fans during calibration
 
@@ -108,7 +125,49 @@ them to settle before measuring, like input shaper and VFA calibration do.
 Otherwise they speed up as the mainboard warms during the test, and their
 changing vibration throws the measurements off.
 
-## Measured
+## Measured: lag-compensated correction
+
+Creator 5 Pro, toolhead accelerometer, board fans held at 50%. Vibration at the
+2, 4, 6 and 8 times ripples, above their noise, both directions added, in nm.
+Before is the earlier ripple correction (tables that faded out past their
+points) with VFA; after is the new correction, calibrated once at 8 to
+120 mm/s. 150 mm/s is past the fastest calibrated speed.
+
+| Motor speed | X before | X after | Y before | Y after |
+|---|---|---|---|---|
+| 15 mm/s | 3600 | 454 | 2384 | 164 |
+| 30 mm/s | 1115 | 1656 | 781 | 959 |
+| 60 mm/s | 299 | 86 | 343 | 265 |
+| 120 mm/s | 90 | 125 | 59 | 62 |
+| 150 mm/s | 0 | 23 | 8 | 0 |
+| **All speeds** | **5103** | **2344** | **3575** | **1449** |
+
+Overall the motors' own ripple is down 54% on X and 59% on Y. 30 mm/s puts the
+2x ripple at 74 Hz, inside the frame's 55–80 Hz resonance, where the same move
+repeated reads 178 to 642 nm with the correction and about 3000 nm without it.
+So single readings there vary several times over; the 30 mm/s row is that
+scatter, not the correction getting worse. Calibration takes about two and a
+half minutes a motor instead of about ten.
+
+Against the stock damping alone, measured with its speed sweep
+(diagonal moves at 20–300 mm/s print speed, mm/s², the average in each speed
+range), both in the same session:
+
+| Motor | Ripple | 20–40 mm/s | 40–80 | 80–130 | 130–200 | 200–300 |
+|---|---|---|---|---|---|---|
+| X | 1x | 48 → 32 | 177 → 82 | 80 → 61 | 112 → 98 | 178 → 151 |
+| X | 2x | 413 → 108 | 106 → 46 | 67 → 54 | 174 → 120 | |
+| X | 4x | 168 → 52 | 68 → 32 | 146 → 47 | | |
+| Y | 1x | 36 → 36 | 107 → 96 | 126 → 78 | 152 → 108 | 186 → 195 |
+| Y | 2x | 277 → 52 | 183 → 135 | 268 → 167 | 140 → 92 | |
+| Y | 4x | 154 → 59 | 208 → 135 | 128 → 53 | | |
+
+All three ripples together: 54% less on X and 42% less on Y. Above 120 mm/s of
+motor speed (about 85 mm/s print speed on these diagonal moves) nothing was
+calibrated, so those columns are the held corrections. Blank cells are above
+what the accelerometer can measure.
+
+## Measured: step interpolation and the first ripple correction
 
 Creator 5 Pro, toolhead accelerometer, board fans held at 50% throughout. The
 new firmware (step interpolation plus calibrated ripple correction) is the

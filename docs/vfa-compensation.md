@@ -11,10 +11,10 @@ toolhead enough to show on the print.
 
 The Creator 5's mainboard drives its motors through FlashForge's MCLib motor
 library, which can cancel these ripples. It adds a small opposite ripple to
-each motor's current. Three ripples are corrected per motor: once, twice and
-four times per motor cycle (`td1`, `td2` and `td4`). Each has an amplitude
-and two phases, one per direction of travel. Calibration measures those
-numbers with the toolhead's accelerometer.
+each motor's current. The stock firmware corrects three ripples per motor:
+once, twice and four times per motor cycle (`td1`, `td2` and `td4`), each
+with an amplitude and two phases, one per direction of travel. Calibration
+measures those numbers with the toolhead's accelerometer.
 
 ## On the stock firmware
 
@@ -55,115 +55,66 @@ times in a row.
 ## On OpenCreator
 
 Run **VFA** from the touchscreen or Fluidd's *Calibrations* group, or send
-`VFA_COMPENSATION` in the console. **VFA + Graphs** (`VFA_COMPENSATION_GRAPH`)
-does the same and draws graphs too (see below). Both are loud, and take a
-while. Add `AXIS=X` or `AXIS=Y` to redo just one motor; the other keeps its
-values.
+`VFA_MOTORS` in the console. It's loud and takes about 5 minutes. Add `AXIS=X`
+or `AXIS=Y` to redo just one motor, or `SAVE=0` to leave saving for later.
 
-1. **Safety checks.** It refuses during a print, and unless all four heads are
-   docked.
-2. **Homes, and picks up T0.** The head carries the accelerometer, and
-   calibrating with a tool on matches the weight it prints with. Then
-   `G1 Z100` and `G1 X130 Y130`, as on stock.
-3. **Finds each motor's real resonance.** With compensation off, the head
-   makes test moves from 20 to 300 mm/s, each about 8% faster than the last,
-   then finer steps around the three strongest high points (a narrow peak can
-   fall between two speeds). Where the main ripple peaks gives the motor's
-   resonances: clear peaks, inside the swept speeds and at least 1.5 times the
-   typical level. With no clear peak it uses the configured frequency (200 Hz
-   unless saved) and says so.
-4. **Picks the best resonance.** With two strong ones, it calibrates at each,
-   sweeps the speeds again with each result in both directions, and keeps
-   whichever leaves less vibration. The strongest peak isn't always best, because the best setting
-   depends on the speed it's tuned at. On one C5, the X motor tuned at its
-   stronger 84 Hz resonance left 3 to 5 times more vibration from 30 to
-   120 mm/s than tuned at its 285 Hz one.
-5. **Searches each ripple** the same way stock does, with three differences:
-    - Each measurement uses the whole steady-speed part of the move, found from
-      the move's own timing, so there's less noise in every number it finds.
-    - The two directions' amplitudes are combined into the one that gives the
-      least vibration over both, not the larger of the two.
-    - The result is measured again as it will run and compared with no
-      compensation. A ripple that isn't at least 5% better is left off
-      (amplitude 0) rather than saved.
-6. **Puts things back.** The printer's own acceleration settings are restored.
-   If calibration stops with an error, the motors go back to their saved
-   values instead of being left half-calibrated.
-7. **Saves.** `SAVE_CONFIG` writes the values and the measured frequencies to
-   `printer.cfg` and restarts Klipper. With `SAVE=0` nothing is written, but the
-   new values are still used until Klipper restarts.
+1. **Safety check.** It refuses during a print.
+2. **Homes and docks.** A tool on the toolhead is docked first, so it also
+   runs from the recalibrate dialog with nobody at the printer. It stops only
+   if a tool is missing from its dock.
+3. **Picks up T0** (the weight it prints with) and parks at `Z100`,
+   `X130 Y130`, as stock does.
+4. **Calibrates each motor's own ripple** with the accelerometer, X then Y:
+   the 1, 2, 4, 6 and 8 times per motor cycle ripples together, in both
+   directions, at five speeds from 8 to 120 mm/s, about two and a half minutes
+   a motor. The new correction is measured against the old one and only kept
+   if it leaves at least 10% less vibration. How it works and what it measured:
+   [Quieter motors](motor-noise.md#ripple-correction).
+5. **Saves.** `SAVE_CONFIG` writes the corrections to `printer.cfg` and
+   restarts Klipper.
 
-Every print start runs `STEPPER_RESONANCE_DAMP_ENABLE`. On OpenCreator that
-restores the calibrated values (`MCLIB_APPLY_CALIBRATION`), not fixed numbers.
+Run it if you see VFA lines on your prints, and again after changing motors or
+re-tensioning belts.
 
-A CSV of every measurement is written to
-`/tmp/stepper_x_search_calibrate-<time>.csv` (and `stepper_y`), for anyone who
-wants the raw numbers.
+### The stock damping calibration
 
-### Graphs
-
-**VFA + Graphs** runs the same calibration, and measures the speeds again with
-compensation on. With two resonances it reuses the winner's check sweep, so
-there's nothing extra to measure. It draws one picture per motor to `config/vfa/`
-(`vfa_stepper_x.png`, `vfa_stepper_y.png`), which you can open from Fluidd's or
-Mainsail's config files.
-
-- **Top chart:** how hard the toolhead shakes at each print speed, for each of
-  the three ripples. Dotted lines are before compensation and solid lines
-  after, so lower is better. Peaks are speeds where a ripple matches the
-  frame's resonance, and a marker shows the speed each ripple was tuned at.
-  A line that stops early is a ripple too fast there for the accelerometer to
-  measure (over about 700 Hz): the 4x above about 100 mm/s and the 2x above
-  about 200 mm/s. The 1x ripple, the one that matters at fast wall speeds, is
-  shown up to 300 mm/s.
-- **Bottom chart:** each ripple at its worst speed, before and after, with how
-  much less it shakes. A ripple that was left off because it didn't help is
-  labelled as such.
-
-It takes longer than **VFA** by one more sweep for each motor with only one
-resonance.
-
-### When to run it
-
-Run it if you see VFA lines on your prints, and again after changing or
-re-tensioning belts, since that moves the resonance.
+`STEPPER_RESONANCE_FACTORY_CALIBRATE` (what the stock VFA button sends) still
+calibrates the stock values (`td1`, `td2`, `td4`), with OpenCreator's fixes:
+it measures each motor's real resonance instead of assuming 200 Hz, uses the
+whole steady-speed part of each test move, picks one amplitude for the least
+vibration over both directions, leaves off a ripple that isn't 5% better, and
+puts the acceleration back. Those values only act on ripples the VFA
+correction has no table for, so it's no longer in the menus.
 
 ## During a print
 
 Calibration only finds the numbers. The cancelling happens on the mainboard,
 inside each motor's own control:
 
-- **At print start**, `STEPPER_RESONANCE_DAMP_ENABLE` sends each motor's saved
-  values to the mainboard: for each ripple (1x, 2x, 4x), an amplitude and two
-  phases, one per direction. The same values are also sent when Klipper starts.
+- **At Klipper start** each motor's corrections go to the mainboard. Print
+  start (`STEPPER_RESONANCE_DAMP_ENABLE`) restores the stock damping values,
+  and print end or cancel (`STEPPER_RESONANCE_DAMP_DISABLE`) turns those off;
+  the VFA correction stays on.
 - **While the motor turns**, the mainboard adjusts the motor's current about
   20,000 times a second. On top of the normal current it adds a small extra
-  current that rises and falls with the motor's position: once, twice and four
-  times per motor cycle, timed with the phase for the direction it's turning,
-  so it pushes against each ripple as it happens. It follows the motor's actual
-  position, so it works at any speed and through speed changes, with nothing
-  for Klipper to calculate per move. Prints aren't slowed down at all.
+  current that rises and falls with the motor's position, one per ripple, with
+  the value calibrated for the current speed and direction, sent ahead of the
+  lag of the motor's current control. A ripple with no calibrated table uses
+  its stock damping value. It follows the motor's actual position, so it works
+  through speed changes, with nothing for Klipper to calculate per move.
 - **At high speed**, the mainboard switches a motor to a separate high-speed
-  control mode, which doesn't add the compensation. That happens at about
-  510 mm/s of belt travel: roughly 360 to 510 mm/s of toolhead speed, depending
-  on the direction of travel. Walls at 300 mm/s are always compensated.
-- **At print end, or when a print is cancelled**, `STEPPER_RESONANCE_DAMP_DISABLE`
-  turns it off. The next print start turns it back on.
-- **With ripple correction**, a ripple that has a
-  [ripple correction](motor-noise.md#ripple-correction) table (2x and 4x after
-  `RIPPLE_CALIBRATE`) uses the table at the speeds it was calibrated for, and
-  VFA above and below them.
+  control mode, which doesn't add the correction. That happens at about
+  560 mm/s of belt travel: roughly 390 to 560 mm/s of toolhead speed, depending
+  on the direction of travel. Walls at 300 mm/s are always corrected.
 
 ## Side by side
 
 | | Stock | OpenCreator |
 |---|---|---|
-| Resonance frequency | Fixed 200 Hz | Measured for each motor; with two, the one that calibrates better. 200 Hz if no clear peak |
-| Data per measurement | About 0.6 s from the middle of each move | The whole steady-speed part of each move |
-| One amplitude for both directions | The larger of the two | The one with the least vibration over both |
-| Checked against no compensation | No | Yes: a ripple that isn't 5% better is left off |
+| Ripples corrected | 1x, 2x, 4x per motor cycle | 1x, 2x, 4x, 6x, 8x |
+| Values | One amplitude and a phase per direction for each | Amplitude and phase per direction at each calibrated speed |
+| Current control lag | Not accounted for, so a value only fits the speed it was tuned at | Compensated, so the correction holds at every speed |
+| Checked against the old values | No | Yes: kept only if 10% better |
 | Saved | No (lasts until restart) | Yes, unless `SAVE=0` |
-| What prints use | The factory values from `printer.cfg`, once restarted | The calibrated values, restored at every print start |
-| Acceleration afterwards | Left at 5000 mm/s² | Restored |
-| Accelerometer failure | Crashes | Stops with a clear error, motors on saved values |
-| Graphs | No | **VFA + Graphs** |
+| Tools | Must be docked by hand | Docks a tool on the toolhead itself |
+| Accelerometer failure | Crashes | Stops with a clear error |

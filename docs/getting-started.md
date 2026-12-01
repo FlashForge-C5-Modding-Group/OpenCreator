@@ -4,7 +4,8 @@ OpenCreator has two paths. [Legacy](opencreator-legacy.md) keeps the mostly
 stock FlashForge control stack and adds selected modifications.
 [OpenCreator CFW](opencreator-cfw.md) replaces more of that stack with
 community-maintained Klipper and printer-side components. CFW is in public
-alpha: download the [latest release](https://github.com/FlashForge-C5-Modding-Group/OpenCreator/releases/latest) and see
+beta: see [what's new in Beta 1](beta-1.md), download the
+[latest release](https://github.com/FlashForge-C5-Modding-Group/OpenCreator/releases/latest) and read
 [Installation and safety](installation-and-safety.md).
 
 If you want to improve a stock printer today, start with the
@@ -17,7 +18,7 @@ and [Architecture](architecture.md). The printer configuration lives in
 MCU code live in `kalico`. The detailed toolchanger development notes are
 in `CREATOR5_TOOLCHANGER.md` inside the configuration tree.
 
-Join our [Discord](https://discord.gg/RsdkqDtfww) for support and to report problems with the alpha.
+Join our [Discord](https://discord.gg/RsdkqDtfww) for support and to report problems with the beta.
 
 ## Before installing on a printer
 

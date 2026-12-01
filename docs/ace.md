@@ -10,11 +10,21 @@ ACE slot feeds its own head: slot 1 feeds T0, slot 2 feeds T1, and so on. The
 heads' filament switches, about 450 mm before the gears, are where a feed
 stops.
 
-Everything below lives in `printer.ace.cfg` next to `printer.cfg`. Change it in
-Fluidd or Mainsail and restart Klipper (`FIRMWARE_RESTART`) to apply.
+## Turning it on
 
-!!! note
-    The ACE support described here is on the `ace-upstream` Kalico branch.
+OpenCreator ships a config for each unit, off by default. In Fluidd or
+Mainsail, open `printer.cfg`, uncomment the line for your ACE near the top and
+restart Klipper (`FIRMWARE_RESTART`):
+
+```ini
+#[include ace/ace-pro.cfg]       # ACE Pro
+[include ace/ace-2-pro.cfg]      # ACE 2 Pro
+```
+
+The settings are in `ace/ace-pro.cfg` or `ace/ace-2-pro.cfg` (and the shared
+macros in `ace/ace-macros.cfg`), set up for one ACE with slot 1 feeding T0 to
+slot 4 feeding T3; everything below is in there. Change it in Fluidd or
+Mainsail and restart Klipper to apply. Updates keep the values you change.
 
 ## What happens with filament
 
@@ -115,6 +125,47 @@ The normal AFC commands work too: `TOOL_LOAD LANE=lane1`, `TOOL_UNLOAD`,
 `LANE_UNLOAD LANE=lane1` (eject), `SET_MATERIAL`, `SET_COLOR`, and
 `SET_FILAMENT_INFO LANE=lane1 VENDOR="Polymaker" NAME="PolyTerra PLA"` for the
 brand and filament name.
+
+## Multiplexing
+
+!!! note "Testing"
+    Multiplexing works in the code but has had little printing yet. Report how
+    it goes on the [Discord](https://discord.gg/RsdkqDtfww).
+
+With a multiplexing adapter, several ACE slots (from one or more ACEs) feed the
+same head. A tool change between two slots of one head swaps the filament
+instead of the head: the head goes to the purge bucket (Z never goes down), the
+old filament is pulled out and wound back past the adapter, the new one is fed
+in and the flush is purged into the bucket, then the print carries on.
+
+Turn it on per unit with `multiplex: True`, and list in `heads` which head
+(0–3) each of its four slots feeds, `-` for an unused slot:
+
+```ini
+# Slots 1-2 into T0's head, slot 3 into T1's, slot 4 unused
+[AFC_ACE2 ACE_1]
+serial_port: auto
+ace_index: 1
+mode: direct
+multiplex: True
+heads: 0, 0, 1, -
+```
+
+The unit makes the lanes and hubs for those slots. Each head keeps its own
+number for its first slot, and every other slot counts up from T4, so one ACE
+with all four slots into T0's head gives T0, T4, T5 and T6. In the slicer, each
+slot is a filament by its T number; pass the flush with
+`T[next_extruder] PURGE_LENGTH=[flush_length]` in the change-filament G-code.
+Measure each path through the adapter with `AFC_ACE_CALIBRATE`.
+
+| Option (ACE unit) | Default | What it does |
+| --- | --- | --- |
+| `multiplex` | False | Swap filament between slots of one head and give every slot its own tool number. |
+| `heads` | | The head each slot feeds, `-` for unused. |
+| `multiplex_park_distance` | 100 | mm past the head's switch an unloaded slot waits; must reach past the adapter's merge point. |
+| `multiplex_purge_length` | toolchanger's | Flush in mm when the tool change gives no `PURGE_LENGTH`. |
+
+Kalico's `docs/Creator5_ACE_Multiplex.md` has every step and option.
 
 ## NFC spool tags
 
