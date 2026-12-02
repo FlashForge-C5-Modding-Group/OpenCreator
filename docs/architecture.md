@@ -1,3 +1,7 @@
+---
+description: How the FlashForge Creator 5 and 5 Pro work inside, including MCLib, the motor control library on the GD32H737 mainboard that drives the X, Y and Z motors, and OpenCreator's open-source replacement for it.
+---
+
 # Architecture
 
 The full custom firmware effort has layers <small>*(like an onion!)*</small> The printer's Linux host runs
@@ -45,6 +49,24 @@ See [MCU development and verification](mcu-development.md) for pin assignments.
 
 
 ## MCLib and motor control
+
+**MCLib** is the motor control library of the FlashForge Creator 5 and
+Creator 5 Pro: the part of the mainboard firmware (`mainBoardGD`, a
+GigaDevice GD32H737) that drives the X, Y and Z motors as closed-loop
+steppers with field-oriented control (FOC). FlashForge doesn't document it,
+and GigaDevice publishes nothing on it either. This section, and the pages
+it links to, describe how it works and how OpenCreator's open-source
+replacement differs.
+
+On top of what the stock library does, OpenCreator's MCLib adds:
+
+- **VFA correction per motor**: tables for the 1, 2, 4, 6 and 8 times per
+  motor cycle ripples, sent ahead of the current loop's lag, calibrated with
+  the accelerometer at the speeds where each motor vibrates most. See
+  [VFA compensation](vfa-compensation.md).
+- **Quieter motion**: step interpolation, current feedforward and adjustable
+  current loop bandwidth. See [Quieter motors](motor-noise.md).
+- **Stall and slip detection** from the observer's angle error (below).
 
 The X, Y and Z motors are not driven by stepper driver chips. The GD32
 mainboard drives each motor's two windings directly from its timer channels,
