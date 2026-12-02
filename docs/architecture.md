@@ -68,6 +68,24 @@ On top of what the stock library does, OpenCreator's MCLib adds:
   current loop bandwidth. See [Quieter motors](motor-noise.md).
 - **Stall and slip detection** from the observer's angle error (below).
 
+### The mainboard chip
+
+From GigaDevice's *GD32H737xx Datasheet* (Rev 2.1), for the `GD32H737VGT6`
+on the mainboard:
+
+| | |
+| --- | --- |
+| Core | Arm Cortex-M7, up to 600 MHz |
+| Memory | 1024 KB flash, 1024 KB SRAM |
+| Package | LQFP100, 78 GPIO |
+| Motor PWM | X on TIMER3 (16-bit general timer), Y on TIMER7 (16-bit advanced timer, the one meant for motor control PWM), Z on TIMER1 (32-bit general timer) |
+| Current sensing | The two 14-bit ADCs (4 MSPS), ADC0 and ADC1, read by injected channels and DMA, triggered by TIMER2 and TIMER4 (the third ADC, ADC2, is the 12-bit one) |
+| Timestamps | TIMER22, a free-running 32-bit timer |
+
+The timer and ADC assignments are the ones Kalico's
+`src/stm32/c5_mainboardgd.c` sets up; the board's wiring decides which pins
+each motor's PWM and current sense use.
+
 The X, Y and Z motors are not driven by stepper driver chips. The GD32
 mainboard drives each motor's two windings directly from its timer channels,
 and shapes the current itself. On stock firmware that shaping is
