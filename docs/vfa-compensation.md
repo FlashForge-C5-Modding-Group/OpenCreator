@@ -83,10 +83,13 @@ re-tensioning belts.
 `STEPPER_RESONANCE_FACTORY_CALIBRATE` (what the stock VFA button sends) still
 calibrates the stock values (`td1`, `td2`, `td4`), with OpenCreator's fixes:
 it measures each motor's real resonance instead of assuming 200 Hz, uses the
-whole steady-speed part of each test move, picks one amplitude for the least
-vibration over both directions, leaves off a ripple that isn't 5% better, and
-puts the acceleration back. Those values only act on ripples the VFA
-correction has no table for, so it's no longer in the menus.
+whole steady-speed part of each test move and measures a move again when the
+accelerometer dropped samples in it, moves the toolhead directly so a
+leftover `M220` speed factor or `G92` offset can't change the test, picks one
+amplitude for the least vibration over both directions, and keeps a ripple's
+values only if they're 5% better overall and no more than 10% worse in either
+direction. It puts the acceleration back afterwards. Those values only act on
+ripples the VFA correction has no table for, so it's no longer in the menus.
 
 ## During a print
 
