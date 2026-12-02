@@ -68,11 +68,15 @@ or `AXIS=Y` to redo just one motor, or `SAVE=0` to leave saving for later.
    the 1, 2, 4, 6 and 8 times per motor cycle ripples together, in both
    directions. A quick sweep first finds the up to 4 speeds where that motor
    vibrates most (usually where its ripples cross the frame's resonance), and
-   it calibrates there; about three minutes a motor. The new correction is
-   then measured against the old one alternately (old, new, new, old) and
-   only kept if it wins both times and leaves at least 5% less vibration on
-   average, so one lucky or unlucky reading doesn't decide. How it works and
-   what it measured: [Quieter motors](motor-noise.md#ripple-correction).
+   it calibrates there; about three and a half minutes a motor. Then the
+   new correction, the old one and no correction are measured alternately
+   (old, new, off, off, new, old). Each ripple keeps whichever wins both
+   times and by at least 5% on average, so one lucky or unlucky reading
+   doesn't decide. A ripple is judged only where its frequency can be
+   measured (20 Hz and up), and in a direction where its correction would
+   add vibration it's turned off instead of riding along with the others.
+   How it works and what it measured:
+   [Quieter motors](motor-noise.md#ripple-correction).
 5. **Saves.** `SAVE_CONFIG` writes the corrections to `printer.cfg` and
    restarts Klipper.
 
@@ -83,8 +87,7 @@ re-tensioning belts.
 for all speeds instead of one per speed. It uses one value only where every
 speed agrees with it and an extra speed the fit didn't use confirms it;
 anything else stays per speed. `FIT=SPEEDS` (one value per speed) is the
-default, because on the printers tested so far most ripples did change with
-speed.
+default, because on the test printer most ripples did change with speed.
 
 ### The stock damping calibration
 
@@ -127,7 +130,7 @@ inside each motor's own control:
 | Ripples corrected | 1x, 2x, 4x per motor cycle | 1x, 2x, 4x, 6x, 8x |
 | Values | One amplitude and a phase per direction for each | Amplitude and phase per direction at each calibrated speed, at the speeds a sweep finds worst |
 | Current control lag | Not accounted for, so a value only fits the speed it was tuned at | Compensated, so the correction holds at every speed |
-| Checked against the old values | No | Yes: measured alternately, kept only if better both times and 5% better on average |
+| Checked against the old values | No | Yes, per ripple: new, old or off, whichever wins both alternating measurements by 5% |
 | Saved | No (lasts until restart) | Yes, unless `SAVE=0` |
 | Tools | Must be docked by hand | Docks a tool on the toolhead itself |
 | Accelerometer failure | Crashes | Stops with a clear error |
