@@ -1,0 +1,20 @@
+{% extends "main.html" %}
+
+{#- Same hero as the home page (oc-landing-hero in stylesheets/extra.css). The
+    site is served from the domain root, so links start at "/". -#}
+{% block content %}
+<div class="oc-landing">
+  <div class="oc-landing-hero">
+    <img class="oc-landing-mark" src="/assets/logo.svg" alt="OpenCreator logo">
+    <h1>Page not found</h1>
+    <p class="oc-lede">There's nothing at this address. The page may have moved or been renamed.</p>
+    <p>Search the docs from the bar at the top, or pick up from one of these:</p>
+    <p>
+      <a class="md-button md-button--primary" href="/">Home</a>
+      <a class="md-button" href="/getting-started/">Getting started</a>
+      <a class="md-button" href="/installer/">Installer</a>
+      <a class="md-button" href="https://discord.gg/RsdkqDtfww">Ask on Discord</a>
+    </p>
+  </div>
+</div>
+{% endblock %}
