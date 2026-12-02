@@ -121,13 +121,13 @@ running on a Raspberry Pi or similar microcomputer that has several times the po
 ### Known Working SBCs
 | Company | SBC | Port | Caviats |
 | --- | --- | --- | --- |
-| Raspberry Pi | RPI Zero 2w | Micro-USB Power | Needs to be overclocked by 200 MHZ |
-| Raspberry Pi | RPI 4b | USB-C Power | Must have a power blocker and OTG to get full performance | 
-| Raspberry Pi | RPI 5 | USB-C Power | Same as Pi 4 |
-| Mellow | Fly Pi Lite v2.1 | Right USB-A | Must use [FlyBian](https://github.com/0dysseusRex/fly-bian) and is slowest out of the bunch |
-| OrangePi | OPI Zero 2w | ??? | Unofficial support, should work out of the box | 
-| OrangePi | OPI Zero 3w | ??? | Unofficial support, comes with fixes |
-| Radxa | RPI Zero 3w | ??? | Unofficial support, comes with fixes |
+| Raspberry Pi | RPI Zero 2w | Micro-USB Power | Needs to be overclocked by 200 MHZ, unknown GP |
+| Raspberry Pi | RPI 4b | USB-C Power | Must have a power blocker and OTG to get full performance, has full 5GP | 
+| Raspberry Pi | RPI 5 | USB-C Power | Same as Pi 4, has full 5GP |
+| Mellow | Fly Pi Lite v2.1 | Right USB-A | Must use [FlyBian](https://github.com/0dysseusRex/fly-bian) and is slowest out of the bunch, 4GP only |
+| OrangePi | OPI Zero 2w | ??? | Unofficial support, should work out of the box, 4GP only | 
+| OrangePi | OPI Zero 3w | ??? | Unofficial support, comes with fixes, has full 5GP |
+| Radxa | RPI Zero 3w | ??? | Unofficial support, comes with fixes, has full 5GP |
 
 ## Installation
 

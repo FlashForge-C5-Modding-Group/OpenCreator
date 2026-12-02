@@ -77,6 +77,19 @@ and a web UI. It's in public beta, so it suits some people more than others.
     On stock, a broken startup script means opening the printer to recover it. CFW boots even then, and a
     recovery script on a USB stick fixes it from outside. See [Early boot and recovery stick](early-boot.md).
 
+-   :material-experiment: **Want to try it out with no questions asked**
+
+    ---
+
+    It is incredibly easy to roll back to stock, a couple buttons in the installer will bring your printer right back to what it was,
+    perfect for a quick test drive on the other side.
+
+-   :material-save: **Want a firmware that updates according to user suggestions**
+
+    ---
+
+    Have a problem or want to add something, let us know! We're here to improve your printer according to your needs.
+
 -   :material-rocket-launch-outline: **Want what's coming next**
 
     ---

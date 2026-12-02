@@ -15,8 +15,8 @@ repository contains scripts intended to run on a rooted printer.
 
 !!! warning "Legacy deprecation of support"
     Legacy no longer gets meaningful updates and will not get Discord support anymore, as CFW has been
-    deemed stable enough to work on most printers. The legacy method still works and will gain version
-    updates to continue to support newer versions of the FlashForge OS kernel package.
+    deemed stable enough to work on all printers. The legacy method still works and will gain version
+    updates to continue to support newer versions of the FlashForge OS kernel package. 
 
 | Legacy area | Approach |
 | --- | --- |

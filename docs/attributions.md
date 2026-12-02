@@ -35,7 +35,7 @@ Work we learned from without using its code:
 ## Current Contributions
 
 - @ano.space --- MCU Firmware, some Klippy bugfixes
-- @cartri --- Klippy Modules and some MCU modifications
+- @cartri --- Klippy Modules and MCU modifications
 
 ## Special Thanks
 

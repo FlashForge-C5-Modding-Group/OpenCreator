@@ -4,9 +4,9 @@ description: How OpenCreator makes the Creator 5's X and Y motors quieter, step 
 
 # Quieter motors
 
-!!! note "Testing"
-    This is in testing on the Kalico `phase-stepping` branch and needs its
-    mainboard firmware. It isn't in a release yet.
+!!! note "New in Beta 1"
+    The lag-compensated correction and the **VFA** calibration below are new in
+    [Beta 1](beta-1.md), with its mainboard firmware.
 
 !!! danger "After updating: recalibrate VFA"
     This version changes how the mainboard corrects the motors. Motor

@@ -29,8 +29,9 @@ flowchart TD
     C --> D["mount /usr/data"]
     D --> E{"USB stick with runRecovery.sh?"}
     E -- yes --> F["run it, log to the stick"]
-    E -- no --> G
-    F --> G["start OpenCreator in the background"]
+    E -- no --> K
+    F --> K["writable root folders (OpenCreator kernel only)"]
+    K --> G["start OpenCreator in the background"]
     C --> H["S21..S50: /usr/data, network, SSH"]
     H --> I["S99: app_startup.sh"]
     I --> J["firmwareExe: already started, stays alive"]
@@ -48,6 +49,10 @@ flowchart TD
 | `firmwareExe` is an older OpenCreator one without the boot lock | it would start OpenCreator twice |
 
 `firmwareExe` starts Wi-Fi and then Klipper and the rest straight away; it doesn't wait for a network. The clock is restored from the last saved time at once and set from the network whenever that answers, and Wi-Fi keeps being retried in the background.
+
+## Writable root folders and swap (OpenCreator kernel)
+
+The printer's root file system is read-only. With OpenCreator's own kernel (not FlashForge's), `/bin`, `/sbin`, `/lib`, `/usr/bin`, `/usr/sbin` and `/usr/lib` get a writable layer: changes are kept in `/usr/data/overlay`, and deleting that folder puts stock back. A `runRecovery.sh` can turn the layers off with `touch /usr/data/overlay/disable`. The same kernel also gets compressed swap in RAM (zram, half the RAM) at every boot.
 
 ## Recovery stick
 
