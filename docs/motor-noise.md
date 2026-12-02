@@ -76,10 +76,14 @@ X and then Y, and ends with `SAVE_CONFIG`. Add `AXIS=X` or `AXIS=Y` for one
 motor, or `SAVE=0` to leave saving for later. Underneath it runs
 `MCLIB_RIPPLE_CALIBRATE STEPPER=stepper_x` (and `stepper_y`).
 
-For each motor it moves along the diagonal that turns only that motor, at five
-speeds from 8 to 120 mm/s, and calibrates the 1, 2, 4, 6 and 8 times
-ripples together. It takes about two and a half minutes a motor. Each speed
-prints the vibration before and after, in nm:
+For each motor it moves along the diagonal that turns only that motor. First a
+quick sweep (20 speeds from 10 to 150 mm/s, about 35 seconds) finds where it
+vibrates most: usually where the 4, 2 and 1 times ripples cross the frame's
+resonance, around 13, 27 and 50-55 mm/s on a Creator 5 Pro, plus one faster
+speed. It then calibrates the 1, 2, 4, 6 and 8 times ripples together at up to
+4 of those speeds (8, 15, 30, 60 and 120 mm/s if nothing stands out). It takes
+about two and a half minutes a motor. Each speed prints the vibration before
+and after, in nm:
 
 ```
 stepper_x at 15 mm/s motor (nm): h2 fwd 2002.7 -> 63.0, rev 2063.6 -> 73.6; h4 fwd 2186.9 -> 162.7, rev 1321.3 -> 248.1; ...

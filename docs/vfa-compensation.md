@@ -66,8 +66,10 @@ or `AXIS=Y` to redo just one motor, or `SAVE=0` to leave saving for later.
    `X130 Y130`, as stock does.
 4. **Calibrates each motor's own ripple** with the accelerometer, X then Y:
    the 1, 2, 4, 6 and 8 times per motor cycle ripples together, in both
-   directions, at five speeds from 8 to 120 mm/s, about two and a half minutes
-   a motor. The new correction is measured against the old one and only kept
+   directions. A quick sweep first finds the up to 4 speeds where that motor
+   vibrates most (usually where its ripples cross the frame's resonance), and
+   it calibrates there; about two and a half minutes a motor. The new
+   correction is measured against the old one and only kept
    if it leaves at least 10% less vibration. How it works and what it measured:
    [Quieter motors](motor-noise.md#ripple-correction).
 5. **Saves.** `SAVE_CONFIG` writes the corrections to `printer.cfg` and
@@ -112,7 +114,7 @@ inside each motor's own control:
 | | Stock | OpenCreator |
 |---|---|---|
 | Ripples corrected | 1x, 2x, 4x per motor cycle | 1x, 2x, 4x, 6x, 8x |
-| Values | One amplitude and a phase per direction for each | Amplitude and phase per direction at each calibrated speed |
+| Values | One amplitude and a phase per direction for each | Amplitude and phase per direction at each calibrated speed, at the speeds a sweep finds worst |
 | Current control lag | Not accounted for, so a value only fits the speed it was tuned at | Compensated, so the correction holds at every speed |
 | Checked against the old values | No | Yes: kept only if 10% better |
 | Saved | No (lasts until restart) | Yes, unless `SAVE=0` |
