@@ -97,40 +97,40 @@ nav:
   - Home: index.md
   - What's new in Beta 1: beta-1.md
   - Getting Started:
-    - Is OpenCreator CFW for you?: is-cfw-for-you.md
-    - Getting started: getting-started.md
-    - Installation: installation-and-safety.md
-    - OpenCreator Installer: installer.md
-    - Slicer Configuration: slicer-config.md
-  - OpenCreator Legacy: opencreator-legacy.md
+    - Is OpenCreator CFW for you?: getting-started/is-cfw-for-you.md
+    - Getting started: getting-started/index.md
+    - Installation: getting-started/installation-and-safety.md
+    - OpenCreator Installer: getting-started/installer.md
+    - Slicer Configuration: getting-started/slicer-config.md
+  - OpenCreator Legacy: legacy/index.md
   - OpenCreator CFW:
-    - opencreator-cfw.md
-    - Features: cfwfeatures.md
-    - OpenCreator for SBC: rpi-klipper.md
-    - What makes us different: different.md
-    - How to toggle features: toggle-features.md
-    - Making the configs yours: configs-guide.md
-    - ACE Pro and ACE 2 Pro: ace.md
-  - Printable Mods: printable-mods.md
-  - Games: games.md
+    - cfw/index.md
+    - Features: cfw/cfwfeatures.md
+    - OpenCreator for SBC: cfw/rpi-klipper.md
+    - What makes us different: cfw/different.md
+    - How to toggle features: cfw/toggle-features.md
+    - Making the configs yours: cfw/configs-guide.md
+    - ACE Pro and ACE 2 Pro: cfw/ace.md
+  - Printable Mods: extras/printable-mods.md
+  - Games: extras/games.md
   - Technical Reference:
     - Architecture:
-      - architecture/index.md
-      - Printer-side layout: architecture/printer-layout.md
-      - Boot and services: architecture/boot-and-services.md
-      - MCLib and motor control: architecture/motor-control.md
-      - Firmware, installer and updates: architecture/firmware-and-updates.md
-      - Interfaces: architecture/interfaces.md
-      - Hardware: architecture/hardware.md
-    - Early boot and recovery stick: early-boot.md
-    - MCU development and verification: mcu-development.md
-    - Print workflow: print-workflow.md
-    - Printer Features: printer-features.md
-    - VFA compensation: vfa-compensation.md
-    - Quieter motors: motor-noise.md
-    - Plugins: plugins.md
-    - Project layout: project-layout.md
+      - reference/architecture/index.md
+      - Printer-side layout: reference/architecture/printer-layout.md
+      - Boot and services: reference/architecture/boot-and-services.md
+      - MCLib and motor control: reference/architecture/motor-control.md
+      - Firmware, installer and updates: reference/architecture/firmware-and-updates.md
+      - Interfaces: reference/architecture/interfaces.md
+      - Hardware: reference/architecture/hardware.md
+    - Early boot and recovery stick: reference/early-boot.md
+    - MCU development and verification: reference/mcu-development.md
+    - Print workflow: reference/print-workflow.md
+    - Printer Features: reference/printer-features.md
+    - VFA compensation: reference/vfa-compensation.md
+    - Quieter motors: reference/motor-noise.md
+    - Plugins: reference/plugins.md
+    - Project layout: reference/project-layout.md
   - Project:
-    - Status and roadmap: status-and-roadmap.md
-    - Contributing: contributing.md
-    - Attributions: attributions.md
+    - Status and roadmap: project/status-and-roadmap.md
+    - Contributing: project/contributing.md
+    - Attributions: project/attributions.md

@@ -37,14 +37,14 @@ brings.
   of its current control's lag, so a correction measured at slow speed still
   holds at travel speeds. On the printer tested, the motors' ripple came down
   54% on X and 59% on Y against the earlier correction; see
-  [Quieter motors](motor-noise.md#measured-lag-compensated-correction).
+  [Quieter motors](reference/motor-noise.md#measured-lag-compensated-correction).
 - **Smoother motion between steps.** The mainboard follows the real move
   between steps instead of guessing from the last one, so speed changes no
   longer make the motor run ahead and snap back.
 - **No more false skipped steps** at low speed and while holding still, and
   `MCLIB_SLIP_LOG` shows the motor's state at each counted slip.
 - **Motion guard** (skipped step and stall detection) is off by default; see
-  [Motion guard](printer-features.md#motion-guard).
+  [Motion guard](reference/printer-features.md#motion-guard).
 
 ## Toolchanging
 
@@ -112,10 +112,10 @@ brings.
   the lane (with the brand from the SKU), the dryer shows on the ACE's
   thermals row, ACE 2 Pro firmware can be flashed from the printer, and the
   printer starts without the ACE when it isn't plugged in; see
-  [ACE Pro and ACE 2 Pro](ace.md).
+  [ACE Pro and ACE 2 Pro](cfw/ace.md).
 - **ACE multiplexing** (testing): several ACE slots feed one head, with the
   filament swapped over the purge bucket; see
-  [Multiplexing](ace.md#multiplexing).
+  [Multiplexing](cfw/ace.md#multiplexing).
 
 ## Power loss recovery
 
@@ -127,7 +127,7 @@ brings.
 - Baby steps are saved per nozzle (in `zoffset.json`, in the background) and
   used from there, and offset calibration with `SAVE=1` writes `extruder.json`
   instead of needing `SAVE_CONFIG`; see
-  [Baby stepping](printer-features.md#baby-stepping).
+  [Baby stepping](reference/printer-features.md#baby-stepping).
 
 ## Fans and temperatures
 
@@ -135,7 +135,7 @@ brings.
   board's temperature and the power supply's load (with a short run-on)
   instead of running flat out whenever the printer is busy, and keep working
   through long commands; see
-  [Mainboard and power supply fans](printer-features.md#mainboard-and-power-supply-fans).
+  [Mainboard and power supply fans](reference/printer-features.md#mainboard-and-power-supply-fans).
 - Fans are held at 50% during input shaper and VFA calibration, so they don't
   change the measurement.
 - **MCU temperatures** for the mainboard and the toolhead boards show in
@@ -159,7 +159,7 @@ brings.
 
 - **Plugin catalog** of official and unofficial plugins, with compatibility
   checks, logs, a marketplace dialog and a warning for unofficial ones; it
-  also works on tunneled printers. See [Plugins](plugins.md).
+  also works on tunneled printers. See [Plugins](reference/plugins.md).
 - New in the catalog: Spoolman integration, a display manager, an API server,
   auto light, OpenCreator Commander, OpenCreator Notifier, a printer log
   cleaner, a Fluidd macro importer and a low-memory Shake&Tune.
@@ -168,7 +168,7 @@ brings.
 
 - **Early boot and recovery stick.** OpenCreator starts from a file FlashForge
   updates don't overwrite, and a recovery script on a USB stick runs first; see
-  [Early boot and recovery stick](early-boot.md).
+  [Early boot and recovery stick](reference/early-boot.md).
 - **Starts without waiting for Wi-Fi**; only the clock waits, set from many
   time servers at once, with offline retries backing off.
 - **SSH login banner** with uptime, IP, free space, plugins and model.
@@ -212,7 +212,7 @@ brings.
 - **VFA + Graphs** and `VFA_COMPENSATION`: **VFA** (`VFA_MOTORS`) replaces both.
   The stock calibration is still there for the console as
   `STEPPER_RESONANCE_FACTORY_CALIBRATE`; see
-  [VFA compensation](vfa-compensation.md#the-stock-damping-calibration).
+  [VFA compensation](reference/vfa-compensation.md#the-stock-damping-calibration).
   **VFA + Graphs** came back in release `0.1.3` as `VFA_MOTORS_GRAPH`: the same
   calibration, which also measures each motor before and after and draws a graph
   of each to `config/vfa/` (about 8 minutes).
@@ -226,9 +226,9 @@ with the version number of the release you're on.
 
 To find the version, look at the opencreator-fs entry in Fluidd's or
 Mainsail's update manager, or see
-[Which version you have](status-and-roadmap.md#which-version-you-have).
+[Which version you have](project/status-and-roadmap.md#which-version-you-have).
 For logs, run `sh /usr/data/opencreator/startup/commands/support-zip.sh` over
 SSH: it writes `support.zip` with the recent logs, your configs (with tokens
 and passwords removed) and the versions to the config folder, where you can
 download it from the web UI. See
-[Early boot](early-boot.md#troubleshooting) for what it contains.
+[Early boot](reference/early-boot.md#troubleshooting) for what it contains.

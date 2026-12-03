@@ -20,10 +20,10 @@ Kalico (Klipper) on the printer, a real toolchanger you control, AFC filament ha
 Fluidd or Mainsail, all on the hardware you already own. Every part is open source
 and can be changed.
 
-[Get started](getting-started.md){ .md-button .md-button--primary }
+[Get started](getting-started/index.md){ .md-button .md-button--primary }
 [Latest release](https://github.com/FlashForge-C5-Modding-Group/OpenCreator/releases/latest){ .md-button }
 [Discord](https://discord.gg/RsdkqDtfww){ .md-button }
-[How we're different](different.md){ .md-button }
+[How we're different](cfw/different.md){ .md-button }
 
 </div>
 
@@ -31,9 +31,9 @@ and can be changed.
     OpenCreator CFW is in public beta. [What's new in Beta 1](beta-1.md), and
     the one thing to do after updating.
 
-Running a Raspberry Pi or another SBC? [OpenCreator for SBC](rpi-klipper.md)
+Running a Raspberry Pi or another SBC? [OpenCreator for SBC](cfw/rpi-klipper.md)
 runs the same stack there, with the printer's boards tunnelled over USB. Want to
-stay close to stock? [OpenCreator Legacy](opencreator-legacy.md) works around
+stay close to stock? [OpenCreator Legacy](legacy/index.md) works around
 FlashForge's software instead of replacing it.
 
 ## Why OpenCreator?
@@ -53,7 +53,7 @@ FlashForge's software instead of replacing it.
 
     Switch heads with `T0`–`T3` with no extra software, load several tools in one go, and calibrate
     one nozzle without redoing all four.
-    [See how fast it changes](different.md)
+    [See how fast it changes](cfw/different.md)
 
 -   :material-printer-3d:{ .lg .middle } **Filament that knows itself**
 
@@ -67,7 +67,7 @@ FlashForge's software instead of replacing it.
     ---
 
     Full web control, so the touchscreen is optional. A faster camera stream,
-    SFTP, 3MF uploads and [wired Ethernet](printer-features.md#wired-ethernet)
+    SFTP, 3MF uploads and [wired Ethernet](reference/printer-features.md#wired-ethernet)
     with a USB adapter come with it.
 
 -   :material-code-braces:{ .lg .middle } **Open and editable**
@@ -75,7 +75,7 @@ FlashForge's software instead of replacing it.
     ---
 
     Plain Klipper configs, toggles for every behaviour and a plugin system.
-    [Every repository](project-layout.md) is on GitHub.
+    [Every repository](reference/project-layout.md) is on GitHub.
 
 -   :material-account-group:{ .lg .middle } **Active community**
 
@@ -90,21 +90,21 @@ FlashForge's software instead of replacing it.
 
 <div class="grid cards oc-three" markdown>
 
--   :material-chip:{ .lg .middle } **[OpenCreator CFW](opencreator-cfw.md)**
+-   :material-chip:{ .lg .middle } **[OpenCreator CFW](cfw/index.md)**
 
     ---
 
     Replaces FlashForge's software with Kalico, Moonraker and a web UI on the
     printer's own computer. The full feature set.
 
--   :material-raspberry-pi:{ .lg .middle } **[OpenCreator for SBC](rpi-klipper.md)**
+-   :material-raspberry-pi:{ .lg .middle } **[OpenCreator for SBC](cfw/rpi-klipper.md)**
 
     ---
 
     The same stack on a Raspberry Pi or other SBC, for more speed and room
     than the printer's MIPS board.
 
--   :material-history:{ .lg .middle } **[OpenCreator Legacy](opencreator-legacy.md)**
+-   :material-history:{ .lg .middle } **[OpenCreator Legacy](legacy/index.md)**
 
     ---
 
@@ -117,13 +117,13 @@ FlashForge's software instead of replacing it.
     OpenCreator CFW is a beta: expect the odd bug, and know how to go back to
     stock. What you've seen in reviews, videos or anywhere outside this wiki
     may be out of date or different.
-    The installer can [restore your backup or roll back to stock](installer.md#restore-and-rollback),
-    and a [recovery stick](early-boot.md#recovery-stick) runs a script of yours at boot
+    The installer can [restore your backup or roll back to stock](getting-started/installer.md#restore-and-rollback),
+    and a [recovery stick](reference/early-boot.md#recovery-stick) runs a script of yours at boot
     even when startup is broken.
 
-Not sure which one? [Is OpenCreator CFW for you?](is-cfw-for-you.md) walks
-through what you gain and what you give up. The [feature list](cfwfeatures.md)
-and [status and roadmap](status-and-roadmap.md) show what's finished and what's
+Not sure which one? [Is OpenCreator CFW for you?](getting-started/is-cfw-for-you.md) walks
+through what you gain and what you give up. The [feature list](cfw/cfwfeatures.md)
+and [status and roadmap](project/status-and-roadmap.md) show what's finished and what's
 still in testing.
 
 ## On the printer
