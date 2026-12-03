@@ -117,9 +117,16 @@ and takes the one that makes them agree best, but only if it tightens them by
 at least 20%; otherwise the old delay stays. It saves it with them
 (`vfa_delay`).
 
-Last, the new corrections, the old ones and none at all are measured at the
-same speeds, alternately (old, new, off, off, new, old), so a drift during
-the run weighs on all three alike. Each multiple is judged on its own: it
+Last, the new corrections, the old ones and none at all are measured
+alternately (old, new, off, off, new, old), so a drift during the run weighs
+on all three alike. The 1x and 2x multiples are measured at the calibrated
+speeds: their corrections change slowly with speed, and the quick sweep's
+short moves are too noisy for them. The 4x to 8x multiples are measured over
+the quick sweep's 20 speeds, with each reading's noise taken off: between its
+points the table is interpolated and past its ends held, their corrections
+turn fast with speed, and before the check covered the sweep, tables that
+were best at every calibrated speed added vibration at 10 and 20 mm/s. Each
+multiple is judged on its own: it
 takes the new correction only if that beats the old one in both pairs and by
 at least 5% on average. Then, per direction, if no correction beats the
 chosen one the same way, that direction is turned off. When the delay

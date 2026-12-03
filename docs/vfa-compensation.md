@@ -66,11 +66,14 @@ or `AXIS=Y` to redo just one motor, or `SAVE=0` to leave saving for later.
    `X130 Y130`, as stock does.
 4. **Calibrates each motor's own ripple** with the accelerometer, X then Y:
    the 1, 2, 4, 6 and 8 times per motor cycle ripples together, in both
-   directions. A quick sweep first finds the up to 4 speeds where that motor
+   directions. A quick sweep first finds the up to 6 speeds where that motor
    vibrates most (usually where its ripples cross the frame's resonance), and
-   it calibrates there. Then the
-   new correction, the old one and no correction are measured alternately
-   (old, new, off, off, new, old). Each ripple keeps whichever wins both
+   it calibrates there. Then the new correction, the old one and no
+   correction are measured alternately (old, new, off, off, new, old): the
+   1x and 2x ripples at the calibration speeds, the 4x to 8x ripples over
+   the whole 20-speed sweep, since their corrections change fast with speed
+   and one that only fits its calibration speeds can add vibration in
+   between. Each ripple keeps whichever wins both
    times and by at least 5% on average, so one lucky or unlucky reading
    doesn't decide. A ripple is judged only where its frequency can be
    measured (20 Hz and up), and in a direction where its correction would
@@ -100,7 +103,7 @@ head parked as above:
 |---|---|---|
 | `STEPPER` | required | `stepper_x` or `stepper_y` |
 | `HARMONICS` | `1,2,4,6,8` | Which ripples to calibrate, each 1 to 8 |
-| `SPEEDS` | `AUTO` | `AUTO` picks up to 4 speeds from a quick sweep; or a list of up to 6 motor speeds, each 5 to 150 mm/s |
+| `SPEEDS` | `AUTO` | `AUTO` picks up to 6 speeds from a quick sweep; or a list of up to 6 motor speeds, each 5 to 150 mm/s |
 | `FIT` | `SPEEDS` | `SPEEDS`, `ONE` or `AUTO` (below) |
 | `ROUNDS` | 2 | Refining rounds per speed, 1 to 5 |
 | `PASSES` | 2 | Moves averaged per measurement, 1 to 10 |
@@ -127,7 +130,7 @@ The shipped config sets none of them:
 | `accel_chip` | `lis2dw` | Accelerometer to measure with |
 | `center` | `130, 130` | Where the test moves are centered |
 | `accel` | 5000 | Acceleration of the test moves (mm/s²), put back afterwards |
-| `points` | 4 | Most speeds picked from the sweep, 2 to 6 |
+| `points` | 6 | Most speeds picked from the sweep, 2 to 6 |
 | `fit` | `speeds` | Default `FIT` |
 | `speeds` | `8, 15, 30, 60, 120` | Speeds used when the sweep shows nothing clearly above noise |
 | `sweep` | `10, 150, 10` | Range of the quick sweep (20 speeds spread on a log scale), and the default range and step of `MCLIB_RIPPLE_SWEEP` |

@@ -201,8 +201,8 @@ Kalico's `mclib_ripple.py` for each motor:
 
 1. **Quick sweep.** With the harmonics being calibrated set to no
    correction, it measures 20 speeds spread on a log scale over 10 to
-   150 mm/s and picks up to 4 where the motor vibrates most, at least three
-   sweep steps apart.
+   150 mm/s and picks up to 6 where the motor vibrates most, kept apart on a
+   log scale.
 2. **Per speed.** At each picked speed it measures all harmonics at once
    (each vibrates at its own frequency), probes every harmonic's response and
    computes the correction that cancels it, then refines it. Measurements are
@@ -213,7 +213,8 @@ Kalico's `mclib_ripple.py` for each motor:
    as corrections rotating with speed. It fits the delay (0 to 400 µs) that
    makes each harmonic's corrections agree best across speeds.
 4. **Keep check.** The new correction, the old one and no correction are
-   measured alternately, and each harmonic and direction keeps whichever wins
+   measured alternately (1x and 2x at the calibrated speeds, 4x to 8x over
+   the 20-speed sweep), and each harmonic and direction keeps whichever wins
    both times, judged only where its frequency is 20 Hz or more.
 
 The step-by-step user view, and measured results, are on
