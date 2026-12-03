@@ -12,20 +12,40 @@ Plugins are managed with `oc-plugin` over SSH:
 | Command | What it does |
 | --- | --- |
 | `oc-plugin search [word]` | The [plugin catalog](#plugin-catalog), or the entries matching a word. |
-| `oc-plugin install <id or git URL>` | Download and enable a plugin, by its catalog id or from any git URL. `--ref <branch or tag>` picks a version. |
+| `oc-plugin install <id, git URL or folder>` | Download and enable a plugin, by its catalog id, from any git URL, or from a folder on the printer. `--ref <branch or tag>` picks a version. |
 | `oc-plugin list` | Installed plugins, their version, whether they're enabled, and the git branch and commit. Plugins not made for this printer are marked. |
 | `oc-plugin update [id]` | Pull the newest version of one plugin, or all of them. |
 | `oc-plugin disable <id>` / `enable <id>` | Turn a plugin off or back on without removing it. |
 | `oc-plugin remove <id>` | Uninstall it. `--keep-data` keeps its settings for a reinstall. |
 | `oc-plugin status` | Each plugin's [background programs](#startup-items-and-scripts): running or stopped, and their log file. |
-| `oc-plugin logs <id> [item]` | The end of a plugin's logs. `-n 200` for more lines, `-f` to keep following. |
+| `oc-plugin logs <id> [item]` | The end of a plugin's logs, 50 lines by default. `-n 200` for more lines, `-f` to keep following (one item only). |
 | `oc-plugin start` / `stop` / `restart <id> [item]` | Start, stop or restart a plugin's background programs. |
 | `oc-plugin sync` | Redo the links and includes; see [How it works](#how-it-works). |
 | `oc-plugin moonraker [URL]` | Tunneled printers: show or set the SBC's Moonraker. `--find` looks for it, `--scan` lists every one and asks which. See [Tunneled printers](#tunneled-printers). |
 
 After a change, `oc-plugin` restarts Klipper and/or Moonraker itself, whichever the plugin needs. It never
 does that while the printer is printing or paused: it says so, and the change takes effect at the next restart.
-`--no-restart` skips the restart.
+`--no-restart` skips the restart (on `install`, `update`, `remove`, `enable` and `disable`).
+
+Which service restarts depends on what the plugin has: Klipper for `klippy_extras` or `klipper_config`,
+Moonraker for `moonraker_components` or `moonraker_config`, plus whatever its manifest lists under `restart`.
+Removing a plugin whose manifest can't be read restarts both.
+
+### What each command does
+
+- **`install`** clones the repository with its full history (Moonraker's update manager doesn't work with
+  shallow clones) into a temporary folder, checks the manifest and compatibility, and moves it to
+  `plugins/<id>`. Then it runs the plugin's `install` script, links its parts in and starts its startup items.
+  If the script fails, or a part can't be linked, the plugin is removed again: a half-installed plugin is worse
+  than none. An unofficial catalog plugin prints a note that it isn't made or checked by OpenCreator.
+- **`update`** runs `git pull --ff-only` in each plugin's folder. When the new version has a broken manifest or
+  isn't made for this printer, it resets to the old commit and says `not updated ... kept <commit>`. Otherwise it
+  stops the startup items, runs the `update` script, and starts them again (unless the plugin is disabled). A
+  plugin installed from a folder isn't a git checkout: `update` says so, and you install it again instead.
+- **`remove`** stops the startup items, runs the `uninstall` script, deletes the plugin folder and, without
+  `--keep-data`, its data folder.
+- **`disable`** keeps the plugin folder but removes its links and stops its startup items. **`enable`** links it
+  in again and starts them.
 
 Plugins can say which printers and installs they're made for. `install` refuses one that isn't made for
 yours, and `update` keeps the old version if a new one isn't, or if its manifest is broken. `--force` installs
@@ -51,6 +71,10 @@ where each one runs (SoC, SBC or both). Install one by its id, for example `oc-p
 | [API Server](https://github.com/pappicio/api-server) | `api-server` | SoC, SBC | Unofficial. HTTP API endpoints for Creator 5 mode switching and synchronization with a remote Linux host. Requires Script Runner on the Creator 5 and [Mode Monitor](https://github.com/pappicio/Raspberry-C5-klipper_mode_monitor) on the Raspberry Pi, Radxa ZERO 3W or other compatible remote Linux host. Both components are required for complete mode switching and data synchronization. |
 | [Auto light](https://github.com/ni4223/opencreator-plugin-light-off) | `light-off-on-end` | SoC, SBC | Unofficial. Turns the chamber light on when a print starts and off when it finishes; cancelling or an error leaves it on. Enabled by default and can be disabled with the `auto_light` toggle in Fluidd. |
 | [OpenCreator Commander](https://github.com/pappicio/opencreator-commander) | `opencreator-commander` | SoC, SBC | Unofficial. Filesystem manager with file browsing and editing, an integrated SSH terminal, customizable interface settings and read-only protection for critical system files. Supported only on tunneled printers. Use at your own risk. |
+| [OpenCreator Notifier](https://github.com/pappicio/opencreator_notifier) | `opencreator_notifier` | SoC, SBC | Unofficial. Notifications through Apprise: Discord, email (SMTP), Google Chat, Gotify, Matrix, Mattermost, Microsoft Teams, ntfy, Pushover, Slack and Telegram, with a web page to set it up. Notifications and printer monitoring only work in SoC mode; the web page works in both modes. |
+| [Printer Log Cleaner](https://github.com/pappicio/printer-log-cleaner) | `printer-log-cleaner` | SoC, SBC | Unofficial. Once a day, empties printer and system logs larger than 50 MiB and deletes rotated logs. Restarting the plugin forces a cleanup. Its own logs are in `/tmp`. |
+| [OpenCreator Macro Importer](https://github.com/pappicio/opencreator_macro_importer) | `opencreator-macro-importer` | SoC, SBC | Unofficial. Finds the Klipper macros through Moonraker and sorts them into macro groups for Fluidd and Mainsail. Checks Fluidd's `macros.json` every 10 seconds and backs it up before changing it. |
+| [OpenCreator mDNS](https://github.com/pappicio/opencreator-mdns) | `opencreator-mdns` | SoC, SBC | Unofficial. Gives the printer and the tunnel SBC fixed names (`opencreatorsoc.local` and `opencreatorsbc.local`) with Avahi, and keeps API Server's and Mode Monitor's addresses current. Needs Entware. Its installer offers to set up the SBC over SSH. |
 
 Official plugins are made or checked by the OpenCreator team. Unofficial ones are listed so they're easy to
 find, but nobody from OpenCreator has reviewed them: read what a plugin does before installing it.
@@ -63,8 +87,15 @@ request adding it; the
 [example plugin's README](https://github.com/FlashForge-C5-Modding-Group/OpenCreator-Plugin-Example#getting-into-the-catalog)
 shows an entry.
 
-Plugins installed from a git URL also show up in Fluidd and Mainsail's update manager as
-**oc-plugin-&lt;id&gt;**, so they can be updated from there like OpenCreator itself.
+Plugins installed from git (by catalog id or URL) also show up in Fluidd and Mainsail's update manager as
+**oc-plugin-&lt;id&gt;**, so they can be updated from there like OpenCreator itself. The entry follows the branch
+the plugin was installed from, and lists Klipper (and Moonraker, if the plugin has Moonraker components) as
+the services to restart after an update. A plugin installed from a tag with `--ref` sits on no branch, so it
+gets no entry; neither does one installed from a folder.
+
+Each catalog entry has an `id`, `name`, `author`, `description`, `url` and `official` (true or false), and
+optionally `requires` (as in a [manifest](#compatibility)), a `note` shown by `oc-plugin search`, and a `ref`
+to install by default.
 
 To see what's installed without SSH, run the `OC_PLUGINS` macro, or tap **Plugins** in GrumpyScreen's
 macros. It opens a dialog listing every plugin with its version, greyed out if it's disabled and red if its
@@ -78,18 +109,6 @@ ones yellow, installed ones grey and ones that don't run on this printer red. Ta
 author, notes, link and the `oc-plugin install` command for it. The list comes from the catalog the printer last
 fetched: it's refreshed at every boot and whenever `oc-plugin search`, `install` or `update` runs, and Klipper
 shows the new list from its next start.
-
-### ZMOD plugins
-
-`oc-plugin install` also takes a plugin made for [ZMOD](https://wiki.zmod.link/Plugin/), the AD5M/AD5X/C5(P) mod,
-for example `oc-plugin install https://github.com/ghzserg/g28_tenz`. Support is basic. A ZMOD plugin has no
-manifest, just a repo named after the plugin with `<name>.cfg` (or `en/<name>.cfg` if it's translated), so
-`oc-plugin` takes its id from the repo name and its version from git, and links only that config into Klipper.
-After that it's listed, updated, disabled and removed like any other plugin.
-
-Its `install.sh`, `uninstall.sh` and `update.sh` are not run, because they expect ZMOD's folders, and Python
-modules have to be linked by hand, as on ZMOD itself. A plugin whose config uses ZMOD's own macros or settings
-won't work here as it is. Most plugins are expected to be rewritten.
 
 !!! warning "Plugins run with full access"
     A plugin's Klipper and Moonraker code runs inside Klipper and Moonraker, with the same access to the
@@ -118,6 +137,13 @@ README lists every manifest key. In short:
 - **`klipper_config`:** one Klipper config file, with your module's section and macros. It's included after
   the rest of `printer.cfg`, so it can add to OpenCreator's sections.
 - **`moonraker_components`** and **`moonraker_config`:** the same, for Moonraker.
+- **`restart`:** optional, `["klipper"]`, `["moonraker"]` or both, for a plugin that needs a restart without
+  having those parts itself, for example one whose install script changes a config file.
+
+`id`, `name` and `version` are required. The id is 2 to 41 characters: lowercase letters, digits, `-` and `_`,
+starting with a letter or digit. Module file names are lowercase letters, digits and `_`, ending in `.py`. Every
+path is relative and must stay inside the plugin folder, and the file must exist. A manifest that breaks one of
+these rules is refused with a message naming the key.
 
 Module names must be unique. A plugin whose module has the same name as one of Kalico's, or as
 another plugin's, is refused and isn't installed. Give yours a prefix.
@@ -140,7 +166,10 @@ A plugin can also run its own programs:
   Each gets up to 15 minutes.
 
 Both run in the plugin folder with `OC_PLUGIN_ID`, `OC_PLUGIN_DIR`, `OC_PLUGIN_DATA`, `OC_CONFIG_DIR`,
-`OC_KLIPPER_DIR` and `OC_MOONRAKER_URL` set. `OC_PLUGIN_DATA` is a folder for the plugin's own files, and it's
+`OC_KLIPPER_DIR`, `OC_MOONRAKER_URL`, `OC_INSTALL_MODE` (`soc` or `sbc`) and `OC_TUNNELED` set, and `/opt/bin`
+on the `PATH`. A file ending in `.sh`, or one that isn't executable, is run with `sh`. Startup item names
+follow the same rule as plugin ids. Stopping an item sends it SIGTERM, then SIGKILL if it's still running
+5 seconds later. `OC_PLUGIN_DATA` is a folder for the plugin's own files, and it's
 kept across updates. Startup items log to `/tmp/oc-plugin-<id>-<name>.log`, which `oc-plugin logs` shows. On
 the printer, `/tmp` is in RAM, so a log is moved aside to `.log.1` once it passes 512 KB.
 
@@ -173,6 +202,19 @@ Kalico or Moonraker. `oc-plugin sync` links it in:
 | `moonraker_components` | Symlinked into Moonraker's `moonraker/components/` |
 | `moonraker_config` | Copied, with the plugin's `[update_manager]` section, to `plugins/moonraker/<id>.conf`, included by `moonraker.conf` with `[include plugins/moonraker/*.conf]` |
 
+The generated Moonraker file starts with a comment saying it's written by `oc-plugin`: edit the plugin's own
+`moonraker_config` instead, since the copy is replaced at every sync.
+
+Besides the plugin checkouts, the plugins folder holds:
+
+| Path | What it is |
+| --- | --- |
+| `plugins/state.json` | Which plugins are disabled |
+| `plugins/.data/<id>/` | Each plugin's `OC_PLUGIN_DATA`, kept across updates and reinstalls |
+| `plugins/.run/` | The startup items' pid files |
+| `plugins/.catalog.json` | The last catalog downloaded |
+| `plugins/.moonraker-url` | Tunneled printers: the SBC's Moonraker |
+
 Kalico's `klippy/plugins/` is git-ignored, so Kalico updates leave plugin links alone. Kalico also refuses to start
 if a module there has the name of one of its own.
 
@@ -187,6 +229,10 @@ On the printer, `10-klipper.sh` runs `oc-plugin sync --only klipper` before ever
 `git pull` and restarts, still links any file the new version added. `oc-plugin` itself lives in
 `/usr/data/opencreator/plugin-manager/`, which the installer and the OpenCreator updater keep up to date.
 `10-klipper.sh` links it into `/opt/bin`.
+
+At boot, `startup.sh` runs `oc-plugin boot` in the background, which starts every enabled plugin's startup items
+and refreshes the catalog for the marketplace dialog. Its output goes to `/tmp/oc-plugin-boot.log`. See
+[Boot and services](architecture/boot-and-services.md#startupsh) for where that sits in the boot.
 
 ### Tunneled printers
 
@@ -210,3 +256,28 @@ with `oc-plugin moonraker http://<sbc>:7125`. The choice is saved in `plugins/.m
 start there, so run `oc-plugin sync` after updating a plugin from the update manager. To use other folders,
 set `OC_PLUGINS_DIR`, `OC_KLIPPER_DIR`, `OC_CONFIG_DIR` and `OC_MOONRAKER_DIR`, plus `OC_MOONRAKER_URL` for the
 restarts.
+
+## Troubleshooting
+
+`oc-plugin` prints problems as `error: ...` and stops, or as `warning: ...` and carries on.
+
+| Message | What it means and what to do |
+| --- | --- |
+| `<id> isn't in the plugin catalog (oc-plugin search lists it)` | No catalog entry has that id. Check the spelling with `oc-plugin search`, or install from the git URL. |
+| `note: couldn't get the plugin catalog (...); using ...` | The printer couldn't download the catalog, so it uses the last download or the copy that came with OpenCreator. Newly listed plugins may be missing. |
+| `not installed: made for the Creator 5 Pro, not the Creator 5` (or `made for SoC installs, not SBC`) | The plugin's `requires` doesn't match this printer. `--force` installs it anyway. |
+| `warning: couldn't tell the printer model; made for the ...` | The model couldn't be read, so the model check is skipped. |
+| `git clone failed: ...` | git isn't installed, the URL is wrong, or there's no internet. git comes from Entware (`opkg install git`). |
+| `no opencreator-plugin.json ... in ...` | The repository has no manifest at its top level. |
+| `<id> is already installed; use oc-plugin update <id>` | Remove it first to reinstall, or update it. |
+| `... already exists and is not a plugin link; not replacing it` | A file that `oc-plugin` didn't make is where a link should go. Move it away and run `oc-plugin sync`. |
+| `Klippy already has a module called <name>` | A Klippy module has the same name as one of Kalico's. The plugin has to rename it. |
+| `not installed: install script failed (exit <n>)` or `... took longer than 15 minutes` | The plugin's `install` script failed; its output is printed above. The plugin was removed again. A failing `update` or `uninstall` script only gives a warning. |
+| `Printer is printing: restart klipper yourself when it's done.` | The change is made, but the restart waits for you. |
+| `Couldn't restart klipper (...); restart it yourself.` | Moonraker didn't answer. Restart from Fluidd or Mainsail. |
+| `<name>  BROKEN  ...` in `oc-plugin list` | The plugin's manifest can't be read. It's not linked until that's fixed; `oc-plugin update` or `remove` it. |
+
+A plugin that misbehaves can stop printing. Disable it with `oc-plugin disable <id>` to check whether it's the
+cause. For a support request, run `support-zip.sh` (GrumpyScreen runs it from its menu too). Its `support.zip`
+includes the logs in `/tmp`, so the plugins' startup item logs and `/tmp/oc-plugin-boot.log` are in it; add the
+output of `oc-plugin list`.

@@ -14,6 +14,24 @@ bed screws and tells you how far to turn each one. Made by @SycoAniliz.
 A tool for leveling the bed. Use it with `C5_SCREWS_TILT`, which probes the
 bed screws and tells you how far to turn each one. Made by @Spam N Rice.
 
+### Using `C5_SCREWS_TILT`
+
+Run `C5_SCREWS_TILT` from the console. It homes the printer if it isn't homed yet, then runs
+Klipper's `SCREWS_TILT_CALCULATE` over the four bed screws (`[screws_tilt_adjust]` in
+`printer.misc.cfg`):
+
+| Screw | Position (X, Y) |
+| --- | --- |
+| rear left | 27, 245 |
+| rear right | 250, 245 |
+| front right | 250, 15 |
+| front left | 27, 15 |
+
+The first screw is the reference. For each of the others, the console shows which way and how far
+to turn it, for example `CW 00:15` for a quarter turn clockwise (hours and minutes on a clock
+face). The config sets the screws as M4 (`screw_thread: CW-M4`). Turn the screws with the tool,
+run the macro again, and repeat until every screw is close to `00:00`.
+
 ## Want to list your own?
 
 Let us know on our Discord!

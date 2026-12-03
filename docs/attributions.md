@@ -15,6 +15,15 @@ We've used some open source projects, here's the ones we've used, this isn't ful
 | Material for MkDocs | The site's theme and template overrides | [MIT](https://github.com/squidfunk/mkdocs-material) |
 | CleanFFC5P | A cleanup script for removing old G-Code, mods, and similar things | [MIT](https://github.com/d3dorsett/CleanFlashforgeCreator5Pro?tab=MIT-1-ov-file) |
 | HelixScreen | Optional screen which some people may like better than Grumpy | [GPLv3](https://github.com/prestonbrown/helixscreen?tab=GPL-3.0-1-ov-file) |
+| LVGL | The installer's touchscreen app | [MIT](https://github.com/lvgl/lvgl) |
+
+Also used, each under its own license:
+
+- **Klipper Adaptive Meshing and Purging (KAMP)**: the line purge, smart park and settings macros in
+  `KAMP_LiTE/` are adapted from [it](https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging).
+- **Entware**: the package manager the installer sets up on the printer, for git, curl, gcc, socat
+  and Python.
+- **nginx**: serves the web interface on the printer.
 
 We've also used a non open source project, which should be.<br>
 FlashForge's MCU and Touchscreen research was done.

@@ -48,3 +48,8 @@ Games are installed as git repositories. Some may not be available, and need to 
 - These are made by OpenCreator, but not encouraged. Expect rough edges.
 - Touch input is mapped to on-screen buttons, and some games may support gamepad input or keyboard.
 - Performance is limited by the slow embedded processor, and may encounter slowdown.
+- The [screen timeout](printer-features.md#screen-timeout) doesn't turn the backlight off while
+  you play Sonic Mania or DOOM, or while a keyboard or gamepad on the printer's USB is in use.
+- The games use the same touchscreen as GrumpyScreen or HelixScreen. If the screen app is stuck
+  after you quit a game, `sh /usr/data/opencreator/startup/commands/restart-gui.sh` over SSH stops
+  it, and its startup script starts it again.

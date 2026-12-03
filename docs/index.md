@@ -117,6 +117,9 @@ FlashForge's software instead of replacing it.
     OpenCreator CFW is a beta: expect the odd bug, and know how to go back to
     stock. What you've seen in reviews, videos or anywhere outside this wiki
     may be out of date or different.
+    The installer can [restore your backup or roll back to stock](installer.md#restore-and-rollback),
+    and a [recovery stick](early-boot.md#recovery-stick) runs a script of yours at boot
+    even when startup is broken.
 
 Not sure which one? [Is OpenCreator CFW for you?](is-cfw-for-you.md) walks
 through what you gain and what you give up. The [feature list](cfwfeatures.md)

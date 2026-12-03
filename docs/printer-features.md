@@ -10,8 +10,10 @@ installing OpenCreator, a dialog welcomes you and asks four questions:
 - **Purging:** purge each tool into the bucket at the start of every print.
 - **Clog Detection:** pause the print when a tool's filament wheel stops
   turning while filament is still loaded in it. Off by default.
-- **Bed heat soak:** before a fresh bed mesh, wait a few minutes at bed
-  temperature so the plate finishes warping first. Off by default.
+- **Bed heat soak:** before a fresh bed mesh, wait at bed temperature so the
+  plate finishes warping first: 2 minutes in the supplied config
+  (`bed_soak_minutes`), and skipped when the bed target is below 45 °C. Off
+  by default.
 
 Then it says where your tool offsets and dock positions come from and how to
 recalibrate them, and recommends recalibrating
@@ -26,8 +28,24 @@ installs start with the template's values, so calibrate those yourself.
 
 To calibrate yourself anyway: `CALIBRATE_INPUT_SHAPER` (or
 [`CALIBRATE_INPUT_SHAPER_GRAPH`](#input-shaper-graphs) for graphs too),
-[`VFA_MOTORS`](vfa-compensation.md), and `C5_PID_CALIBRATE TOOL=1 TARGET=250` for a heater (add
-`TOLERANCE=0.1` if a noisy heater won't settle; the default is 0.05).
+[`VFA_MOTORS`](vfa-compensation.md), and `C5_PID_CALIBRATE` for the heaters.
+`CALIBRATE_INPUT_SHAPER` homes, picks up T0, holds the mainboard fans at 50%
+while it measures, docks again and saves (`SAVE=0` to save later).
+
+`C5_PID_CALIBRATE` picks up each tool, tunes it over the purge bucket so ooze
+doesn't land on the bed, docks it, and saves once at the end:
+
+| Parameter | Default | |
+| --- | --- | --- |
+| `TOOL` | `ALL` | `0`–`3`, `ALL`, or `NONE` (bed only, needs `BED`) |
+| `TARGET` | `250` | Target temperature for the tools, °C |
+| `T0`–`T3` | `TARGET` | Per-tool target, e.g. `T2=280` |
+| `BED` | `0` | Also tune the bed at this temperature, after the tools |
+| `TOLERANCE` | `0.05` | How closely the cycles must agree. Try `0.1` if a noisy heater won't settle; Kalico gives up after about 30 cycles |
+| `SAVE` | `1` | `0` leaves `SAVE_CONFIG` to you |
+
+For example `C5_PID_CALIBRATE TOOL=1 TARGET=250`, or
+`C5_PID_CALIBRATE TOOL=NONE BED=60` for the bed alone.
 
 One calibration we do recommend running once, when you're ready:
 [VFA compensation](vfa-compensation.md). OpenCreator's VFA calibration is much
@@ -45,9 +63,35 @@ Fluidd also starts with the OpenCreator macro layout: the macros grouped into
 in Fluidd is kept.
 
 If you close the dialog before finishing, it comes back within a minute. Once
-you reach the last page it won't appear again. Both choices are ordinary
-switches under Fans & Outputs, so you can change them at any time. To go
-through the dialog again, send `C5_FIRST_SETUP` in the console.
+you reach the last page it won't appear again. All four choices are ordinary
+switches under Fans & Outputs, so you can change them at any time (see
+[How to toggle features](toggle-features.md)). `C5_MISC` lists every switch
+and whether it's on. To go through the dialog again, send `C5_FIRST_SETUP` in
+the console.
+
+## Menus in Fluidd and on the touchscreen
+
+These macros open a dialog in Fluidd, Mainsail and on the touchscreen, so a
+calibration can be started with a confirmation instead of a typed command. The
+calibration ones refuse to run during a print (`Not while printing`). Where
+the printer must be homed first, they offer to home.
+
+| Macro | What it does |
+| --- | --- |
+| `LOAD_MENU` | Pick a tool to load. Each tool loads at its AFC lane's temperature (the spool's own, else its material preset), 220 °C if that's outside 150–320 °C. `TEMP=` sets one temperature for all |
+| `CAL_DOCK_MENU` | Pick a tool for [dock calibration](#toolhead-dock-calibration) |
+| `TOOL_OFFSETS_MENU` | The [offset calibration](#offset-calibration) wizard |
+| `LEVEL_SAVE_MENU` | Pick a bed temperature (cold, 50, 60, 80 or 100 °C) and a soak time (none, 2, 5, 10 or 20 minutes), then probe a full mesh |
+| `SHAPER_MENU`, `SHAPER_GRAPH_MENU` | `CALIBRATE_INPUT_SHAPER`, or with [graphs](#input-shaper-graphs) |
+| `VFA_MENU`, `VFA_GRAPH_MENU` | `VFA_MOTORS` (about 5 minutes) or `VFA_MOTORS_GRAPH` (about 8), see [VFA compensation](vfa-compensation.md) |
+
+`LEVEL_SAVE BED=60 MINUTES=5` does the same as the level menu without the
+dialog: it homes if needed, heats the bed and soaks it, probes a full mesh,
+saves it as the `default` profile and restarts Klipper (`SAVE_CONFIG`). Print
+start loads that mesh when **bed_leveling** is off.
+
+The shaper, VFA and level menus save their result and restart Klipper when
+they're done.
 
 ## Camera streamer (experimental option)
 
@@ -192,36 +236,36 @@ reply is lost; dropped replies make sample index an imperfect time axis. It is
 a driver load estimate, **not a direct motor current measurement** or a
 measurement of deposited plastic.
 
-In the current OpenCreator/Kalico bucket test, the carriage stays at the purge
-bucket while E alone runs through six relative extrusion moves:
+In the current OpenCreator/Kalico bucket test the carriage stays at the purge
+bucket and runs the stock strokes: X/Y moves with extrusion, from X40 through
+six strokes ending at X60, X100, X120, X140, X180 and X200. The X/Y steppers
+are held, not stepped, so the nozzle doesn't move, but Klipper still treats
+them as X/Y moves and applies pressure advance. The X/Y speeds are
+`flow_slow_speed` (18 mm/s) and `flow_fast_speed` (183 mm/s) in
+`[creator5_toolchanger]`, at 5000 mm/s² (`flow_test_accel`):
 
-| Segment | Filament commanded | Default E speed | Nominal time at speed |
-| --- | ---: | ---: | ---: |
-| Slow | 1.13573 mm | 4.5 mm/s | 252 ms |
-| Fast | 2.27146 mm | 22.875 mm/s | 99 ms |
-| Slow | 1.13573 mm | 4.5 mm/s | 252 ms |
-| Slow | 1.13573 mm | 4.5 mm/s | 252 ms |
-| Fast | 2.27146 mm | 22.875 mm/s | 99 ms |
-| Slow | 1.13573 mm | 4.5 mm/s | 252 ms |
+| Segment | X travel | Filament commanded | X/Y speed | Nominal time at speed |
+| --- | ---: | ---: | ---: | ---: |
+| Slow | 20 mm | 1.13573 mm | 18 mm/s | 1.11 s |
+| Fast | 40 mm | 2.27146 mm | 183 mm/s | 0.22 s |
+| Slow | 20 mm | 1.13573 mm | 18 mm/s | 1.11 s |
+| Slow | 20 mm | 1.13573 mm | 18 mm/s | 1.11 s |
+| Fast | 40 mm | 2.27146 mm | 183 mm/s | 0.22 s |
+| Slow | 20 mm | 1.13573 mm | 18 mm/s | 1.11 s |
 
-Those durations are distance divided by speed, not exact captured pulse
-widths: acceleration, motion planning, and transitions between moves alter
-the actual timing. The test commands 9.08584 mm of filament per candidate.
-`PA_ACTION ACTION=11` starts sampling before the moves; `M400` drains them,
-and `PA_ACTION ACTION=0` closes the capture. The eboard polls the driver about
-every 2 ms, accepts only complete replies with a valid CRC, and reserves 2,000
-sample slots (about four seconds). Missing or invalid replies are not valid
-load observations.
+That is about 1 mm/s of filament on the slow strokes and about 10.4 mm/s on
+the fast ones. Those durations are distance divided by speed, not exact
+captured pulse widths: acceleration, motion planning, and transitions between
+moves alter the actual timing. The test commands 9.08584 mm of filament per
+candidate. `PA_ACTION ACTION=11` starts sampling before the moves; `M400`
+drains them, and `PA_ACTION ACTION=0` closes the capture. The eboard polls the
+driver about every 2 ms, accepts only complete replies with a valid CRC, and
+reserves 2,000 sample slots (about four seconds). Missing or invalid replies
+are not valid load observations.
 
-**Current limitation:** Kalico's extruder planner applies pressure advance
-only when an extrusion move also has X or Y travel. These bucket strokes are
-E-only, so changing `SET_PRESSURE_ADVANCE` between candidates does not itself
-reshape their E motion. A pass currently shows that the driver-load waveform
-matches the eboard's stroke criteria; it does **not** prove that the selected
-pressure-advance value is optimal. The factory routine issues XY/E strokes,
-whereas the current bucket-safe port intentionally omits XY movement. The
-stock firmware's full waveform and its PA discrimination have not been
-established by this Kalico implementation alone.
+A pass shows that the driver-load waveform matches the eboard's stroke
+criteria; it does **not** prove that the selected pressure-advance value is
+optimal.
 
 ### How the eboard judges a stroke
 
@@ -242,7 +286,9 @@ reading.
 The stroke passes when all of these are true:
 
 - The plateau averages more than 150.
-- The plateau lasts about 160–300 ms, roughly one slow stroke.
+- The reading stays above 150 for about 80–150 readings, about 160–300 ms
+  (the whole span above 150, before the 60 ms are trimmed). That's about
+  the length of one fast stroke (0.22 s at 183 mm/s), not a slow one.
 - Early in the stroke the reading jumps more than 20% above the plateau,
   for at least 3 readings.
 - At the end it drops cleanly, from between half and all of the plateau
@@ -291,153 +337,9 @@ temporary `SET_PRESSURE_ADVANCE` candidate applied during each test.
 
 ## Host pressure-advance test (OpenCreator, experimental)
 
-`C5_FLOW_STROKES METHOD=host` is OpenCreator's own pressure-advance test. The
-stock test only says whether each fixed candidate passes or fails. This one
-has Klippy look at every driver reading itself and work out the pressure
-advance, so it isn't limited to the stock candidates. It takes about a minute
-per tool, where the stock test takes about two and a half.
-
-It needs OpenCreator's eboard firmware with the reading stream (flashed by
-installer 0.4.8 and later), and StealthChop on the extruder drivers, the same
-as the stock test.
-
-At print start it runs when the **host_pressure_advance** switch is on (Fans &
-Outputs, `C5_MISC_HOST_PRESSURE_ADVANCE_ON`/`_OFF`, or `HOST_PRESSURE_ADVANCE=1`
-on `C5_PRINT_START`), with `APPLY=1`. It is off by default and separate from
-the stock **flow_calibration** switch. With both on, the stock test runs first
-and the host test after it; if the host result is rejected, the stock value
-stays.
-
-### The idea
-
-Pressure advance models nozzle pressure as trailing the extruder motor. The
-right advance is the one that cancels that lag: by the time the motor reaches
-a steady speed, pressure has already caught up.
-
-So the test runs the extruder fast at a constant speed and watches the motor's
-load (`SG_RESULT`) during that steady part:
-
-- **Too little advance:** pressure is still building, so the load keeps
-  rising.
-- **Too much advance:** the extra push overshoots, so the load falls back.
-- **Right advance:** the load stays flat.
-
-Because the motor speed isn't changing during that part, a change in load can
-only come from the melt pressure. The test measures this drift at a few
-advance values and finds where it crosses zero.
-
-### Readings
-
-The stock eboard firmware only keeps its readings to make its own pass/fail
-decision. OpenCreator's eboard firmware also keeps each reading with the
-eboard's clock time, and Klippy downloads them afterwards (`get_pa_stream`).
-That's about 500 readings a second, up to 6,000 (12 s) per run. Each one is
-matched to the extruder's commanded position and speed at that moment.
-
-Without that firmware, `SENSOR=sg` has Klippy poll the driver itself instead,
-which gives far fewer readings.
-
-### The strokes
-
-Each run starts with 0.4 s at 1 mm/s of filament, then six strokes. Each
-stroke is 0.5 s at 10.4 mm/s, then 0.4 s back at 1 mm/s. As in the stock test,
-the X/Y motors are held still, and each move has X/Y travel four times its
-extrusion so Klipper applies pressure advance to it. The first stroke is only a
-warm-up and isn't scored.
-
-### Scoring a stroke
-
-Every stroke is measured from the moment it reaches speed:
-
-- **Early:** 0.03–0.09 s in, just after the advance's own push has finished.
-- **Late:** the rest of the stroke, up to 0.02 s before it ends.
-
-The stroke's drift is (early − late) / late.
-
-The motor's load reading also ripples with each electrical cycle of the
-motor: once every four full steps, which is 0.0589 mm of filament on these
-extruders. That ripple was more than half of the reading noise during a
-stroke. The test fits it across all of a run's strokes (four harmonics) and
-removes it before it compares early and late.
-
-### Finding the answer
-
-1. The test runs at advances of 0, 0.05 and 0.10, which gives 15 scored
-   strokes.
-2. It fits a straight line through (advance, drift) and takes the advance
-   where the line crosses zero. A stroke whose reading drops to 0 or near it
-   stalled the motor and isn't used.
-3. Now and then a stroke reads far off. Up to a tenth of the strokes that sit
-   more than four robust standard deviations off the line are dropped, and
-   the line is fitted again.
-4. If the load barely responds (\|t\| below 4), the test runs the same
-   advances again, up to 24 runs in all. PLA needs this: its pressure
-   settles within about 20 ms, so each stroke shows only a small drift.
-5. The fit gives a 95% range for the answer. If that range is wider than
-   0.03, the test runs twice more, at the answer ±0.01. It repeats this until
-   the range is narrow enough, or until it has used six runs on this, the
-   same as a normal nine-run test.
-
-The answer is rejected, and nothing is changed, when:
-
-| Reason | Meaning |
-| --- | --- |
-| Load does not respond | The drift barely changes with advance (\|t\| below 4). Usually the driver isn't in StealthChop. |
-| Drifts the wrong way | Drift rises with advance, the opposite of what pressure does. |
-| Outside the tested range | The answer is more than 0.02 outside the advances that were tested. |
-| Too uncertain | The 95% range is still wider than 0.03 after nine runs. |
-
-The trace is written to `/tmp/c5_flow_T<tool>.csv` (one row per reading:
-run, advance, time, filament position, reading, commanded speed and
-acceleration). The console shows each stroke's drift and the result, for
-example:
-
-```
-T2 host flow test: pressure advance 0.0751 (95%: 0.0633-0.0869, t=-6.3, 25 strokes, 5 runs)
-```
-
-### Parameters
-
-| Parameter | Default | |
-| --- | --- | --- |
-| `APPLY` | `0` | `1` sets the result as the tool's pressure advance if it isn't rejected |
-| `ADVANCES` | `0,0.05,0.10` | Advances for the first runs, comma separated |
-| `REFINE` | `1` | `0` skips the extra runs |
-| `MAX_RUNS` | `9` | Limit on runs, including the extra ones |
-| `WEAK_RUNS` | `24` | Limit on runs when the load barely responds; `0` turns the repeats off |
-| `CURRENT` | `1` | Experimental: extruder run current during the strokes, as a fraction of the configured one. Lower makes pressure show up more, but noise grows as fast. Below about 0.8 the advance's push stalls the motor: on PETG this left too few strokes at PA 0.10 and gave 0.058 instead of about 0.075. |
-| `SENSOR` | `eboard` | `eboard`: the eboard's reading stream; `sg`: Klippy polls the driver (used when the eboard firmware has no stream) |
-| `FAST` | `10.4` | Stroke speed, mm/s of filament |
-| `SLOW` | `1` | Speed between strokes, mm/s of filament |
-| `STROKES` | `6` | Strokes per run |
-| `FAST_TIME` | `0.5` | Stroke length, s |
-| `SLOW_TIME` | `0.4` | Time between strokes, s |
-| `LEAD` | `0.4` | Slow time before the first stroke, s |
-| `RATIO` | `0.25` | Filament per mm of the (held) X/Y travel |
-
-The tool must be attached and at printing temperature, with Z calibrated, as
-for the stock test.
-
-### Results so far
-
-On T2 with PETG at 255 °C, five runs gave 0.067, 0.068, 0.074, 0.075 and 0.079
-(one of these was rejected as too uncertain, before the extra runs were
-added). The others took under a minute each. The stock test gives 0.028–0.030
-for the same filament.
-
-The stock test is limited by the motion more than by the filament. Its end
-check fails above about 0.037 because the retract outruns the stroke's own
-speed, and its spike check needs at least about 0.02. That leaves about 0.03
-for most filaments.
-
-Neither number has been checked against a print yet, so leave `APPLY` at 0
-until it has. To check, print a pressure-advance tower with the same filament:
-
-```
-TUNING_TOWER COMMAND=SET_PRESSURE_ADVANCE PARAMETER=ADVANCE START=0 FACTOR=.005
-```
-
-Then compare the height where the corners look best with both results.
+A host-side pressure-advance test is in development on a separate branch and
+isn't in the current release; see the **host_pressure_advance** row in
+[How to toggle features](toggle-features.md#switches).
 
 ## Filament dryer (VDS)
 
@@ -503,6 +405,35 @@ XY-only calibration and needs a configured scan height or `SCAN_Z`; the
 default `Z=1` probes the nozzle Z automatically. `TOOL=ALL` always refreshes
 the fixture reference and requires `Z=1`.
 
+### Running it
+
+`C5_CALIBRATE_OFFSETS` with no parameters (or `TOOL_OFFSETS_MENU`) starts a
+wizard. It asks which tools (all, or one), homes first for all tools, raises
+the nozzle so you can take the plate out, and waits for **Plate removed**. For
+a single tool it asks whether to recalibrate the probe's levelboard reference
+too; **No** reuses the saved one.
+
+With parameters it runs straight away:
+
+| Parameter | Default | |
+| --- | --- | --- |
+| `TOOL` | required | `0`–`3`, or `ALL` (needs X/Y/Z homed) |
+| `BUILDPLATE_REMOVED` | `0` | Must be `1`: confirms you took the plate out |
+| `Z` | `1` | `0` for XY only |
+| `SCAN_Z` | none | XY scan height for `Z=0`; not allowed with `Z=1` |
+| `LEVELBOARD` | `1` | Single tool only: `0` reuses the saved fixture reference |
+| `SAVE` | `1` | `0` measures without saving |
+
+For example `C5_CALIBRATE_OFFSETS TOOL=ALL BUILDPLATE_REMOVED=1`.
+
+| Message | Meaning |
+| --- | --- |
+| `Remove the build plate before offset calibration. Once removed, rerun C5_CALIBRATE_OFFSETS with BUILDPLATE_REMOVED=1` | Add `BUILDPLATE_REMOVED=1` after taking the plate out. |
+| `Build plate may still be installed; ordinary calibration pin heights differ by less than 0.80 mm` | The two probe points (X43 Y226 and the fixture) read too close: the plate is still on, or the fixture is dirty. |
+| `Home XYZ before all-tool offset calibration` | Run `G28` first, or use the wizard. |
+| `XY-only calibration needs scan_height or SCAN_Z=<height>` | Give `SCAN_Z`, or use `Z=1`. |
+| `TOOL=ALL always calibrates the levelboard reference` / `TOOL=ALL requires automatic Z probing (Z=1)` | Leave out `LEVELBOARD=0` and `Z=0` for all tools. |
+
 ## Baby stepping
 
 Baby stepping a tool's Z offset during a print, from Fluidd's or Mainsail's
@@ -537,15 +468,19 @@ print. In the Creator 5 port, run `C5_CALIBRATE_TOOL_POSITION T=0` through
 Before starting, park all four tools, home the printer, raise Z to at least
 the configured safe clearance (10 mm in the supplied config), and let every
 toolhead cool below 50 °C. A print must not be active. The build plate does
-not need to be removed for this calibration.
+not need to be removed for this calibration. `CAL_DOCK_MENU` homes X/Y if
+needed and asks which tool; `C5_CALIBRATE_TOOL_POSITION` without `T` stops
+with `Specify T=0..3, e.g. C5_CALIBRATE_TOOL_POSITION T=1`.
 
 1. The routine disables X/Y motors and asks you to move the bare master
-   carriage by hand to the chosen parked tool. It waits for both that dock's
-   holder sensor and its grab sensor to register contact.
+   carriage by hand to the chosen parked tool. It waits up to 30 seconds
+   (`position_calibration_timeout`) for both that dock's holder sensor and
+   its grab sensor to register contact.
 2. Once contact is detected, it asks you to release the carriage and waits
-   briefly before taking over. It latches the tool and pulls it clear,
-   checking that the holder sensor released while the grab sensor remains
-   active.
+   5 seconds (`position_calibration_release_wait_ms`) before taking over. It
+   latches the tool and pulls it clear, checking that the holder sensor
+   released while the grab sensor remains active. The measuring moves run at
+   a reduced 5000 mm/s² (`position_calibration_accel`).
 3. It measures X and Y against the printer's X/Y home references, calculates
    the dock coordinates, and rejects a correction beyond the configured
    limit (2 mm in the supplied config).
@@ -555,7 +490,51 @@ not need to be removed for this calibration.
    first.
 
 If contact, sensor verification, measurement, or redocking fails, the
-routine does not save new dock coordinates. 
+routine does not save new dock coordinates.
+
+### Dock and pickup errors
+
+Every tool move first reads all four dock sensors and grab sensors. These
+messages stop the move before anything happens:
+
+| Message | Meaning |
+| --- | --- |
+| `Missing dock confirmation for T…; motion blocked` | That head is neither in its dock nor on the carriage. Right after a Klipper restart this can show for a few minutes; wait, then retry `G28`. If it stays, seat the head in its dock, then run this calibration for it. |
+| `Conflicting dock/grab sensors; motion blocked` | A head reads as docked and grabbed at once, usually halfway in or out of its dock. |
+| `Multiple heads appear attached; motion blocked` | More than one grab sensor is on. Check the heads and their sensors. |
+| `Attached head remains after recovery; Z homing blocked` | Print homing couldn't dock the attached head. Dock it by hand. |
+
+`C5_PREPARE_MACHINE` homes X/Y and docks a head that's still on the carriage,
+with the build plate left in.
+
+## Clog detection
+
+With the **clog_detection** switch on, a print pauses when the printing
+tool's filament wheel stops turning while its filament presence switch still
+sees filament:
+
+```
+E0163: Paused. T1 clog detected: filament is present but the wheel stopped moving. Clear the filament path before resuming.
+```
+
+Before it pauses, it waits 1 second (`clog_confirm_ms`) and checks the
+presence switch once more, so the tail of a running-out spool isn't taken for
+a clog. When the switch is empty, it's a runout instead and AFC's runout
+handling takes over. Docked tools are never checked, and nothing is checked
+during a tool change. If you get false pauses, turn the switch off.
+
+## Other macros
+
+| Macro | What it does |
+| --- | --- |
+| `C5_SCREWS_TILT` | Homes if needed and measures the four bed screws (X27/X250, Y15/Y245), then shows the turns for each (`CW-M4` threads) |
+| `NOZZLE_HOURS` | Print hours per nozzle, T0–T3. Counted per minute while printing and saved in `c5_misc_variables.cfg` |
+| `RESET_NOZZLE_HOURS T=2` | Zero one nozzle's hours after swapping it |
+| `BEEP` | Sound the buzzer: `DURATION` ms (5000), `FREQUENCY` Hz (2500), `LEVEL` 0–100 (100). Silent with **quiet_mode** on |
+| `PLAY_MIDI FILE=<name>` | Play a MIDI file from the `midi` folder in the config folder on the buzzer: `SPEED` (1.0), `LEVEL` (60), `TRANSPOSE` (0), `CHANNEL` (0). Without `FILE` it lists the files |
+| `STOP_MIDI` | Stop the MIDI playback |
+| `C5_DOORS` | Shows whether the top and front doors are open |
+| `C5_PREPARE_MACHINE` | Homes X/Y and docks an attached head |
 
 ## Mainboard and power supply fans
 

@@ -27,5 +27,24 @@ repository contains scripts intended to run on a rooted printer.
 | Web access | Add tools such as Mainsail alongside the stock software. |
 | Updates and recovery | Check each modification's prerequisite instructions before applying it. |
 
+## Moving from Legacy to CFW
+
+You can run the [OpenCreator Installer](installer.md) on a printer that has Legacy mods. Legacy's
+guide adds a line to `/usr/prog/app_startup.sh` that starts its LoopScript
+(`/usr/prog/scripts/loop/loop.sh &`), and possibly its webcam start
+(`sh /usr/prog/mjpg-streamer/start_webcam.sh` followed by `sleep 2`). The installer's last step
+turns those lines off:
+
+- Each line is replaced with a no-op (`: # OpenCreator: Legacy LoopScript disabled ...`), so `if`
+  blocks around it stay valid.
+- `app_startup.sh` also holds stock's USB update check, so the edited copy is only used if it has
+  the same number of lines, passes a shell syntax check, and still has the USB update check and the
+  `firmwareExe` start.
+- The original is kept as `/usr/prog/app_startup.sh.opencreator-legacy` and in the installer's
+  backup. `/usr/prog/scripts/` itself is left in place.
+
+The CFW's own startup system is also called LoopScript, after the Legacy one it grew out of; see
+[Boot and services](architecture/boot-and-services.md).
+
 For the newer and supported separate replacement stack, see
 [OpenCreator CFW](opencreator-cfw.md).

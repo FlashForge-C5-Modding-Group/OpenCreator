@@ -11,6 +11,11 @@ extruder motor, having completely addressable TMC2209s instead of hardcoding.
 Due to it no longer being hardcoded, you can now adjust motor current on the fly
 for the extruder. 
 
+All four boards (mainboard, eBoard, heaterBoard and levelBoard) run Kalico
+firmware built from source. On the mainboard, which drives the X and Y motor
+coils itself with no driver chip, our own motor control library replaces
+FlashForge's; see [MCLib and motor control](architecture/motor-control.md#what-mclib-replaces).
+
 This also makes our firmware completely incompatible with stock and other mods
 that piggy back off of the stock firmware which is all at the time of writing.
 
@@ -46,24 +51,61 @@ or park the toolhead for each frame.
 FlashForge's firmware has a bug where switching extruders whilst one is unloading
 can make the extruder run backwards. OpenCreator CFW fixes this.
 
-## Klipper 
+## Klipper
 We're fully Kalico, a fork of Klipper with more features. No FlashForge, no old Klipper.
+Kalico brings MPC heater control (`C5_MPC_CALIBRATE`), and the Creator 5
+support lives in it as ordinary Klipper modules: the toolchanger, motor
+control, the VDS dryer and power loss recovery. See
+[Kalico's Creator 5 modules](architecture/interfaces.md#kalicos-creator-5-modules).
 
 ## Different hosts
 You're not forced to cope with a bad SoC with the printer, just
-plug in a new host like a Raspberry Pi, and get to printing!
+plug in a new host like a Raspberry Pi, and get to printing! See
+[OpenCreator for SBC](rpi-klipper.md).
 
 ## Support over Discord
 Unlike others, we have a centralized Discord where we take feedback and support people. Check it out on the landing page.
 
 ## Support for stock installs
-If you really don't want to break too much of your warranty, you can stick with OpenCreator Legacy, where we only modify a little bit, and keep things mostly stock, FlashForge services and all.
+If you really don't want to break too much of your warranty, you can stick with [OpenCreator Legacy](opencreator-legacy.md), where we only modify a little bit, and keep things mostly stock, FlashForge services and all.
 
 ## Maintainable Source
 Unlike some other mods, our source code is easily readable and is reasonably split up on the repository, making it very easy to understand what we do.
 
 ## Mainstream UIs
 Most of our UIs and backends such as Mainsail and Fluidd, along with Moonraker are mainstream, not forked, and only come with a CSS theme, update as soon as updates come out.
+
+## Updates that keep your changes
+Your configs are plain Klipper files you're free to edit. An update merges
+into them with a three-way merge instead of overwriting them: your edits and
+your calibration (`SAVE_CONFIG`) stay. When an update and your edit touch the
+same lines, your file is left alone and the update waits beside it as
+`<file>.conflict` for you to merge. The same update also brings Kalico and the
+MCU firmware along, so they never fall out of step with the configs. See
+[Making the configs yours](configs-guide.md).
+
+## Switches instead of editing macros
+Purge, flow calibration, the purge line, bed leveling, bed soak, clog
+detection, door notifications, quiet mode and more are switches in Fluidd's
+**Fans & Outputs** (or Mainsail's **Miscellaneous**). They keep their setting
+across restarts, and a slicer can override them for one print. See
+[How to toggle features](toggle-features.md).
+
+## Recovery when it won't boot
+OpenCreator starts from a file FlashForge updates don't overwrite, so a broken
+`app_startup.sh` doesn't mean opening the printer. A `runRecovery.sh` on a USB
+stick runs before anything else. See [Early boot and recovery stick](early-boot.md).
+
+## Plugins
+Add-ons with their own Klipper modules, macros and Moonraker components install
+with one command, `oc-plugin`, and update through Moonraker like everything
+else. See [Plugins](plugins.md).
+
+## Easy support
+One command, or GrumpyScreen's menu, packs the recent logs, your configs (with
+passwords, tokens and URLs removed) and system details into `support.zip`.
+Send that and we can see what happened. See
+[Getting help](opencreator-cfw.md#getting-help).
 
 ## Up to 3x* better performance
 With our custom compiled special ingredients that we sprinkle into our custom firmware, you are less likely to ever run into a Timer Too Close, or Motor Too Far In The Past, and can run a print without a purge tower without the printer crashing.
@@ -97,5 +139,11 @@ and if your printer breaks but can still access USB drives, you can use our inst
 
 ## Better VFA compensation
 FlashForge keeps a lot of their special sauce for their VFA calibration disabled. We fix up their disabled options and make it better.
+
+OpenCreator cancels each X/Y motor's own ripple at every speed. **VFA** in
+Calibrations measures it with the accelerometer in about 5 minutes, and keeps
+a correction only where it measurably helps. See
+[Quieter motors](motor-noise.md) and
+[VFA correction](architecture/motor-control.md#vfa-correction).
 
 Read the wiki page on [VFA Compensation](vfa-compensation.md)

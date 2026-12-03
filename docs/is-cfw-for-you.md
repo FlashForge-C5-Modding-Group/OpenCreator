@@ -37,7 +37,8 @@ and a web UI. It's in public beta, so it suits some people more than others.
 
     ---
 
-    You can disable them completely, cloud included.
+    OpenCreator replaces FlashForge's firmware program with its own launcher, so FlashForge's
+    printer software, cloud included, doesn't run at all. See [Boot and services](architecture/boot-and-services.md).
 
 -   :material-raspberry-pi: **Want to run a Raspberry Pi as host**
 
@@ -81,8 +82,9 @@ and a web UI. It's in public beta, so it suits some people more than others.
 
     ---
 
-    It is incredibly easy to roll back to stock, a couple buttons in the installer will bring your printer right back to what it was,
-    perfect for a quick test drive on the other side.
+    Rolling back takes a couple of buttons in the installer. *Full rollback* puts back FlashForge's
+    firmware program, boot logo and MCU firmware; *Restore backup* puts back the copies made before
+    you installed. See [Uninstalling OpenCreator](installation-and-safety.md#uninstalling-opencreator).
 
 -   :material-save: **Want a firmware that updates according to user suggestions**
 
@@ -94,19 +96,55 @@ and a web UI. It's in public beta, so it suits some people more than others.
 
     ---
 
-    More is on the way, including more accurate pressure advance tuned to your filament, and stall
-    and skipped step detection (StallGuard-like) on X, Y and Z, to even better VFA testing and compensation.
+    More is on the way, including more accurate pressure advance tuned to your filament, and better
+    stall and skipped step detection on X, Y and Z (an early, off-by-default
+    [motion guard](printer-features.md#motion-guard) is already in), to even better VFA testing and compensation.
 
 </div>
 
 ## CFW may not be for you yet if you
 
-- **Rely on the stock touchscreen.** GrumpyScreen replaces it fully, new UI.
-- **Use FlashForge's app, cloud or FlashStudio.** These go away once FlashForge's services are gone.
+- **Rely on the stock touchscreen.** GrumpyScreen replaces it fully, with a new UI. HelixScreen is also offered, with
+  limited support: it can cause "Timer too close" print stops. You can also run without a touchscreen UI.
+- **Use FlashForge's app, cloud or FlashStudio.** These stop working, because FlashForge's printer software no longer runs.
+  Use Fluidd or Mainsail, and OrcaSlicer with the [OpenCreator slicer setup](slicer-config.md).
 - **Care about your warranty.** Installing mods may void it. You can clean up any traces but they still may figure it out.
 - **Want official support.** You can't ask FlashForge for software support if you're on custom firmware.
 - **Have zero prior experience with 3D printing.** You're expected to have at least a basic understanding of Klipper. We can help, but we aren't perfect.
 - **Your main language is anything other than English.** Currently, multi-lingual support is basic and not automatic. In development!
+- **Can't give the printer internet during the install.** Entware, Kalico, Moonraker and the web UIs are downloaded
+  while installing.
+- **Have little free storage.** A new install needs 2 GB free on `/usr/data`. The installer's
+  [Clean up storage](installer.md#clean-up-storage) can free space, but deletes print files, videos and logs.
+
+## What changes compared to stock
+
+| | On OpenCreator CFW |
+| --- | --- |
+| Firmware on the printer | OpenCreator's launcher replaces FlashForge's `firmwareExe` and starts Kalico, Moonraker and nginx |
+| MCU boards | OpenCreator's firmware, flashed by the installer and kept current by updates |
+| Web interface | Fluidd or Mainsail |
+| Touchscreen | GrumpyScreen, HelixScreen or none, instead of FlashForge's UI |
+| Slicer | OrcaSlicer over Moonraker, see [Slicer Configuration](slicer-config.md) |
+| Updates | The web UI's update manager, and new installer releases |
+| Root login | A root login over SSH and SFTP, see [Root login](installer.md#root-login) |
+| Add-ons | [Plugins](plugins.md) with `oc-plugin` |
+
+FlashForge's current firmware stays on the printer. Only the launcher is swapped, and the
+stock one is kept, which is why going back is quick. More on the differences is
+in [The difference with OpenCreator](different.md).
+
+## Things to check first
+
+- Your FlashForge firmware is between 1.7.8 and 2.0.0. See
+  [Supported FlashForge firmware](installation-and-safety.md#supported-flashforge-firmware).
+  A newer FlashForge release needs a newer installer; until then the installer
+  stops without changing anything.
+- You have a FAT32 USB drive for the installer and its backup.
+- You're happy to leave the printer powered on for the install, which often
+  takes 30 minutes or more.
+- You can use SSH, or are willing to learn. Some steps, such as changing the
+  root password or switching touchscreen UIs with `oc-switchscreen`, are done over SSH.
 
 ## Not sure?
 

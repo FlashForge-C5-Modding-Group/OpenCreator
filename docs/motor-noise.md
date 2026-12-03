@@ -74,10 +74,13 @@ is one, picks up the first tool (the weight it prints with), parks in the
 middle, calibrates
 X and then Y, and ends with `SAVE_CONFIG`. Add `AXIS=X` or `AXIS=Y` for one
 motor, or `SAVE=0` to leave saving for later. Underneath it runs
-`MCLIB_RIPPLE_CALIBRATE STEPPER=stepper_x` (and `stepper_y`).
+`MCLIB_RIPPLE_CALIBRATE STEPPER=stepper_x` (and `stepper_y`). **VFA +
+Graphs** (`VFA_MOTORS_GRAPH`) also measures each motor before and after and
+draws a graph of each into `vfa/` in the config folder.
 
 For each motor it moves along the diagonal that turns only that motor. First a
-quick sweep (20 speeds from 10 to 150 mm/s, about 35 seconds) finds where it
+quick sweep (20 speeds spread on a log scale from 10 to 150 mm/s, about 35
+seconds) finds where it
 vibrates most: usually where the 4, 2 and 1 times ripples cross the frame's
 resonance, around 13, 27 and 50-55 mm/s on a Creator 5 Pro, plus one faster
 speed. It then calibrates the 1, 2, 4, 6 and 8 times ripples together at up to
@@ -103,17 +106,35 @@ with two small test corrections on every multiple at once; the vibration
 changes in proportion, which gives the correction that cancels each one. Two
 more moves refine them together, and a correction is only kept if it takes off
 at least 20%. Both directions are measured on the same out-and-back move, and
-each speed starts from the last one's corrections.
+each speed starts from the last one's corrections. A multiple is only
+calibrated at a speed where its frequency is between 20 and 700 Hz: below
+20 Hz the accelerometer's noise swamps it. Corrections are capped at 0.06 A;
+good ones on the Creator 5 stay under 0.05 A.
 
 Then it checks the mainboard's lag: if any were left over, each multiple's
-corrections would turn steadily with speed. It finds the delay that makes them
-agree best and saves it with them (`vfa_delay`). Last, the new corrections are
-measured against the old ones at the same speeds, and only kept if they leave
-at least 10% less vibration.
+corrections would turn steadily with speed. It tries delays from 0 to 400 µs
+and takes the one that makes them agree best, but only if it tightens them by
+at least 20%; otherwise the old delay stays. It saves it with them
+(`vfa_delay`).
 
+Last, the new corrections, the old ones and none at all are measured at the
+same speeds, alternately (old, new, off, off, new, old), so a drift during
+the run weighs on all three alike. Each multiple is judged on its own: it
+takes the new correction only if that beats the old one in both pairs and by
+at least 5% on average. Then, per direction, if no correction beats the
+chosen one the same way, that direction is turned off. When the delay
+changed, old or new is first chosen for all multiples together, since old
+corrections only fit their own delay. If nothing changes, the old correction
+stays, nothing is saved, and the console says the calibration didn't reduce
+the vibration. Otherwise it prints, per multiple, which it kept and the mean
+vibration with the new, the previous and no correction, forward and reverse.
+
+The other commands and the `[mclib_ripple]` options are listed on
+[VFA compensation](vfa-compensation.md#macros-and-options).
 `MCLIB_RIPPLE_MEASURE STEPPER=stepper_x SPEED=30` shows the vibration at each
 multiple at one speed, and `MCLIB_SET_RIPPLE STEPPER=stepper_x` shows the
-saved corrections and delay.
+saved corrections and delay. How the mainboard applies them is on
+[MCLib and motor control](architecture/motor-control.md#vfa-correction).
 
 ### With VFA compensation
 

@@ -37,3 +37,133 @@ Gadget mode Klipper / RPI Klipper is very close to what AnyCubic's modding scene
 and a lot of initial inspiration was taken to go this route over direct MCU soldering,
 as it may not be possible on this board, as there has been no direct way (yet) to
 solder and allow USB passthrough for the MCUs.
+
+## What's on the printer
+
+OpenCreator CFW replaces FlashForge's printer software with a standard
+Klipper-style stack. The [Architecture](architecture/index.md) section covers
+each part in depth.
+
+| Part | What it is | More |
+| --- | --- | --- |
+| Kalico | The Klipper host, plus OpenCreator's Creator 5 modules (toolchanger, motor control, dryer, power loss recovery) | [Interfaces](architecture/interfaces.md#kalicos-creator-5-modules) |
+| MCU firmware | Kalico firmware on all four boards: mainboard, eBoard, heaterBoard and levelBoard | [Firmware, installer and updates](architecture/firmware-and-updates.md#mcu-firmware) |
+| Moonraker, Fluidd, Mainsail | The API and web UIs, mainstream versions with an OpenCreator theme | [Interfaces](architecture/interfaces.md#klipper-moonraker-and-the-web-ui) |
+| Touchscreen | GrumpyScreen or HelixScreen, one at a time (see [below](#touchscreen)) | [Interfaces](architecture/interfaces.md#touchscreen) |
+| Startup scripts | Bring up the clock, SFTP, USB, the MCUs, Klipper, Moonraker, the camera and the screen at boot | [Boot and services](architecture/boot-and-services.md#startup-scripts) |
+| Configs | Plain Klipper configs in `/usr/data/opencreator/klipper/config`, merged on update | [Making the configs yours](configs-guide.md) |
+| Updater | Keeps configs, startup files, Kalico and MCU firmware current | [Firmware, installer and updates](architecture/firmware-and-updates.md#the-updater) |
+| Plugins | Optional add-ons, installed with `oc-plugin` | [Plugins](plugins.md) |
+
+How it's installed is in [OpenCreator Installer](installer.md). What the
+installer chose is recorded in `/usr/data/opencreator/install.json`: the
+installer version, printer model, install mode, web UI, touchscreen, backup and
+install time. A later install or update reads it to keep your choices.
+
+## Updates
+
+Updates come through Moonraker's update manager in Fluidd or Mainsail.
+Updating **opencreator** pulls the newest opencreator-fs; within a minute the
+updater on the printer then:
+
+- merges the new config templates into your configs, keeping your edits and
+  calibration (see [How updates treat your changes](configs-guide.md#how-updates-treat-your-changes));
+- updates OpenCreator's own files (startup scripts, Moonraker components,
+  Fluidd layout, plugin manager);
+- brings Kalico to the newest commit of its branch, unless a print is running;
+- flashes the MCU boards live when their firmware changed, only once
+  Moonraker confirms the printer is idle.
+
+It doesn't restart Klipper. Restart Klipper after an update so the new
+configs and code load. New startup scripts run from the next reboot.
+Kalico, Moonraker, Mainsail and Fluidd also have their own entries in the
+update manager, and each plugin adds one.
+
+## Commands over SSH
+
+Log in over SSH (see [Root login](installer.md#root-login)). These are on the
+path after the printer has booted once with OpenCreator:
+
+| Command | What it does |
+| --- | --- |
+| `oc-switchscreen` | Shows which touchscreen is on and whether it's running |
+| `oc-switchscreen grumpy` / `helix` | Switches the touchscreen, see [below](#touchscreen) |
+| `oc-plugin` | Finds, installs and manages plugins, see [Plugins](plugins.md) |
+| `oc-tunneled` | Tunneled printers only: updates OpenCreator's files on the printer, see [OpenCreator for SBC](rpi-klipper.md) |
+
+These scripts are in `/usr/data/opencreator/startup/commands/`. GrumpyScreen
+runs them from its menus too:
+
+| Script | What it does |
+| --- | --- |
+| `support-zip.sh` | Packs logs, configs and system details into `support.zip`, see [Getting help](#getting-help) |
+| `restart-klipper.sh` | Stops Klippy; `10-klipper.sh` starts it again |
+| `restart-gui.sh` | Stops the touchscreen; its startup script starts it again |
+| `restart-wifi.sh` | Asks the Wi-Fi network for a new address |
+
+Run them with `sh`, for example
+`sh /usr/data/opencreator/startup/commands/support-zip.sh`.
+
+## Touchscreen
+
+Only one touchscreen UI runs at a time. Which one is the `"touchscreen"` value
+in `/usr/data/opencreator/install.json`:
+
+| Value | Screen |
+| --- | --- |
+| `yes` | GrumpyScreen |
+| `helix` | HelixScreen |
+| `no` | None |
+
+The installer writes it, and `oc-switchscreen` changes it. At every boot,
+`40-grumpyscreen.sh` and `41-helixscreen.sh` read it, and the screen that
+wasn't chosen has its binary made non-executable and isn't started. That boot
+check matters: an update from Moonraker's update manager unpacks a screen's
+binary as executable again, which would otherwise start both screens.
+
+`oc-switchscreen grumpy` or `oc-switchscreen helix` switches right away, with
+no reboot, and the choice stays after one. It stops both screens and their
+startup loops, then starts the chosen one. It refuses with:
+
+| Message | Why |
+| --- | --- |
+| `a print is running; switch after it ends` | A print is running or paused. HelixScreen needs about 60 MB more memory than GrumpyScreen |
+| `<screen> isn't installed. Install it with the OpenCreator Installer (touchscreen setting).` | That screen was never installed |
+| `run it as root` | You aren't logged in as root |
+
+If the command isn't found yet, run it as
+`sh /usr/data/opencreator/startup/commands/oc-switchscreen`.
+
+## Getting help
+
+Ask in the Discord (linked on the [home page](index.md)) and attach a support
+zip. To make one, use the support zip command in GrumpyScreen's menu, or run
+over SSH:
+
+```sh
+sh /usr/data/opencreator/startup/commands/support-zip.sh
+```
+
+It writes `support.zip` to the config folder, so you can download it from
+Fluidd or Mainsail's config file list. It holds:
+
+- the last 2 MB of `printer.log`, `moonraker.log`, `AFC.log` and every log in
+  `/tmp` (the startup scripts, the updater, the launcher);
+- every `.cfg` in the config folder and `AFC/`, and `moonraker.conf`, with
+  URLs, passwords, tokens, secrets and keys replaced by `<removed>`;
+- system details: date, kernel, `install.json`, the Kalico and opencreator-fs
+  commits, free space, memory and running processes.
+
+Logs in `/tmp` are lost on reboot, so make the zip before you restart the
+printer. Where each log comes from is in
+[Printer layout](architecture/printer-layout.md#logs).
+
+## Common messages
+
+| Message | What it means |
+| --- | --- |
+| `Missing dock confirmation for T0,T1,T2,T3; motion blocked` | A head is neither seen in its dock nor on the carriage. Right after a Klipper restart this can show for a few minutes while the boards settle; wait and home again. If it stays, check that every head sits fully in its dock |
+| `Multiple heads appear attached; motion blocked` | More than one head reads as picked up. Check the heads and docks before moving anything |
+| `Conflicting dock/grab sensors; motion blocked` | A head reads as both docked and picked up |
+| `<file>.conflict` in the config folder | An update changed lines you also changed; see [Resolving a conflict](configs-guide.md#resolving-a-conflict) |
+| `Creator 5 bed soak skipped: bed target ... is below 45 C` | Bed soak is on, but the bed target is too low to need it |

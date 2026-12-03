@@ -135,13 +135,33 @@ running on a Raspberry Pi or similar microcomputer that has several times the po
 
 1. Make sure the printer is on any FlashForge firmware, then plug in the
    [OpenCreator Installer](installer.md) media as outlined on the [installation page](installation-and-safety.md)
-2. Click to use "Tunneled", and choose whether to install the GrumpyScreen touchscreen
-3. Wait for installation to finish. The printer needs internet: it installs Entware, LoopScript
-   and the socat bridge ([details](installer.md#what-gets-installed))
+2. Click to use "Tunneled". A warning asks you to read this page and have an SBC with USB
+   gadget mode ready; **I understand** unlocks after 30 seconds. Then choose the touchscreen:
+   GrumpyScreen, HelixScreen or none
+3. Wait for installation to finish. The printer needs internet: it installs Entware, LoopScript,
+   a hard-float Python (which `oc-tunneled` and `oc-plugin` run on) and the socat bridge
+   ([details](installer.md#what-gets-installed)). No Klipper, Moonraker or web UI is installed on
+   the printer in this mode
 4. Restart your printer
 5. If you installed GrumpyScreen, it opens up for a Moonraker printer. Edit
    `/usr/data/grumpyscreen/grumpyscreen.cfg` and set `host:` under `[moonraker]` to your
-   Pi's IP address
+   Pi's IP address. HelixScreen's setup wizard asks for the SBC's address itself
+
+What the tunnel step does:
+
+1. Downloads opencreator-tunnel and copies its `printer-socat` folder (`c5_socat.py` and
+   `identify_monitor.c`) to `/usr/prog/c5-tunnel-socat`.
+2. Copies the bundled usb-serial modules there too, unless the kernel has usb-serial built in.
+   FlashForge's kernel 2.0.8 has none; `c5_socat.py` loads them only there.
+3. Checks `c5_socat.py` with the printer's Python 3.8 and builds `identify_monitor` with
+   Entware's gcc.
+4. Makes `/usr/data/opencreator/tunneled/tunneled.sh` executable. That's the switch: from the
+   next boot, `firmwareExe` runs it instead of the normal startup, so the printer only runs the
+   bridge and its touchscreen. What it starts is on
+   [Boot and services](architecture/boot-and-services.md#tunneled-printers).
+
+Installing in SoC mode again over a tunneled printer makes `tunneled.sh` non-executable, which
+switches the printer back to running Klipper itself.
 
 ### On the SBC
 
@@ -203,6 +223,32 @@ next reboot. Klipper's config and the MCU firmware aren't touched. On a printer 
 rebooted since the update that added the command, run
 `sh /usr/data/opencreator/tunneled/oc-tunneled` instead.
 
+What `oc-tunneled` does, in order:
+
+1. If the clock still says 1970 (the printer has no clock battery), starts setting it from the
+   network and waits up to 60 s, since git refuses HTTPS certificates until then.
+2. Pulls opencreator-fs in `/usr/data/opencreator/opencreator-fs` (local changes there are
+   overwritten) and prints the old and new commit.
+3. Pulls opencreator-tunnel into `/usr/data/opencreator/opencreator-tunnel` and updates the socat
+   bridge in `/usr/prog/c5-tunnel-socat` when it changed: `c5_socat.py` only if it passes a
+   Python 3.8 check, `identify_monitor` only if it builds. The running bridge isn't restarted,
+   since nothing on the printer can tell whether the SBC is printing; reboot the printer to run
+   the new one.
+4. Runs the OpenCreator updater for OpenCreator's own folders.
+
+A new `oc-tunneled` arrives through that last step, so a change to the command itself only
+takes effect from the run after.
+
+| Message | What to do |
+| --- | --- |
+| `oc-tunneled: run it as root` | log in as root |
+| `oc-tunneled: git not found (Entware)` | Entware is missing or broken; run the installer again |
+| `the clock still says ...; check the network, or set it with date -s` | the printer has no network; fix Wi-Fi, or set the date by hand |
+| `fetch failed (no network?)` | the printer can't reach GitHub |
+| `this printer isn't in tunnel mode; its own updater already does this every minute` | a SoC install; nothing to do |
+| `the new c5_socat.py fails the Python 3.8 check; the bridge is left as it is` | the old bridge keeps running; try again after the next opencreator-tunnel update |
+| `identify_monitor didn't build; the old one is kept` | same as above |
+
 ### OpenCreator Fluidd theme
 
 An extra-dark Fluidd theme with the OpenCreator logo and orange accents is installed into
@@ -217,6 +263,17 @@ Tunneled IPs do not get automatically changed in GrumpyScreen.
 Check `/usr/data/opencreator/klipper/config/` for the GrumpyScreen config if you've previuosly run SoC.
 
 The other one is at `/usr/data/grumpyscreen/` for the GrumpyScreen one if you've never launched SoC before.
+
+### Switching touchscreens
+
+To change between GrumpyScreen and HelixScreen later, SSH into the printer and run
+`oc-switchscreen grumpy` or `oc-switchscreen helix`. `oc-switchscreen` on its own shows which
+one is on and running.
+
+### Plugins
+
+Plugins with startup items for tunneled printers run on the printer at boot. See
+[Plugins](plugins.md#tunneled-printers).
 
 ## Extra notes
 

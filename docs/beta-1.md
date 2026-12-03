@@ -213,6 +213,9 @@ brings.
   The stock calibration is still there for the console as
   `STEPPER_RESONANCE_FACTORY_CALIBRATE`; see
   [VFA compensation](vfa-compensation.md#the-stock-damping-calibration).
+  **VFA + Graphs** came back in release `0.1.3` as `VFA_MOTORS_GRAPH`: the same
+  calibration, which also measures each motor before and after and draws a graph
+  of each to `config/vfa/` (about 8 minutes).
 - Using a plugged-in USB drive as the G-code folder was tried and taken out
   again.
 
@@ -220,3 +223,12 @@ brings.
 
 It's a beta: report anything odd on the [Discord](https://discord.gg/RsdkqDtfww),
 with the version number of the release you're on.
+
+To find the version, look at the opencreator-fs entry in Fluidd's or
+Mainsail's update manager, or see
+[Which version you have](status-and-roadmap.md#which-version-you-have).
+For logs, run `sh /usr/data/opencreator/startup/commands/support-zip.sh` over
+SSH: it writes `support.zip` with the recent logs, your configs (with tokens
+and passwords removed) and the versions to the config folder, where you can
+download it from the web UI. See
+[Early boot](early-boot.md#troubleshooting) for what it contains.
