@@ -114,7 +114,14 @@ nav:
   - Printable Mods: printable-mods.md
   - Games: games.md
   - Technical Reference:
-    - Architecture: architecture.md
+    - Architecture:
+      - architecture/index.md
+      - Printer-side layout: architecture/printer-layout.md
+      - Boot and services: architecture/boot-and-services.md
+      - MCLib and motor control: architecture/motor-control.md
+      - Firmware, installer and updates: architecture/firmware-and-updates.md
+      - Interfaces: architecture/interfaces.md
+      - Hardware: architecture/hardware.md
     - Early boot and recovery stick: early-boot.md
     - MCU development and verification: mcu-development.md
     - Print workflow: print-workflow.md

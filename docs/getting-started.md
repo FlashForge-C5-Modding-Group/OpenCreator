@@ -13,7 +13,7 @@ If you want to improve a stock printer today, start with the
 Follow the prerequisites for each individual modification.
 
 If you are contributing to CFW, start with [Project layout](project-layout.md)
-and [Architecture](architecture.md). The printer configuration lives in
+and [Architecture](architecture/index.md). The printer configuration lives in
 `opencreator-fs/fs/usr/data/config`, while the Creator 5 Klipper modules and
 MCU code live in `kalico`. The detailed toolchanger development notes are
 in `CREATOR5_TOOLCHANGER.md` inside the configuration tree.

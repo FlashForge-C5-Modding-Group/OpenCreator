@@ -61,4 +61,4 @@ there is supposed to be another printer coming out with the same
 MCU but as a revision, not a new release.
 
 How MCLib drives the motors, and how Kalico's replacement for it works,
-is documented in [Architecture](architecture.md#mclib-and-motor-control).
+is documented in [MCLib and motor control](architecture/motor-control.md).
