@@ -1,0 +1,132 @@
+# Installing step by step
+
+This page goes through every page of the [OpenCreator Installer](index.md) in
+order, as you see them on the printer's touchscreen. The short version of the
+whole install is in
+[Steps to install OpenCreator](../installation-and-safety/index.md#steps-to-install-opencreator).
+
+## The first install
+
+1. **Welcome.** Tap **Get started** to check the printer.
+2. **Checking.** The installer reads the printer model and FlashForge kernel
+   package. Everything is installed next to the stock software on the
+   writable partitions. The bottom of the screen shows the
+   installer version, the MCU firmware on the drive (and what the boards last
+   got, if OpenCreator flashed them before), the kernel package and the build
+   date.
+
+    [![Installer checking the printer, with the OpenCreator logo](../../assets/images/installer/check.png){ .oc-shot loading=lazy }](../../assets/images/installer/check.png)
+
+    Warnings found here (low space, a missing backup folder, other custom
+    firmware or old Moonraker copies that will be backed up and removed) are
+    shown on the next page. See [Warnings](messages.md#warnings).
+
+3. **Where should Klipper run?** *On printer SoC* installs everything on the
+   printer. *Tunneled* turns the printer's board into a bridge for an SBC.
+   Both work on every supported FlashForge firmware version.
+
+    [![Where should Klipper run? On printer SoC, Tunneled and Clean up storage](../../assets/images/installer/mode.png){ .oc-shot loading=lazy }](../../assets/images/installer/mode.png)
+
+    Choosing *Tunneled* first shows **Tunneled mode: read this first**: you must
+    have read [OpenCreator for SBC](../../cfw/rpi-klipper/index.md) and have an SBC with USB
+    gadget mode, such as a Pi Zero 2 W or a Pi 4/5 on its USB-C port, or the
+    printer won't work. **I understand** unlocks after 30 seconds. The warning
+    is skipped when the printer is already tunneled.
+
+4. **Web interface** (SoC only): Fluidd (recommended) or Mainsail. Both are installed; the
+   one you pick is the one the printer's web page shows.
+
+    [![Choose web interface: Fluidd (recommended) or Mainsail](../../assets/images/installer/web.png){ .oc-shot loading=lazy }](../../assets/images/installer/web.png)
+
+5. **Touchscreen**: *GrumpyScreen (recommended)*, *HelixScreen* or *No*.
+   HelixScreen has limited support: it uses a lot of the printer's CPU and
+   memory, which Klipper needs too, so a print may stop with
+   "Timer too close". A warning page asks you to accept that first. It's
+   installed from its newest release, betas included, using its build for the
+   FlashForge AD5X, which has the same chip. See [Touchscreen choice](what-gets-installed.md#touchscreen-choice).
+
+    [![Install touchscreen UI? page](../../assets/images/installer/touch.png){ .oc-shot loading=lazy }](../../assets/images/installer/touch.png)
+
+6. **Ready to install** shows the printer, mode, web UI and touchscreen you
+   chose. *Back up and install* starts; *Install without backup* skips the
+   backup (faster when re-running). If the model wasn't detected, installing
+   is blocked here. If a new install doesn't have 2 GB free on `/usr/data`,
+   this page says *Not enough free space* and offers **Check again** and
+   [Clean up storage](restore-and-rollback.md#clean-up-storage) instead.
+
+    [![Ready to install: printer, mode, web UI and touchscreen summary](../../assets/images/installer/ready.png){ .oc-shot loading=lazy }](../../assets/images/installer/ready.png)
+
+7. **Installing** shows each step live with its number (*Step 3 of 11*), a
+   progress bar, elapsed time and a rotating tip. The installer says it often
+   takes 30 minutes or more: Entware, the Python packages and the MCU firmware
+   are installed one after another. Don't power off. What each step does is in
+   [What gets installed](what-gets-installed.md).
+
+    [![Installing, with the current step, progress bar and elapsed time](../../assets/images/installer/installing.png){ .oc-shot loading=lazy }](../../assets/images/installer/installing.png)
+
+8. **Installation complete**: unplug the USB drive, then turn the printer off
+   and on with its power switch. There's no reboot button.
+   On a tunneled printer with GrumpyScreen, it reminds you to set `host` under
+   `[moonraker]` in `/usr/data/grumpyscreen/grumpyscreen.cfg` to your SBC's
+   address; until then the screen can't reach Klipper. HelixScreen's setup
+   wizard asks for the SBC's Moonraker address (port 7125) on its first start.
+
+    [![Installation complete](../../assets/images/installer/done.png){ .oc-shot loading=lazy }](../../assets/images/installer/done.png)
+
+If a step fails, the installer shows *Installation stopped* instead. See
+[Installer messages](messages.md#errors).
+
+## Other start pages
+
+### Already installed
+
+If the printer already has OpenCreator from the same installer version, the
+installer opens on **OpenCreator is up to date**:
+
+[![OpenCreator is up to date: Recovery, Update Configs, Update again and Clean up storage](../../assets/images/installer/installed.png){ .oc-shot loading=lazy }](../../assets/images/installer/installed.png)
+
+- **Update again** re-runs the update with the current setup.
+- **Recovery** runs the whole setup again, as above.
+- **Update Configs** asks the same questions (where Klipper runs, web UI,
+  touchscreen), then shows only what differs from the current setup and
+  changes just that. For example, switching from *On printer SoC* to
+  *Tunneled* only installs the bridge, and switching back only installs what
+  SoC mode needs and isn't on the printer yet. Switching web UI changes which
+  one the printer serves; turning a touchscreen off keeps it on
+  the printer but stops starting it. Nothing is backed up. Anything the new
+  setup needs that isn't on the printer yet is downloaded, so the printer
+  needs internet. Reboot afterwards.
+- **Restore backup** and **Rollback to stock** show up when there's a backup or
+  the model is known. See [Restore, rollback and clean-up](restore-and-rollback.md).
+
+### Update available
+
+With an older OpenCreator installed, it opens on **Update available**, which
+updates in place with the setup shown. Your configs and files are kept; OpenCreator
+files you changed are saved to the backup. *Back up and update* and
+*Update without backup* both keep the setup; *Change setup* asks the questions
+again.
+
+[![Update available: 0.0.3 to Public Alpha 4, with the setup that's kept](../../assets/images/installer/update.png){ .oc-shot loading=lazy }](../../assets/images/installer/update.png)
+
+If `firmwareExe` is back to stock on a printer that has had OpenCreator (after
+a rollback or a FlashForge update), the installer warns
+*firmwareExe is back to stock, so OpenCreator is not running. Continuing will reinstall OpenCreator.*
+and runs a full install, flashing the MCUs even if they were current, since
+stock firmware may have been put back on them.
+
+### No internet
+
+Without internet, it lists the Wi-Fi networks it can see. Tap one and type its
+password on the screen's keyboard. Quit starts the printer normally. After
+joining, the installer sets the printer's clock, since HTTPS downloads fail on
+a wrong date and the printer has no hardware clock.
+
+[![No internet connection: a list of Wi-Fi networks with their signal strength](../../assets/images/installer/offline.png){ .oc-shot loading=lazy }](../../assets/images/installer/offline.png)
+
+### Unsupported FlashForge firmware
+
+On a kernel package the installer doesn't know, it opens on
+*Unsupported FlashForge firmware* and stops without changing anything; only
+**Clean up storage** is offered. The packages it knows are listed in
+[Supported kernel packages](safety.md#supported-kernel-packages).
