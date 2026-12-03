@@ -104,9 +104,10 @@ you can join one from the screen.
    Entware, the Python packages and the MCU firmware are installed one after
    another, and the backup adds to that. Don't power off; the MCU firmware is
    flashed last.
-5. When it finishes, tap **Reboot now** and unplug the USB drive. A drive left
-   plugged in can be picked up again on the next boot.
-6. After rebooting you'll see the new boot logo, the touchscreen UI you chose,
+5. When it finishes, unplug the USB drive, then turn the printer off and on
+   with its power switch. Unplug first: a drive left plugged in can be picked
+   up again on the next start.
+6. After it starts you'll see the new boot logo, the touchscreen UI you chose,
    and Fluidd or Mainsail in your browser at the printer's IP address.
 7. Work through the [first-time setup](printer-features.md#first-time-setup) dialog in the web UI.
 8. Set up your slicer for OpenCreator: follow [Slicer Configuration](slicer-config.md) before your first print.

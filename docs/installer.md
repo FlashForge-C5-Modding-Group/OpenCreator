@@ -111,13 +111,14 @@ flowchart TD
    are installed one after another. Don't power off.
 
    [![Installing, with the current step, progress bar and elapsed time](assets/images/installer/installing.png){ .oc-shot loading=lazy }](assets/images/installer/installing.png)
-8. **Installation complete**: reboot from the button, then unplug the USB drive.
+8. **Installation complete**: unplug the USB drive, then turn the printer off
+   and on with its power switch. There's no reboot button.
    On a tunneled printer with GrumpyScreen, it reminds you to set `host` under
    `[moonraker]` in `/usr/data/grumpyscreen/grumpyscreen.cfg` to your SBC's
    address; until then the screen can't reach Klipper. HelixScreen's setup
    wizard asks for the SBC's Moonraker address (port 7125) on its first start.
 
-   [![Installation complete with a Reboot now button](assets/images/installer/done.png){ .oc-shot loading=lazy }](assets/images/installer/done.png)
+   [![Installation complete](assets/images/installer/done.png){ .oc-shot loading=lazy }](assets/images/installer/done.png)
 
 ### Already installed
 

@@ -47,7 +47,7 @@ reinstalling.
 3. Choose where Klipper runs, the web UI and the touchscreen, then
    *Back up and install*. Leave the printer powered on; it often takes 30
    minutes or more.
-4. Tap **Reboot now** and unplug the drive.
+4. Unplug the drive, then turn the printer off and on with its power switch.
 
 The full steps, with every page of the installer, are in
 [Steps to install OpenCreator](installation-and-safety.md#steps-to-install-opencreator)
