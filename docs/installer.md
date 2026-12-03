@@ -219,7 +219,7 @@ and stops without changing anything.
     | Timelapse | moonraker-timelapse, kept current by Moonraker's update manager. |
     | Web UI | The latest Mainsail and Fluidd; the printer's web page (port 80) shows the one you chose. |
     | Touchscreen | The latest [GrumpyScreen](https://github.com/FlashForge-C5-Modding-Group/grumpyscreen) release, or HelixScreen, if chosen. |
-    | Root login and SFTP | Adds the root login for SSH, and SFTP on the same login. See [Root login](#root-login). |
+    | Root login and SFTP | Adds the root login `opencreator` (password `FlashForge2026`) for SSH, and SFTP on the same login. See [Root login](#root-login). |
     | Dryer | Turns on the dryer config only when a VDS dryer answers. See [Filament dryer](printer-features.md#filament-dryer-vds). |
     | MCU firmware | Last of all: flashes all four boards (eBoard, heaterBoard, levelBoard, mainBoardGD) from the package on the USB drive, after checking its checksum. Skipped if the boards already run that firmware. On kernel 2.0.8 the boards are flashed at the next power-on instead. |
     | Camera firmware | Updates the camera to FlashForge's camera firmware 1226 from their 2.0.0 update, which they ship but don't flash. Only an older camera is flashed; any problem is only a warning. |
@@ -300,8 +300,8 @@ into the printer:
 ssh opencreator@<printer IP>
 ```
 
-Its default password is printed in the installer's log when the login is added
-(the *Root login added* line). Tap **Log** on the installer, or open
+Its default password is `FlashForge2026`. The installer's log shows it too
+(the *Root login added* line): tap **Log** on the installer, or open
 `opencreator/backups/opencreator-installer.log` on the USB drive.
 
 !!! warning "Change the password"
