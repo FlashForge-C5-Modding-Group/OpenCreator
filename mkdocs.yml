@@ -93,6 +93,9 @@ markdown_extensions:
 plugins:
   - search
 
+nav:
+  - Home: index.md
+  - What's new in Beta 1: beta-1.md
   - Getting Started:
     - Is OpenCreator CFW for you?: getting-started/is-cfw-for-you.md
     - Getting started: getting-started/index.md
