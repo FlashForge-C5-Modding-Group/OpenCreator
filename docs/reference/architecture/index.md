@@ -78,14 +78,14 @@ the eBoard behind a TMC2209.
 
 In tunnel mode the SoC runs none of Klipper, Moonraker or the web UI. A socat
 bridge forwards the four boards to a single-board computer over USB, and
-Klipper runs there. See [OpenCreator for SBC](../../cfw/rpi-klipper.md) and
+Klipper runs there. See [OpenCreator for SBC](../../cfw/rpi-klipper/index.md) and
 [Boot and services](boot-and-services.md#tunneled-printers).
 
 ## Related pages
 
 - [Early boot and recovery stick](../early-boot.md): the boot hook that starts OpenCreator before stock's startup script.
-- [MCU development and verification](../mcu-development.md): the boards, the shared extruder and its pins.
-- [Print workflow](../print-workflow.md): what `C5_PRINT_START` does.
-- [VFA compensation](../vfa-compensation.md) and [Quieter motors](../motor-noise.md): the motor corrections in detail.
-- [Plugins](../plugins.md): how plugins hook into Kalico and Moonraker.
+- [MCU development and verification](../mcu-development/index.md): the boards, the shared extruder and its pins.
+- [Print workflow](../print-workflow/index.md): what `C5_PRINT_START` does.
+- [VFA compensation](../vfa-compensation/index.md) and [Quieter motors](../motor-noise/index.md): the motor corrections in detail.
+- [Plugins](../plugins/index.md): how plugins hook into Kalico and Moonraker.
 - [Project layout](../project-layout.md): which repository holds what.

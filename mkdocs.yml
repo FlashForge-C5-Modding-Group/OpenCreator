@@ -93,27 +93,69 @@ markdown_extensions:
 plugins:
   - search
 
-nav:
-  - Home: index.md
-  - What's new in Beta 1: beta-1.md
   - Getting Started:
     - Is OpenCreator CFW for you?: getting-started/is-cfw-for-you.md
     - Getting started: getting-started/index.md
-    - Installation: getting-started/installation-and-safety.md
-    - OpenCreator Installer: getting-started/installer.md
-    - Slicer Configuration: getting-started/slicer-config.md
+    - Installation:
+      - Installation and safety: getting-started/installation-and-safety/index.md
+      - What changes on the printer: getting-started/installation-and-safety/what-changes.md
+      - Updating OpenCreator: getting-started/installation-and-safety/updating.md
+      - Going back to stock: getting-started/installation-and-safety/going-back-to-stock.md
+      - Safety: getting-started/installation-and-safety/safety.md
+      - Troubleshooting: getting-started/installation-and-safety/troubleshooting.md
+    - OpenCreator Installer:
+      - OpenCreator Installer: getting-started/installer/index.md
+      - Installing step by step: getting-started/installer/walkthrough.md
+      - What gets installed: getting-started/installer/what-gets-installed.md
+      - Restore, rollback and clean-up: getting-started/installer/restore-and-rollback.md
+      - Root login and SSH: getting-started/installer/root-login.md
+      - Installer safety features: getting-started/installer/safety.md
+      - Installer messages: getting-started/installer/messages.md
+    - Slicer Configuration:
+      - Slicer Configuration: getting-started/slicer-config/index.md
+      - Slicer settings: getting-started/slicer-config/settings.md
+      - Machine G-code and notower: getting-started/slicer-config/machine-gcode.md
+      - Slicer troubleshooting: getting-started/slicer-config/troubleshooting.md
+    - Troubleshooting: getting-started/troubleshooting.md
+    - Frequently asked questions: getting-started/faq.md
   - OpenCreator Legacy: legacy/index.md
   - OpenCreator CFW:
-    - cfw/index.md
-    - Features: cfw/cfwfeatures.md
-    - OpenCreator for SBC: cfw/rpi-klipper.md
-    - What makes us different: cfw/different.md
-    - How to toggle features: cfw/toggle-features.md
-    - Making the configs yours: cfw/configs-guide.md
-    - ACE Pro and ACE 2 Pro: cfw/ace.md
-  - Printable Mods: extras/printable-mods.md
-  - Games: extras/games.md
+    - Overview: cfw/index.md
+    - Feature status: cfw/status.md
+    - Full feature set: cfw/cfwfeatures.md
+    - Touchscreen: cfw/touchscreen.md
+    - Commands and support: cfw/support.md
+    - OpenCreator for SBC:
+      - Overview: cfw/rpi-klipper/index.md
+      - Set up the SBC: cfw/rpi-klipper/sbc-setup.md
+      - Set up and update the printer: cfw/rpi-klipper/printer-setup.md
+      - Touchscreen and plugins: cfw/rpi-klipper/touchscreen.md
+    - What makes us different:
+      - Overview: cfw/different/index.md
+      - Performance and motion: cfw/different/performance.md
+      - Everyday use and recovery: cfw/different/everyday-use.md
+    - How to toggle features:
+      - Overview: cfw/toggle-features/index.md
+      - Per-print overrides and defaults: cfw/toggle-features/print-start-and-defaults.md
+      - Purge wipe and door notifications: cfw/toggle-features/purge-wipe-and-doors.md
+    - Making the configs yours:
+      - Overview: cfw/configs-guide/index.md
+      - Updates and conflicts: cfw/configs-guide/updates.md
+      - Your own overrides: cfw/configs-guide/overrides.md
+    - ACE Pro and ACE 2 Pro:
+      - Overview: cfw/ace/index.md
+      - Unit, lanes and hubs: cfw/ace/configuration.md
+      - Commands: cfw/ace/commands.md
+      - Drying: cfw/ace/drying.md
+      - Multiplexing: cfw/ace/multiplexing.md
+      - Spool tags and firmware: cfw/ace/tags-and-firmware.md
+      - Troubleshooting: cfw/ace/troubleshooting.md
+  - Extras:
+    - Overview: extras/index.md
+    - Printable Mods: extras/printable-mods.md
+    - Games: extras/games.md
   - Technical Reference:
+    - reference/index.md
     - Architecture:
       - reference/architecture/index.md
       - Printer-side layout: reference/architecture/printer-layout.md
@@ -123,14 +165,46 @@ nav:
       - Interfaces: reference/architecture/interfaces.md
       - Hardware: reference/architecture/hardware.md
     - Early boot and recovery stick: reference/early-boot.md
-    - MCU development and verification: reference/mcu-development.md
-    - Print workflow: reference/print-workflow.md
-    - Printer Features: reference/printer-features.md
-    - VFA compensation: reference/vfa-compensation.md
-    - Quieter motors: reference/motor-noise.md
-    - Plugins: reference/plugins.md
+    - Printer Features:
+      - reference/printer-features/index.md
+      - First-time setup: reference/printer-features/first-time-setup.md
+      - Menus: reference/printer-features/menus.md
+      - Calibration: reference/printer-features/calibration.md
+      - Flow calibration: reference/printer-features/flow-calibration.md
+      - Tool offsets and docks: reference/printer-features/tool-calibration.md
+      - Camera and timelapse: reference/printer-features/camera-and-timelapse.md
+      - Sensors and safety: reference/printer-features/sensors-and-safety.md
+      - Wired Ethernet: reference/printer-features/network.md
+      - Other features: reference/printer-features/other-features.md
+    - Print workflow:
+      - reference/print-workflow/index.md
+      - Print start: reference/print-workflow/print-start.md
+      - Stop, cancel and pause: reference/print-workflow/stop-and-cancel.md
+      - Notower: reference/print-workflow/notower.md
+    - VFA compensation:
+      - reference/vfa-compensation/index.md
+      - OpenCreator calibration: reference/vfa-compensation/calibration.md
+      - Commands and saved values: reference/vfa-compensation/commands.md
+      - Stock calibration: reference/vfa-compensation/stock-calibration.md
+    - Quieter motors:
+      - reference/motor-noise/index.md
+      - Ripple correction: reference/motor-noise/ripple-correction.md
+      - Measurements: reference/motor-noise/measurements.md
+      - Phase stepping background: reference/motor-noise/phase-stepping.md
+    - Plugins:
+      - reference/plugins/index.md
+      - Using plugins: reference/plugins/using.md
+      - Plugin catalog: reference/plugins/catalog.md
+      - Writing a plugin: reference/plugins/writing.md
+    - MCU development and verification:
+      - reference/mcu-development/index.md
+      - Building and testing: reference/mcu-development/building.md
+      - Flashing: reference/mcu-development/flashing.md
+      - Pins and shared hardware: reference/mcu-development/pins.md
     - Project layout: reference/project-layout.md
   - Project:
+    - project/index.md
     - Status and roadmap: project/status-and-roadmap.md
+    - Release history: project/changelog.md
     - Contributing: project/contributing.md
     - Attributions: project/attributions.md

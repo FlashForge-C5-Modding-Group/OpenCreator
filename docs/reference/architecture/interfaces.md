@@ -17,12 +17,12 @@ instead.
 | Moonraker | Port 7125 | The HTTP and websocket API everything else uses: the web UI, the touchscreen, slicers, plugins and OpenCreator's own scripts |
 | Web UI | Port 80 | nginx (`/usr/prog/nginx`) serves Fluidd or Mainsail, whichever you chose in the installer, and passes API requests to Moonraker |
 | Cameras | Ports 8080 to 8083 | The camera streamer's own ports. The web UI's `/webcam/` paths redirect there, so nginx doesn't relay every frame |
-| SSH and SFTP | SSH server | Stock's dropbear, with SFTP through Entware's `sftp-server` (see [Root login](../../getting-started/installer.md#root-login)) |
+| SSH and SFTP | SSH server | Stock's dropbear, with SFTP through Entware's `sftp-server` (see [Root login](../../getting-started/installer/root-login.md)) |
 
 The web UI and the touchscreen both talk to the same Moonraker, so anything
 you start from one shows up in the other. Mainsail/Fluidd exposes virtual
 Misc switches for flow calibration, purge and the other
-[switches](../../cfw/toggle-features.md).
+[switches](../../cfw/toggle-features/index.md).
 
 ### Moonraker components
 
@@ -53,7 +53,7 @@ printer's Python has no matplotlib, and are run by Klipper through
 | `shaper_graph.py` | A `SHAPER_CALIBRATE` result, the way Klipper's `calibrate_shaper.py` does, using Kalico's own shaper code | `config/input_shaper/shaper_<axis>.png` |
 | `vfa_graph.py` | One motor's ripple across speeds before and after `VFA_MOTORS GRAPH=1`, per harmonic and direction | `config/vfa/vfa_<stepper>.png` |
 
-See [Input shaper graphs](../printer-features.md#input-shaper-graphs).
+See [Input shaper graphs](../printer-features/calibration.md#input-shaper-graphs).
 
 ### Fluidd
 
@@ -94,15 +94,15 @@ host modules in `klippy/extras/`:
 | `stepper_resonance_tester.py` | `[stepper_resonance_tester]` | The stock VFA damping calibration (`STEPPER_RESONANCE_*`), with OpenCreator's fixes |
 | `c5_motion_guard.py` | `[c5_motion_guard]` | Skipped step and stall detection for X, Y and Z |
 | `c5_mcu_flash.py` | `[c5_mcu_flash]` | `C5_MCU_BOOTLOADER`, which puts the eBoard, heaterboard and levelboard into their boot stage for a live firmware update |
-| `c5_board_fans.py` | `[c5_board_fans]` | The mainboard and power supply fans, from the mainboard MCU's temperature and the printer's load (see [Mainboard and power supply fans](../printer-features.md#mainboard-and-power-supply-fans)) |
+| `c5_board_fans.py` | `[c5_board_fans]` | The mainboard and power supply fans, from the mainboard MCU's temperature and the printer's load (see [Mainboard and power supply fans](../printer-features/sensors-and-safety.md#mainboard-and-power-supply-fans)) |
 | `pa_adjust.py` | `[pa_adjust]` | The eBoard's pressure-advance measurement (`PA_GET`, `PA_ACTION`), used by flow calibration |
 | `creator5_beeper.py`, `creator5_remote_beeper.py` | `[creator5_beeper]`, `[creator5_remote_beeper]` | The buzzer, through the SoC's PWM (`cmd_pwm`). The remote version works on the SoC and from a tunnel SBC, where it forwards to the printer over the USB link |
 | `creator5_midi.py` | `[creator5_midi]` | Plays MIDI files from `config/midi` on the buzzer (`PLAY_MIDI`) |
-| `creator5_dryer.py` | `[creator5_dryer]` (`printer.dryer.cfg`) | The two-chamber VDS filament dryer on the SoC's `/dev/ttyS3` (see [Filament dryer](../printer-features.md#filament-dryer-vds)) |
+| `creator5_dryer.py` | `[creator5_dryer]` (`printer.dryer.cfg`) | The two-chamber VDS filament dryer on the SoC's `/dev/ttyS3` (see [Filament dryer](../printer-features/other-features.md#filament-dryer-vds)) |
 
 Kalico also has Creator 5 changes in its core files. Its print dispatcher in
 `virtual_sdcard.py` builds a `C5_PRINT_START` line for files that don't have
-one (see [Print workflow](../print-workflow.md)), and its motion start after
+one (see [Print workflow](../print-workflow/index.md)), and its motion start after
 idle sends the first half second of steps before queuing the rest of a long
 burst, so moves after a toolchange aren't late.
 
@@ -128,9 +128,9 @@ owns the machine-specific motion and safety checks.
 - **Notower** replaces the slicer's prime tower on multi-tool prints: after
   each toolchange the new tool purges a set weight into the purge bucket.
   It's on when the G-code has a `poop=<grams>` line and uses more than one
-  tool. See [Notower](../print-workflow.md#notower-no-prime-tower).
+  tool. See [Notower](../print-workflow/notower.md).
 - **ACE units** can feed the tools through AFC. See
-  [ACE Pro and ACE 2 Pro](../../cfw/ace.md).
+  [ACE Pro and ACE 2 Pro](../../cfw/ace/index.md).
 
 All four tools share one extruder motor; see
 [Hardware](hardware.md#one-extruder-motor-four-tools).
@@ -144,4 +144,4 @@ items without touching Kalico's or Moonraker's own files. `oc-plugin`
 `10-klipper.sh` and `20-msmr.sh` sync the links before every Klipper and
 Moonraker start, and `startup.sh` starts their startup items at boot. The
 catalog shown in the plugin manager is `plugin-manager/catalog.json`.
-Everything about writing and using them is on [Plugins](../plugins.md).
+Everything about writing and using them is on [Plugins](../plugins/index.md).

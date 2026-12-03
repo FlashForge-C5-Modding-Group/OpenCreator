@@ -6,7 +6,7 @@ description: The Creator 5 and 5 Pro hardware as OpenCreator sees it, the Linux 
 
 This page lists the hardware OpenCreator drives and how it's connected, as
 far as the configs and code show it. Pin assignments for the shared extruder
-are on [MCU development and verification](../mcu-development.md).
+are on [MCU development and verification](../mcu-development/pins.md).
 
 ## The Linux SoC
 
@@ -16,7 +16,7 @@ are on [MCU development and verification](../mcu-development.md).
 | RAM | 512 MB |
 | Storage | eMMC. FlashForge's kernels run it at 25 MHz in HS200 (8-bit, 1.8 V), capped by their device tree; OpenCreator raises it to 100 MHz at boot |
 | Clock | No hardware clock: every boot starts at 1970 until the clock is set from the network |
-| Network | Wi-Fi only, from a USB adapter (`8821cu` module). A USB Ethernet adapter can be added (see [Wired Ethernet](../printer-features.md#wired-ethernet)) |
+| Network | Wi-Fi only, from a USB adapter (`8821cu` module). A USB Ethernet adapter can be added (see [Wired Ethernet](../printer-features/network.md#wired-ethernet)) |
 | Screen | A portrait framebuffer (`/dev/fb0`) with a Goodix touch panel (`gt9xx_touch` module) |
 | Buzzer | Driven by the SoC's PWM on PC12 through stock's `cmd_pwm` |
 | Camera | USB (Sunplus, `05a3:9230`), on `/dev/video0` |
@@ -73,7 +73,7 @@ the selected logical extruder becomes active.
 The single motor driver is configured on the eBoard as identical
 `[tmc2209 extruder]` through `[tmc2209 extruder3]` sections, one for each
 logical extruder for CFW.
-See [MCU development and verification](../mcu-development.md) for pin assignments.
+See [MCU development and verification](../mcu-development/pins.md) for pin assignments.
 
 ## Toolheads and sensors
 
@@ -91,7 +91,7 @@ See [MCU development and verification](../mcu-development.md) for pin assignment
   toolchanger's startup scan measures around the levelboard's calibration
   target in four directions.
 - **MCU temperatures**: the mainboard and toolhead MCUs report their
-  temperatures (see [MCU temperatures](../printer-features.md#mcu-temperatures)).
+  temperatures (see [MCU temperatures](../printer-features/sensors-and-safety.md#mcu-temperatures)).
 
 ## Creator 5 Pro only
 

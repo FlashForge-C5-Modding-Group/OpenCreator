@@ -1,8 +1,13 @@
-# SBC Installation and Configuration
+---
+description: What OpenCreator's SBC tunnel mode is, which computers it supports, and its hardware requirements and caveats.
+---
 
-SBC / RPI Klipper for replacing the Mips32 Host that comes with the printer.
-The printer's own board keeps only a serial bridge that forwards its four MCUs
-to the SBC over one USB cable. Klipper, Moonraker and Fluidd run on the SBC.
+# OpenCreator for SBC
+
+SBC / RPI Klipper replaces the printer's MIPS32 host with a Raspberry Pi or
+similar single-board computer. The printer's own board keeps only a serial
+bridge that forwards its four MCUs to the SBC over one USB cable. Klipper,
+Moonraker and Fluidd run on the SBC.
 
 ```mermaid
 flowchart LR
@@ -18,6 +23,12 @@ flowchart LR
   B --- EB[eBoard]
   B --- LB[levelBoard]
 ```
+
+| Page | What it covers |
+| --- | --- |
+| [Set up the SBC](sbc-setup.md) | Automatic and manual SBC installation, the OpenCreator Updater and the Fluidd theme |
+| [Set up and update the printer](printer-setup.md) | The installer's Tunneled option, `oc-tunneled`, and returning to SoC mode |
+| [Touchscreen and plugins](touchscreen.md) | Pointing the printer's screen at the SBC, changing screen apps, plugins and display limitations |
 
 ## Why go SBC
 
@@ -119,170 +130,13 @@ running on a Raspberry Pi or similar microcomputer that has several times the po
     instead of going silent; see `network_host` in `[creator5_remote_beeper]`.
 
 ### Known Working SBCs
-| Company | SBC | Port | Caviats |
+
+| Company | SBC | Port | Caveats |
 | --- | --- | --- | --- |
-| Raspberry Pi | RPI Zero 2w | Micro-USB Power | Needs to be overclocked by 200 MHZ, unknown GP |
-| Raspberry Pi | RPI 4b | USB-C Power | Must have a power blocker and OTG to get full performance, has full 5GP | 
+| Raspberry Pi | RPI Zero 2w | Micro-USB Power | Needs to be overclocked by 200 MHz, unknown GP |
+| Raspberry Pi | RPI 4b | USB-C Power | Must have a power blocker and OTG to get full performance, has full 5GP |
 | Raspberry Pi | RPI 5 | USB-C Power | Same as Pi 4, has full 5GP |
 | Mellow | Fly Pi Lite v2.1 | Right USB-A | Must use [FlyBian](https://github.com/0dysseusRex/fly-bian) and is slowest out of the bunch, 4GP only |
-| OrangePi | OPI Zero 2w | ??? | Unofficial support, should work out of the box, 4GP only | 
+| OrangePi | OPI Zero 2w | ??? | Unofficial support, should work out of the box, 4GP only |
 | OrangePi | OPI Zero 3w | ??? | Unofficial support, comes with fixes, has full 5GP |
 | Radxa | RPI Zero 3w | ??? | Unofficial support, comes with fixes, has full 5GP |
-
-## Installation
-
-### On the printer
-
-1. Make sure the printer is on any FlashForge firmware, then plug in the
-   [OpenCreator Installer](../getting-started/installer.md) media as outlined on the [installation page](../getting-started/installation-and-safety.md)
-2. Click to use "Tunneled". A warning asks you to read this page and have an SBC with USB
-   gadget mode ready; **I understand** unlocks after 30 seconds. Then choose the touchscreen:
-   GrumpyScreen, HelixScreen or none
-3. Wait for installation to finish. The printer needs internet: it installs Entware, LoopScript,
-   a hard-float Python (which `oc-tunneled` and `oc-plugin` run on) and the socat bridge
-   ([details](../getting-started/installer.md#what-gets-installed)). No Klipper, Moonraker or web UI is installed on
-   the printer in this mode
-4. Restart your printer
-5. If you installed GrumpyScreen, it opens up for a Moonraker printer. Edit
-   `/usr/data/grumpyscreen/grumpyscreen.cfg` and set `host:` under `[moonraker]` to your
-   Pi's IP address. HelixScreen's setup wizard asks for the SBC's address itself
-
-What the tunnel step does:
-
-1. Downloads opencreator-tunnel and copies its `printer-socat` folder (`c5_socat.py` and
-   `identify_monitor.c`) to `/usr/prog/c5-tunnel-socat`.
-2. Copies the bundled usb-serial modules there too, unless the kernel has usb-serial built in.
-   FlashForge's kernel 2.0.8 has none; `c5_socat.py` loads them only there.
-3. Checks `c5_socat.py` with the printer's Python 3.8 and builds `identify_monitor` with
-   Entware's gcc.
-4. Makes `/usr/data/opencreator/tunneled/tunneled.sh` executable. That's the switch: from the
-   next boot, `firmwareExe` runs it instead of the normal startup, so the printer only runs the
-   bridge and its touchscreen. What it starts is on
-   [Boot and services](../reference/architecture/boot-and-services.md#tunneled-printers).
-
-Installing in SoC mode again over a tunneled printer makes `tunneled.sh` non-executable, which
-switches the printer back to running Klipper itself.
-
-### On the SBC
-
-1. Plug in the SBC through the Gadget Mode port (USB-C on RPi 4/5, power micro USB for Zero 2 W).
-2. Install the software:
-
-=== "Automatic (recommended)"
-
-    As your normal user (not root):
-
-    ```sh
-    curl -fsSL https://raw.githubusercontent.com/FlashForge-C5-Modding-Group/opencreator-tunnel/main/pi/install.sh | sh
-    ```
-
-    This installs, in order: the tunnel repository, Fluidd, Moonraker, Kalico, the printer config,
-    the [OpenCreator Updater](#opencreator-updater) and the USB gadget service. An existing
-    `printer.cfg` is left alone. On a first install, reboot afterwards so the USB gadget comes up.
-
-=== "Manual"
-
-    1. Set up Klipper (or Kalico), Moonraker, and Fluidd/Mainsail (Fluidd recommended).
-    2. Clone [opencreator-tunnel](https://github.com/FlashForge-C5-Modding-Group/opencreator-tunnel).
-    3. Run `sudo sh pi/setup-gadget.sh` to install the gadget service if on RPi 3B+, 4, 5 or Zero 2 W.
-       On another SBC, set up a gadget tunnel based on that service.
-    4. Copy the configs from `pi/config` into `~/printer_data/config` (plus `pi/kalico` if you use Kalico).
-    5. Reboot, then restart the firmware for Klipper. It should connect if you did the printer first.
-
-## What you get on SBC
-
-### OpenCreator Updater
-
-An "opencreator-updater" entry in Fluidd's update manager. One click pulls the latest config and
-Klipper, and merges config changes into yours without overwriting values you customized. A
-change that conflicts with yours is written next to the file as `<file>.conflict` for you to
-look at, never into the live config.
-
-!!! tip "Fluidd says \"No git repo detected\" for opencreator-updater"
-    Run the repair script as your normal user:
-
-    ```sh
-    sh ~/opencreator-tunnel/pi/opencreator-updater/repair.sh
-    ```
-
-    It works wherever the repository is, starts git in a copied folder that has none, syncs to
-    the official `main` branch (local edits are stashed, not deleted), fixes the
-    `moonraker.conf` section and restarts Moonraker.
-
-### Updating the printer side
-
-The update manager only updates the SBC. To update OpenCreator on the printer itself (the
-bridge's startup scripts, the launcher, GrumpyScreen's files), SSH into the printer and run:
-
-```sh
-oc-tunneled
-```
-
-It pulls the latest opencreator-fs and puts the new files in place. They're used from the
-next reboot. Klipper's config and the MCU firmware aren't touched. On a printer that hasn't
-rebooted since the update that added the command, run
-`sh /usr/data/opencreator/tunneled/oc-tunneled` instead.
-
-What `oc-tunneled` does, in order:
-
-1. If the clock still says 1970 (the printer has no clock battery), starts setting it from the
-   network and waits up to 60 s, since git refuses HTTPS certificates until then.
-2. Pulls opencreator-fs in `/usr/data/opencreator/opencreator-fs` (local changes there are
-   overwritten) and prints the old and new commit.
-3. Pulls opencreator-tunnel into `/usr/data/opencreator/opencreator-tunnel` and updates the socat
-   bridge in `/usr/prog/c5-tunnel-socat` when it changed: `c5_socat.py` only if it passes a
-   Python 3.8 check, `identify_monitor` only if it builds. The running bridge isn't restarted,
-   since nothing on the printer can tell whether the SBC is printing; reboot the printer to run
-   the new one.
-4. Runs the OpenCreator updater for OpenCreator's own folders.
-
-A new `oc-tunneled` arrives through that last step, so a change to the command itself only
-takes effect from the run after.
-
-| Message | What to do |
-| --- | --- |
-| `oc-tunneled: run it as root` | log in as root |
-| `oc-tunneled: git not found (Entware)` | Entware is missing or broken; run the installer again |
-| `the clock still says ...; check the network, or set it with date -s` | the printer has no network; fix Wi-Fi, or set the date by hand |
-| `fetch failed (no network?)` | the printer can't reach GitHub |
-| `this printer isn't in tunnel mode; its own updater already does this every minute` | a SoC install; nothing to do |
-| `the new c5_socat.py fails the Python 3.8 check; the bridge is left as it is` | the old bridge keeps running; try again after the next opencreator-tunnel update |
-| `identify_monitor didn't build; the old one is kept` | same as above |
-
-### OpenCreator Fluidd theme
-
-An extra-dark Fluidd theme with the OpenCreator logo and orange accents is installed into
-`~/printer_data/config/.fluidd-theme/`. It is made for Fluidd's dark mode. To go back to stock
-Fluidd, delete or rename `.fluidd-theme/custom.css` and reload the page.
-
-## Fixes required
-
-### Change GrumpyScreen to tunneled IP
-Tunneled IPs do not get automatically changed in GrumpyScreen.
-
-Check `/usr/data/opencreator/klipper/config/` for the GrumpyScreen config if you've previuosly run SoC.
-
-The other one is at `/usr/data/grumpyscreen/` for the GrumpyScreen one if you've never launched SoC before.
-
-### Switching touchscreens
-
-To change between GrumpyScreen and HelixScreen later, SSH into the printer and run
-`oc-switchscreen grumpy` or `oc-switchscreen helix`. `oc-switchscreen` on its own shows which
-one is on and running.
-
-### Plugins
-
-Plugins with startup items for tunneled printers run on the printer at boot. See
-[Plugins](../reference/plugins.md#tunneled-printers).
-
-## Extra notes
-
-The touchscreen might feel physically slow no matter the device unless you use GrumpyScreen or
-similar running locally on the printer itself. Streaming KlipperScreen to the printer's own screen
-over VNC (instead of running GrumpyScreen) was attempted but is not currently working: a second,
-isolated headless KlipperScreen instance (matched to the printer panel's resolution, so the VNC
-feed needs no scaling) hangs indefinitely during its own window setup under cage's headless Wayland
-backend, for reasons not yet root-caused. GrumpyScreen remains the supported local touchscreen option.
-
-This could be fixed by using a touchscreen out from the SBC, such as something
-[like this](https://www.aliexpress.com/item/1005007273964563.html).

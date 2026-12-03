@@ -1,0 +1,56 @@
+# Updating OpenCreator
+
+There are two ways to update. Smaller updates come through Fluidd or Mainsail;
+a new installer release handles updates that can't be distributed that way.
+Check [what's new in Beta 1](../../beta-1.md) for any extra steps required by
+the current beta.
+
+## Way 1: Fluidd/Mainsail
+
+Fluidd and Mainsail have a way for smaller updates that don't affect most
+packages on the printer.
+
+1. Navigate to the software update section.
+2. Update **opencreator**. Kalico appears as **klipper**; the updater below
+   brings it to the newest commit of its branch anyway, so updating **klipper**
+   too is optional.
+3. Reboot via switch or host restart.
+
+Updating **opencreator** pulls the opencreator-fs repository. Within a minute
+the printer's updater merges the new config templates into your configs,
+keeping your edits, updates OpenCreator's startup scripts, brings Kalico to the
+newest commit of its branch (not while printing) and flashes new MCU firmware
+once the printer is idle. It doesn't restart Klipper for you. Details are in
+[The updater](../../reference/architecture/firmware-and-updates.md#the-updater)
+and [Making the configs yours](../../cfw/configs-guide/updates.md).
+
+The update manager's entries come from `moonraker.conf` and the installer:
+**opencreator**, **mainsail** and **fluidd** (in the shipped `moonraker.conf`),
+**timelapse**, **grumpyscreen** or **helixscreen** (added by their install
+steps), plus Moonraker's own **klipper** and **moonraker** entries and any
+[plugins](../../reference/plugins/index.md) you installed.
+
+## Way 2: OpenCreator Installer Update
+
+Sometimes an update can't be distributed like that; this is the other way for
+more major updates.
+
+1. Load the update by copying files over the existing files on the installer
+   USB drive.
+2. Plug in the USB drive and reboot.
+3. The installer opens on **Update available**. Choose *Back up and update* or
+   *Update without backup* (backups make it last significantly longer and are
+   not required for updates).
+4. Restart when it prompts you.
+
+An update keeps your configs and files, and saves OpenCreator files you changed
+to the backup. *Change setup* on the same page lets you pick the mode, web UI
+and touchscreen again. See [Update available](../installer/walkthrough.md#update-available).
+
+## After updating
+
+Restart Klipper so it loads merged config changes, then check the release
+notes for calibration or other one-off steps. Do not power off while new MCU
+firmware is being flashed. If the update leaves the printer unable to start
+normally, the [early boot recovery stick](../../reference/early-boot.md#recovery-stick)
+can run a repair script from USB.

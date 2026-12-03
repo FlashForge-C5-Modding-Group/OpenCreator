@@ -17,9 +17,9 @@ On top of what the stock library does, OpenCreator's MCLib adds:
 - **VFA correction per motor**: tables for the 1, 2, 4, 6 and 8 times per
   motor cycle ripples, sent ahead of the current loop's lag, calibrated with
   the accelerometer at the speeds where each motor vibrates most. See
-  [VFA compensation](../vfa-compensation.md).
+  [VFA compensation](../vfa-compensation/index.md).
 - **Quieter motion**: step interpolation, current feedforward and adjustable
-  current loop bandwidth. See [Quieter motors](../motor-noise.md).
+  current loop bandwidth. See [Quieter motors](../motor-noise/index.md).
 - **Stall and slip detection** from the observer's angle error (below).
 
 ## The mainboard chip
@@ -69,7 +69,7 @@ returns the MCLib stall flag for that axis. Klipper's normal motion
 planning, homing and endstop logic all work unchanged on top of this.
 
 The extruder is *not* MCLib: it lives on the eBoard behind a TMC2209, as
-described in [MCU development](../mcu-development.md). Kalico's replacement
+described in [MCU development](../mcu-development/index.md). Kalico's replacement
 only covers the three mainboard motors.
 
 ## The control loop
@@ -107,7 +107,7 @@ At about 20 kHz (one control period is 50 µs), per motor:
 
 Between steps, `interpolate` moves the commanded angle linearly to the next
 step's scheduled time (the step interpolation in
-[Quieter motors](../motor-noise.md#step-interpolation)). Each step is timed
+[Quieter motors](../motor-noise/index.md#step-interpolation)). Each step is timed
 from its scheduled clock, not from when the timer interrupt got to it. When
 steps stop arriving for a while the motor drops to `hold_current` on a ramp;
 the currents decay to zero when disabled.
@@ -172,7 +172,7 @@ Runtime commands: `MCLIB_SET_CURRENT` changes the currents,
 `MCLIB_SET_FEEDFORWARD` the current loop, `MCLIB_TIMING` reports loop timing
 and current noise, `MCLIB_SLIP_LOG` the slip counter, and
 `MCLIB_SET_RESONANCE_DAMP` / `MCLIB_APPLY_CALIBRATION` / `MCLIB_SET_RIPPLE`
-drive the [VFA compensation](../vfa-compensation.md) tables. Values found by
+drive the [VFA compensation](../vfa-compensation/index.md) tables. Values found by
 calibration are saved back into these sections by `SAVE_CONFIG`.
 
 ## VFA correction
@@ -218,15 +218,15 @@ Kalico's `mclib_ripple.py` for each motor:
    both times, judged only where its frequency is 20 Hz or more.
 
 The step-by-step user view, and measured results, are on
-[VFA compensation](../vfa-compensation.md#on-opencreator) and
-[Quieter motors](../motor-noise.md#ripple-correction). `VFA_MOTORS GRAPH=1`
+[VFA compensation](../vfa-compensation/calibration.md) and
+[Quieter motors](../motor-noise/ripple-correction.md). `VFA_MOTORS GRAPH=1`
 also sweeps before and after and draws the result to
 `config/vfa/vfa_<stepper>.png` with `vfa_graph.py`.
 
 The stock calibration code is still there as `stepper_resonance_tester.py`
 (`STEPPER_RESONANCE_*` commands), with OpenCreator's fixes, for the
 `td1`/`td2`/`td4` values. See
-[The stock damping calibration](../vfa-compensation.md#the-stock-damping-calibration).
+[The stock damping calibration](../vfa-compensation/stock-calibration.md#the-stock-damping-calibration).
 
 ## Stall and slip detection
 
@@ -255,7 +255,7 @@ a second over a print, ignores homing and toolchange windows, and warns or
 pauses when an axis loses steps (`C5_MOTION_STATUS` shows them). It needs
 mainboard firmware with the `mclib_query_status` command. Prints watch slips
 in fast moves only; `slip_watch: holding` or `always` widen that in test
-mode. See [Motion guard](../printer-features.md#motion-guard).
+mode. See [Motion guard](../printer-features/sensors-and-safety.md#motion-guard).
 
 ## Source and firmware
 

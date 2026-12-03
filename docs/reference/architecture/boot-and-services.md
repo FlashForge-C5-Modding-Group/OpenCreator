@@ -78,7 +78,7 @@ you with Wi-Fi and SSH.
    another service waits for it itself (the Fluidd scripts wait for
    Moonraker's API, for example).
 3. Starts the plugins' startup items with `oc-plugin boot`, after
-   OpenCreator's own scripts (see [Plugins](../plugins.md#startup-items-and-scripts)).
+   OpenCreator's own scripts (see [Plugins](../plugins/writing.md#startup-items-and-scripts)).
 
 ## Startup scripts
 
@@ -86,18 +86,18 @@ you with Wi-Fi and SSH.
 | --- | --- |
 | `01-fixnan.sh` | Turns on legacy NaN mode, which Entware's programs need, by writing one byte of the running FlashForge kernel with `devmem`. The address differs per kernel package, so `kernel-package.sh` recognises the running kernel by its build banner in `/proc/version` (after a FlashForge update the kernel folder can hold the old package too, and the old address would flip the wrong byte). An unknown kernel stops it with an error. OpenCreator's own kernel has this built in (`ieee754=relaxed`) and is skipped, recognised by `/proc/config.gz`. |
 | `02-fixtime.sh` | The printer has no hardware clock, so every boot starts at 1970. Restores the last saved time at once, then sets the clock from the network as soon as one answers: all NTP and `rdate` time servers at once, and if none answers within 8 s, the `Date` header of plain HTTP requests to several web servers at once. Retries every 10 s, resyncs hourly and saves the time every 5 minutes. |
-| `03-login.sh` | Links the login banner and prompt into `/etc/profile.d` (see [Login banner](../../getting-started/installer.md#login-banner)). |
+| `03-login.sh` | Links the login banner and prompt into `/etc/profile.d` (see [Login banner](../../getting-started/installer/root-login.md#login-banner)). |
 | `04-timezone.sh` | Looks up the local timezone from the printer's public address for the touchscreen's clock, unless you set one in `/usr/data/opencreator/timezone`, and restarts HelixScreen if it changed and no print is running. |
 | `05-entfix.sh` | Mounts Entware on `/opt` if it isn't yet and starts Entware's own services (`rc.unslung`). |
 | `06-sftp.sh` | Enables SFTP. Stock's `dropbear` looks for an SFTP server on the read-only root, so a copy of it pointing at Entware's `sftp-server` is bind-mounted over it and the SSH server restarted. |
-| `07-usb.sh` | USB serial and USB Ethernet. On FlashForge's kernels it loads the modules in `startup/usb-modules/`, after checking them against `SHA256SUMS`; OpenCreator's kernel has them built in. Any USB Ethernet adapter gets an address by DHCP and is preferred over Wi-Fi while it's connected. See [Wired Ethernet](../printer-features.md#wired-ethernet). |
+| `07-usb.sh` | USB serial and USB Ethernet. On FlashForge's kernels it loads the modules in `startup/usb-modules/`, after checking them against `SHA256SUMS`; OpenCreator's kernel has them built in. Any USB Ethernet adapter gets an address by DHCP and is preferred over Wi-Fi while it's connected. See [Wired Ethernet](../printer-features/network.md#wired-ethernet). |
 | `08-mcu-wake.sh` | Releases the heaterboard, eBoard and levelboard from their boot stage. Those boards stay in FlashForge's boot stage after power-on and after every reset, and Klipper can't connect until they're released. The script follows `printer.log`; on `mcu '<name>': Timeout on connect` it pauses Klippy, does the wake handshake on that board's UART and resumes Klippy, whose next attempt connects. The mainboard has no boot stage. |
 | `09-emmc-clock.sh` | Raises the eMMC clock from FlashForge's 25 MHz to 100 MHz. Their kernels cap it at 25 MHz in the device tree, so the cap is raised in RAM first; a read of the root file system must give the same data before and after, or the clock goes back to 25 MHz. Reads went from about 22 to 41 MB/s on a Creator 5 Pro. |
 | `10-klipper.sh` | Prepares and runs Klippy (below). |
 | `20-msmr.sh` | Prepares and runs nginx and Moonraker (below). |
 | `25-fluidd-macros.sh` | Once Moonraker answers, seeds Fluidd's macro categories in Moonraker's database the first time, and adds macros an update brings to their category later, without moving ones you placed. |
 | `26-fluidd-brand.sh` | Patches Fluidd 1.38 so AFC lane cards show a spool's brand from AFC, not only from Spoolman. Any other Fluidd version is left alone. |
-| `30-camera.sh` | Starts the camera streamer chosen in `camera.conf`: `mjpg_streamer`, or `ustreamer` (experimental, downloaded the first time it's chosen and checked against a pinned SHA-256). Falls back to `mjpg_streamer` when `ustreamer` keeps stopping. Sets white balance, saturation, contrast and hue. See [Camera streamer](../printer-features.md#camera-streamer-experimental-option). |
+| `30-camera.sh` | Starts the camera streamer chosen in `camera.conf`: `mjpg_streamer`, or `ustreamer` (experimental, downloaded the first time it's chosen and checked against a pinned SHA-256). Falls back to `mjpg_streamer` when `ustreamer` keeps stopping. Sets white balance, saturation, contrast and hue. See [Camera streamer](../printer-features/camera-and-timelapse.md#camera-streamer-experimental-option). |
 | `40-grumpyscreen.sh` | Runs GrumpyScreen in a loop, if its binary is executable. It finds the touch panel's input device and uses `grumpyscreen.cfg` from the config folder, so you can edit it from the web UI. |
 | `41-helixscreen.sh` | Runs HelixScreen, if its binary is executable, on the framebuffer, turned for the portrait panel. |
 | `99-opencreator-updater.sh` | Runs the OpenCreator updater (see [Firmware, installer and updates](firmware-and-updates.md#the-updater)). |
@@ -163,7 +163,7 @@ camera, the touchscreen and plugins' startup items. It links `oc-tunneled`,
 (`/usr/prog/c5-tunnel-socat/c5_socat.py`) in a loop. The bridge forwards the
 four boards to the SBC over USB and does the boot-stage wake that
 `08-mcu-wake.sh` does on a SoC install. Klipper, Moonraker and the web UI run
-on the SBC. See [OpenCreator for SBC](../../cfw/rpi-klipper.md).
+on the SBC. See [OpenCreator for SBC](../../cfw/rpi-klipper/index.md).
 
 ## Logs
 

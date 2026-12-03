@@ -10,8 +10,8 @@ repository to a printer. How the parts work together on the printer is on
 | [OpenCreator](https://github.com/FlashForge-C5-Modding-Group/OpenCreator) | This documentation site, the project landing page and the installer downloads (its releases) |
 | [kalico](https://github.com/FlashForge-C5-Modding-Group/kalico) | Creator 5 Klipper host and MCU code (Kalico) |
 | [opencreator-fs](https://github.com/FlashForge-C5-Modding-Group/opencreator-fs) | Everything OpenCreator puts on the printer's data partition: startup scripts, configs, updater, MCU firmware |
-| [opencreator-tunnel](https://github.com/FlashForge-C5-Modding-Group/opencreator-tunnel) | Tunneled Klipper: the SBC side of [OpenCreator for SBC](../cfw/rpi-klipper.md) |
-| [opencreator-installer](https://github.com/FlashForge-C5-Modding-Group/touchscreen-installer) | The touchscreen [OpenCreator Installer](../getting-started/installer.md) |
+| [opencreator-tunnel](https://github.com/FlashForge-C5-Modding-Group/opencreator-tunnel) | Tunneled Klipper: the SBC side of [OpenCreator for SBC](../cfw/rpi-klipper/index.md) |
+| [opencreator-installer](https://github.com/FlashForge-C5-Modding-Group/touchscreen-installer) | The touchscreen [OpenCreator Installer](../getting-started/installer/index.md) |
 | [opnecreator-kernel-test](https://github.com/FlashForge-C5-Modding-Group/c5-kernel-test) | A custom kernel test |
 | [Creator-5-Mods](https://github.com/FlashForge-C5-Modding-Group/Creator-5-Mods) | Stock-based Legacy guides and modifications |
 | [Creator-5-Scripts](https://github.com/FlashForge-C5-Modding-Group/Creator-5-Scripts) | Printer-side scripts for the Legacy path |
@@ -47,7 +47,7 @@ Details: [Firmware, installer and updates](architecture/firmware-and-updates.md)
 | `fs/usr/data/config/` | The config templates: `printer.cfg` and its `printer.*.cfg` includes, `moonraker.conf`, `AFC/`, `ace/`, `KAMP_LiTE/`, `grumpyscreen.cfg`, the Fluidd theme |
 | `fs/usr/data/opencreator/startup/` | `startup.sh`, the numbered startup scripts in `scripts/`, the updater `opencreator_updater.py`, the user commands in `commands/` (`oc-switchscreen`, `support-zip.sh`, `restart-klipper.sh`, `restart-gui.sh`, `restart-wifi.sh`), the login banner and USB network modules |
 | `fs/usr/data/opencreator/firmware/` | `driver.sh` (the [early boot hook](early-boot.md)), `firmwareExe` (the launcher) and the boot progress screen |
-| `fs/usr/data/opencreator/plugin-manager/` | `oc-plugin` and the plugin `catalog.json` ([Plugins](plugins.md)) |
+| `fs/usr/data/opencreator/plugin-manager/` | `oc-plugin` and the plugin `catalog.json` ([Plugins](plugins/index.md)) |
 | `fs/usr/data/opencreator/mcu-flash/` | `oc-mcu-flash`, the live MCU flasher |
 | `fs/usr/data/opencreator/moonraker/` | Moonraker components: sliced 3MF uploads, print cancel, the machine provider (so Moonraker can reboot and restart services on the printer), the shaper and VFA graphs |
 | `fs/usr/data/opencreator/fluidd/` | `macros.json`, the Fluidd categories for OpenCreator's macros, and the script that adds new ones to existing printers |

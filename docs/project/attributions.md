@@ -37,7 +37,7 @@ Work we learned from without using its code:
   [Prusa-Firmware-Buddy](https://github.com/prusa3d/Prusa-Firmware-Buddy), GPLv3).
   Their finding that each stepper motor has its own ripple, and that a per-motor correction calibrated with
   the toolhead accelerometer on diagonal moves can cancel most of it, is the idea behind
-  [Quieter motors](../reference/motor-noise.md). Our version runs on the Creator 5's own motor control (MCLib) rather than
+  [Quieter motors](../reference/motor-noise/index.md). Our version runs on the Creator 5's own motor control (MCLib) rather than
   Trinamic drivers, keeps Klipper's steps, and calibrates a correction per speed; see that page for how it
   differs.
 

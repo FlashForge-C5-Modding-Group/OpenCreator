@@ -29,7 +29,7 @@ repository contains scripts intended to run on a rooted printer.
 
 ## Moving from Legacy to CFW
 
-You can run the [OpenCreator Installer](../getting-started/installer.md) on a printer that has Legacy mods. Legacy's
+You can run the [OpenCreator Installer](../getting-started/installer/index.md) on a printer that has Legacy mods. Legacy's
 guide adds a line to `/usr/prog/app_startup.sh` that starts its LoopScript
 (`/usr/prog/scripts/loop/loop.sh &`), and possibly its webcam start
 (`sh /usr/prog/mjpg-streamer/start_webcam.sh` followed by `sleep 2`). The installer's last step

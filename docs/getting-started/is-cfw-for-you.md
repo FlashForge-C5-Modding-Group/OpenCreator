@@ -44,13 +44,13 @@ and a web UI. It's in public beta, so it suits some people more than others.
 
     ---
 
-    Move Klipper onto an SBC for more power and cameras. See [OpenCreator for SBC](../cfw/rpi-klipper.md).
+    Move Klipper onto an SBC for more power and cameras. See [OpenCreator for SBC](../cfw/rpi-klipper/index.md).
 
 -   :material-quality-high: **Want better prints and camera quality**
 
     ---
 
-    With features like better [VFA compensation](../reference/vfa-compensation.md) you can get cleaner prints, and with camera tweaks, you can have the best looking camera.
+    With features like better [VFA compensation](../reference/vfa-compensation/index.md) you can get cleaner prints, and with camera tweaks, you can have the best looking camera.
 
 -   :material-fan-off: **Want a quieter printer**
 
@@ -69,7 +69,7 @@ and a web UI. It's in public beta, so it suits some people more than others.
 
     ---
 
-    [With a small command or two, you can download addons instantly compatible and available for your printer.](../reference/plugins.md)
+    [With a small command or two, you can download addons instantly compatible and available for your printer.](../reference/plugins/index.md)
 
 -   :material-lifebuoy: **Want a printer that's hard to brick**
 
@@ -84,7 +84,7 @@ and a web UI. It's in public beta, so it suits some people more than others.
 
     Rolling back takes a couple of buttons in the installer. *Full rollback* puts back FlashForge's
     firmware program, boot logo and MCU firmware; *Restore backup* puts back the copies made before
-    you installed. See [Uninstalling OpenCreator](installation-and-safety.md#uninstalling-opencreator).
+    you installed. See [Uninstalling OpenCreator](installation-and-safety/going-back-to-stock.md).
 
 -   :material-save: **Want a firmware that updates according to user suggestions**
 
@@ -98,7 +98,7 @@ and a web UI. It's in public beta, so it suits some people more than others.
 
     More is on the way, including more accurate pressure advance tuned to your filament, and better
     stall and skipped step detection on X, Y and Z (an early, off-by-default
-    [motion guard](../reference/printer-features.md#motion-guard) is already in), to even better VFA testing and compensation.
+    [motion guard](../reference/printer-features/sensors-and-safety.md#motion-guard) is already in), to even better VFA testing and compensation.
 
 </div>
 
@@ -107,7 +107,7 @@ and a web UI. It's in public beta, so it suits some people more than others.
 - **Rely on the stock touchscreen.** GrumpyScreen replaces it fully, with a new UI. HelixScreen is also offered, with
   limited support: it can cause "Timer too close" print stops. You can also run without a touchscreen UI.
 - **Use FlashForge's app, cloud or FlashStudio.** These stop working, because FlashForge's printer software no longer runs.
-  Use Fluidd or Mainsail, and OrcaSlicer with the [OpenCreator slicer setup](slicer-config.md).
+  Use Fluidd or Mainsail, and OrcaSlicer with the [OpenCreator slicer setup](slicer-config/index.md).
 - **Care about your warranty.** Installing mods may void it. You can clean up any traces but they still may figure it out.
 - **Want official support.** You can't ask FlashForge for software support if you're on custom firmware.
 - **Have zero prior experience with 3D printing.** You're expected to have at least a basic understanding of Klipper. We can help, but we aren't perfect.
@@ -115,7 +115,7 @@ and a web UI. It's in public beta, so it suits some people more than others.
 - **Can't give the printer internet during the install.** Entware, Kalico, Moonraker and the web UIs are downloaded
   while installing.
 - **Have little free storage.** A new install needs 2 GB free on `/usr/data`. The installer's
-  [Clean up storage](installer.md#clean-up-storage) can free space, but deletes print files, videos and logs.
+  [Clean up storage](installer/restore-and-rollback.md#clean-up-storage) can free space, but deletes print files, videos and logs.
 
 ## What changes compared to stock
 
@@ -125,19 +125,19 @@ and a web UI. It's in public beta, so it suits some people more than others.
 | MCU boards | OpenCreator's firmware, flashed by the installer and kept current by updates |
 | Web interface | Fluidd or Mainsail |
 | Touchscreen | GrumpyScreen, HelixScreen or none, instead of FlashForge's UI |
-| Slicer | OrcaSlicer over Moonraker, see [Slicer Configuration](slicer-config.md) |
+| Slicer | OrcaSlicer over Moonraker, see [Slicer Configuration](slicer-config/index.md) |
 | Updates | The web UI's update manager, and new installer releases |
-| Root login | A root login over SSH and SFTP, see [Root login](installer.md#root-login) |
-| Add-ons | [Plugins](../reference/plugins.md) with `oc-plugin` |
+| Root login | A root login over SSH and SFTP, see [Root login](installer/root-login.md) |
+| Add-ons | [Plugins](../reference/plugins/index.md) with `oc-plugin` |
 
 FlashForge's current firmware stays on the printer. Only the launcher is swapped, and the
 stock one is kept, which is why going back is quick. More on the differences is
-in [The difference with OpenCreator](../cfw/different.md).
+in [The difference with OpenCreator](../cfw/different/index.md).
 
 ## Things to check first
 
 - Your FlashForge firmware is between 1.7.8 and 2.0.0. See
-  [Supported FlashForge firmware](installation-and-safety.md#supported-flashforge-firmware).
+  [Supported FlashForge firmware](installation-and-safety/index.md#supported-flashforge-firmware).
   A newer FlashForge release needs a newer installer; until then the installer
   stops without changing anything.
 - You have a FAT32 USB drive for the installer and its backup.

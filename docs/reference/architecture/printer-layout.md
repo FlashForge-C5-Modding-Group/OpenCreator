@@ -7,7 +7,7 @@ description: Where OpenCreator keeps its files on the Creator 5 SoC, partitions 
 This page maps the printer's storage: which parts are read-only, where
 OpenCreator installs itself, and where to find configs, logs and saved state.
 Paths are the ones on the printer's SoC. On a tunneled printer, Klipper's
-config and logs are on the SBC instead (see [OpenCreator for SBC](../../cfw/rpi-klipper.md)).
+config and logs are on the SBC instead (see [OpenCreator for SBC](../../cfw/rpi-klipper/index.md)).
 
 ## Partitions and mounts
 
@@ -76,7 +76,7 @@ when you turn one on, an ACE config from `ace/`. `printer.base.cfg` holds the
 machine itself (the four MCUs, the `[mclib stepper_*]` motor sections, fans,
 the motion guard) and includes the filament, probe, mesh, vibration,
 Creator 5 toolchanger, Misc and AFC files. What each file holds is listed in
-[Making the configs yours](../../cfw/configs-guide.md#whats-in-each-file).
+[Making the configs yours](../../cfw/configs-guide/index.md#whats-in-each-file).
 
 The config layout is originally based on FlashForge's default config layout, just expanded with new macros, settings, and removals of useless settings.
 This does not mean our config is interchangable with stock firmware, and if you try, it will not work as a lot of settings are intertwined with our Kalico.

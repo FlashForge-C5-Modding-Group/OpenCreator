@@ -8,8 +8,8 @@ Three things put OpenCreator on a printer and keep it current: Kalico's
 update maker builds the firmware for the four boards, the USB installer puts
 everything on a stock printer, and the OpenCreator updater on the printer
 follows opencreator-fs from then on. This page covers how each works. For
-using them, see [OpenCreator Installer](../../getting-started/installer.md) and
-[Making the configs yours](../../cfw/configs-guide.md).
+using them, see [OpenCreator Installer](../../getting-started/installer/index.md) and
+[Making the configs yours](../../cfw/configs-guide/index.md).
 
 ## MCU firmware
 
@@ -94,7 +94,7 @@ owns the boards.
 
 ## The installer
 
-The [OpenCreator Installer](../../getting-started/installer.md) is an LVGL touchscreen app on a
+The [OpenCreator Installer](../../getting-started/installer/index.md) is an LVGL touchscreen app on a
 USB drive. Stock's `app_startup.sh` runs `runFirmwareExe.sh` from the root of
 a USB drive at boot, as it would for a FlashForge update; that starts the
 installer instead of the normal boot. The app drives `scripts/install.sh`,
@@ -206,7 +206,7 @@ Mainsail. For each new commit it:
    your file untouched and writes the attempt beside it as `<file>.conflict`.
    A commit marked `--urgent` takes the new template for a file that would
    conflict, and saves yours as `<file>.mine`. The user view is in
-   [Making the configs yours](../../cfw/configs-guide.md#how-updates-treat-your-changes).
+   [Making the configs yours](../../cfw/configs-guide/updates.md#how-updates-treat-your-changes).
 2. **Updates OpenCreator's own folders**: `startup`, `firmware`, `tunneled`,
    `moonraker`, `fluidd`, `plugin-manager` and `mcu-flash`. Each is copied
    next to the live folder, the new files laid over the copy, files an older
@@ -240,7 +240,7 @@ updater, from opencreator-tunnel.
 - **MCU firmware.** Arrives with opencreator-fs in `mcu-firmware/`, built by
   `build_c5_update.py`.
 - **Installer.** A separate download (see
-  [OpenCreator Installer](../../getting-started/installer.md#download)); the version that
+  [OpenCreator Installer](../../getting-started/installer/index.md#download)); the version that
   installed a printer is saved in `install.json`.
 
 Moonraker's update manager also lists Kalico, Moonraker, Mainsail and Fluidd,

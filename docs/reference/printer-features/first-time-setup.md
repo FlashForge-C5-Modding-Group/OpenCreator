@@ -27,7 +27,7 @@ installs start with the template's values, so calibrate those yourself.
 ## Calibrating yourself
 
 To calibrate yourself anyway: `CALIBRATE_INPUT_SHAPER` (or
-[`CALIBRATE_INPUT_SHAPER_GRAPH`](#input-shaper-graphs) for graphs too),
+[`CALIBRATE_INPUT_SHAPER_GRAPH`](calibration.md#input-shaper-graphs) for graphs too),
 [`VFA_MOTORS`](../vfa-compensation/calibration.md), and `C5_PID_CALIBRATE` for the heaters.
 `CALIBRATE_INPUT_SHAPER` homes, picks up T0, holds the mainboard fans at 50%
 while it measures, docks again and saves (`SAVE=0` to save later).
@@ -72,27 +72,5 @@ switches under Fans & Outputs, so you can change them at any time (see
 and whether it's on. To go through the dialog again, send `C5_FIRST_SETUP` in
 the console.
 
-## Input shaper graphs
-
-`CALIBRATE_INPUT_SHAPER_GRAPH` does the same as `CALIBRATE_INPUT_SHAPER`
-(measures both axes, applies the recommended shaper and saves it; add `SAVE=0`
-to save later), and also draws a graph of each axis on the printer, the same
-graph Klipper's `calibrate_shaper.py` makes on a PC. It is under
-**Calibrations** on Fluidd's Macros card (Uncategorized on installs whose
-macro layout is older than the macro).
-
-The graphs are saved to the config folder as `input_shaper/shaper_x.png` and
-`input_shaper/shaper_y.png`; open them from the config files in Fluidd or
-Mainsail.
-
-[![X axis graph from a Creator 5 Pro: one large resonance near 60 Hz, each shaper's vibration reduction, and the recommended MZV shaper at 61.0 Hz leaving almost none of it](../../assets/images/shaper-graph-example.png){ .oc-shot loading=lazy }](../../assets/images/shaper-graph-example.png)
-
-- **Left axis:** the measured vibrations (X, Y, Z and their sum) at each
-  frequency. Peaks are resonances; *After shaper* is what the recommended
-  shaper leaves of them.
-- **Right axis:** how much each shaper lets through at each frequency. The
-  recommended shaper is dash-dotted; the legend gives each one's frequency,
-  remaining vibrations, smoothing and the highest acceleration it suits.
-
-The figures come from Kalico's own shaper code, so they match what
-`SHAPER_CALIBRATE` reports in the console.
+For graph output from input-shaper calibration, see
+[Input shaper graphs](calibration.md#input-shaper-graphs).

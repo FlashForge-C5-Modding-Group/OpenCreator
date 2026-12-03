@@ -23,7 +23,7 @@ and can be changed.
 [Get started](getting-started/index.md){ .md-button .md-button--primary }
 [Latest release](https://github.com/FlashForge-C5-Modding-Group/OpenCreator/releases/latest){ .md-button }
 [Discord](https://discord.gg/RsdkqDtfww){ .md-button }
-[How we're different](cfw/different.md){ .md-button }
+[How we're different](cfw/different/index.md){ .md-button }
 
 </div>
 
@@ -31,7 +31,7 @@ and can be changed.
     OpenCreator CFW is in public beta. [What's new in Beta 1](beta-1.md), and
     the one thing to do after updating.
 
-Running a Raspberry Pi or another SBC? [OpenCreator for SBC](cfw/rpi-klipper.md)
+Running a Raspberry Pi or another SBC? [OpenCreator for SBC](cfw/rpi-klipper/index.md)
 runs the same stack there, with the printer's boards tunnelled over USB. Want to
 stay close to stock? [OpenCreator Legacy](legacy/index.md) works around
 FlashForge's software instead of replacing it.
@@ -53,7 +53,7 @@ FlashForge's software instead of replacing it.
 
     Switch heads with `T0`–`T3` with no extra software, load several tools in one go, and calibrate
     one nozzle without redoing all four.
-    [See how fast it changes](cfw/different.md)
+    [See how fast it changes](cfw/different/index.md)
 
 -   :material-printer-3d:{ .lg .middle } **Filament that knows itself**
 
@@ -67,7 +67,7 @@ FlashForge's software instead of replacing it.
     ---
 
     Full web control, so the touchscreen is optional. A faster camera stream,
-    SFTP, 3MF uploads and [wired Ethernet](reference/printer-features.md#wired-ethernet)
+    SFTP, 3MF uploads and [wired Ethernet](reference/printer-features/network.md#wired-ethernet)
     with a USB adapter come with it.
 
 -   :material-code-braces:{ .lg .middle } **Open and editable**
@@ -97,7 +97,7 @@ FlashForge's software instead of replacing it.
     Replaces FlashForge's software with Kalico, Moonraker and a web UI on the
     printer's own computer. The full feature set.
 
--   :material-raspberry-pi:{ .lg .middle } **[OpenCreator for SBC](cfw/rpi-klipper.md)**
+-   :material-raspberry-pi:{ .lg .middle } **[OpenCreator for SBC](cfw/rpi-klipper/index.md)**
 
     ---
 
@@ -117,7 +117,7 @@ FlashForge's software instead of replacing it.
     OpenCreator CFW is a beta: expect the odd bug, and know how to go back to
     stock. What you've seen in reviews, videos or anywhere outside this wiki
     may be out of date or different.
-    The installer can [restore your backup or roll back to stock](getting-started/installer.md#restore-and-rollback),
+    The installer can [restore your backup or roll back to stock](getting-started/installer/restore-and-rollback.md),
     and a [recovery stick](reference/early-boot.md#recovery-stick) runs a script of yours at boot
     even when startup is broken.
 
