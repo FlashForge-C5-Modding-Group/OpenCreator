@@ -2,6 +2,13 @@
 
 Printable parts made for the Creator 5 and 5 Pro from the community of the OpenCreator project.
 
+## Poop Buckets
+
+[OpenCreator Creator 5 / 5 Pro Poop Bucket](https://makerworld.com/en/models/3756397-opencreator-creator-5-5-pro-poop-bucket)
+
+A poop bucket with blocking lever to be used in OpenCreator send's notower mode, 
+also a nice bucket overall without the need for outside parts. Made by @Spam N Rice
+
 ## Leveling tools
 
 [OpenCreator FlashForge Creator 5 Leveling Tool](https://www.printables.com/model/1888811-official-opencreator-flashforge-creator-5-leveling) on Printables.
