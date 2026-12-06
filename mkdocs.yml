@@ -51,6 +51,9 @@ theme:
 
 extra:
   social:
+    - icon: fontawesome/brands/buymeacoffee
+      link: https://buymeacoffee.com/opencreator
+      name: Support OpenCreator on Buy Me a Coffee
     - icon: fontawesome/brands/discord
       link: https://discord.gg/RsdkqDtfww
       name: OpenCreator Discord
