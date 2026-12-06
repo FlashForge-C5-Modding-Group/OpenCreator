@@ -54,5 +54,7 @@ Work we learned from without using its code:
 - @spmomeiette --- another tester which found small critiques.
 - @Qba$ --- another tester, added support for rk3318.
 - @hanabiratachi --- fixing display flickering.
+- @luto_6336 --- grumpyscreen into polish.
+- k-labs --- testing.
 
 ### There were both human and AI use.

@@ -56,7 +56,7 @@ and a web UI. It's in public beta, so it suits some people more than others.
 
     ---
 
-    We adaptively scale fan noise to what your temperature actually is, making it quiet when it's cold, and loud when its hot.
+    We adaptively scale fan noise to what your temperature actually is, making it quiet when it's cold, and loud when its hot. We also tune the motors in real time to give the best noise and performance.
 
 -   :material-alert-circle-check: **Want AI detection**
 
@@ -104,8 +104,6 @@ and a web UI. It's in public beta, so it suits some people more than others.
 
 ## CFW may not be for you yet if you
 
-- **Rely on the stock touchscreen.** GrumpyScreen replaces it fully, with a new UI. HelixScreen is also offered, with
-  limited support: it can cause "Timer too close" print stops. You can also run without a touchscreen UI.
 - **Use FlashForge's app, cloud or FlashStudio.** These stop working, because FlashForge's printer software no longer runs.
   Use Fluidd or Mainsail, and OrcaSlicer with the [OpenCreator slicer setup](slicer-config/index.md).
 - **Care about your warranty.** Installing mods may void it. You can clean up any traces but they still may figure it out.
@@ -134,12 +132,8 @@ FlashForge's current firmware stays on the printer. Only the launcher is swapped
 stock one is kept, which is why going back is quick. More on the differences is
 in [The difference with OpenCreator](../cfw/different/index.md).
 
-## Things to check first
+## Things to know first
 
-- Your FlashForge firmware is between 1.7.8 and 2.0.0. See
-  [Supported FlashForge firmware](installation-and-safety/index.md#supported-flashforge-firmware).
-  A newer FlashForge release needs a newer installer; until then the installer
-  stops without changing anything.
 - You have a FAT32 USB drive for the installer and its backup.
 - You're happy to leave the printer powered on for the install, which often
   takes 30 minutes or more.
