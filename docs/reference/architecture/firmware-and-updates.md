@@ -205,7 +205,16 @@ Mainsail. For each new commit it:
    applied, keeping your edits and the `SAVE_CONFIG` block. A conflict leaves
    your file untouched and writes the attempt beside it as `<file>.conflict`.
    A commit marked `--urgent` takes the new template for a file that would
-   conflict, and saves yours as `<file>.mine`. The user view is in
+   conflict, and saves yours as `<file>.mine`. A merge that is textually clean
+   is still parsed with Klipper's jinja delimiters for every `[gcode_macro]`
+   `gcode:` block; one that wouldn't load is treated as a conflict and the
+   merged attempt is written as `<file>.conflict`. Without jinja2 on a tunnel
+   SBC's Python, that parse is skipped and the merge goes ahead unchecked. A
+   file with no saved baseline (an old install) is matched against the
+   template's git history instead: the plugin manager's include line and blank
+   lines at the end of the file don't count against a match. Without an exact
+   match the file is left alone as a conflict; the updater doesn't guess. The
+   user view is in
    [Making the configs yours](../../cfw/configs-guide/updates.md#how-updates-treat-your-changes).
 2. **Updates OpenCreator's own folders**: `startup`, `firmware`, `tunneled`,
    `moonraker`, `fluidd`, `plugin-manager` and `mcu-flash`. Each is copied

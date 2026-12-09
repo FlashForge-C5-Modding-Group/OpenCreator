@@ -19,6 +19,11 @@ update brings a new version, the updater merges it into your copy:
   next update.
 - **Windows line endings** still merge; the file is written back with plain
   line endings.
+- **A merge that would break Klipper doesn't count as a merge.** Even when the
+  three-way merge succeeds on its own, the result is parsed the way Klipper
+  parses the file. If it wouldn't load (two sides' template tags ended up
+  crossed, for example), your file is left exactly as it was and the attempt is
+  written next to it as `<file>.conflict`, like any other conflict.
 
 Files that aren't templates, like a file you create, are never touched by
 updates.
