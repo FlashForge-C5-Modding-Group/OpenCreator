@@ -56,5 +56,7 @@ Work we learned from without using its code:
 - @hanabiratachi --- fixing display flickering.
 - @luto_6336 --- grumpyscreen into polish.
 - k-labs --- testing.
+- @ni --- discovered the 256 MB Creator 5 units and researched their memory freezes, which led to the
+  [256 MB printers](../getting-started/installation-and-safety/256mb-printers.md) support.
 
 ### There were both human and AI use.

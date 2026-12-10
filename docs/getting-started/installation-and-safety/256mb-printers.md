@@ -14,6 +14,11 @@ swap. Anything that grows past that makes Linux evict Klippy's code from
 memory, which freezes the printer for minutes and can shut down the MCUs
 (`Missed scheduling of next digital out event`) if a heater is on.
 
+!!! note "Credit"
+    The 256 MB units and the memory freezes on them were found and researched
+    by **@ni** on Discord: the measurements, the cause of the update freezes
+    and the fixes on this page come from that work.
+
 ## Which one do I have?
 
 Over SSH:
