@@ -43,7 +43,12 @@ whole install is in
    memory, which Klipper needs too, so a print may stop with
    "Timer too close". A warning page asks you to accept that first. It's
    installed from its newest release, betas included, using its build for the
-   FlashForge AD5X, which has the same chip. See [Touchscreen choice](what-gets-installed.md#touchscreen-choice).
+   FlashForge AD5X, which has the same chip. On a
+   [256 MB printer](../installation-and-safety/256mb-printers.md) the button
+   says *HelixScreen (not recommended)*, and the warning page says it can
+   freeze the printer and stop prints when memory runs out; *Install anyway*
+   unlocks after a countdown. See
+   [Touchscreen choice](what-gets-installed.md#touchscreen-choice).
 
     [![Install touchscreen UI? page](../../assets/images/installer/touch.png){ .oc-shot loading=lazy }](../../assets/images/installer/touch.png)
 
@@ -64,7 +69,20 @@ whole install is in
 
     [![Installing, with the current step, progress bar and elapsed time](../../assets/images/installer/installing.png){ .oc-shot loading=lazy }](../../assets/images/installer/installing.png)
 
-8. **Installation complete**: unplug the USB drive, then turn the printer off
+8. **Use the whole eMMC?** Only on a printer with a bigger eMMC than
+   FlashForge's 8 GB (the 64 GB in [256 MB printers](../installation-and-safety/256mb-printers.md)),
+   where the rest is still unallocated. *Expand* grows `/usr/data` onto all of
+   it; your files stay and nothing else on the eMMC moves. It unlocks after a
+   short countdown. **Only expand with a reliable source of power:** losing
+   power while the partition table and filesystem are written will brick the
+   printer. *Skip* goes straight on, and OpenCreator works the same without it.
+   If the printer's kernel won't take the new size right away, the rest
+   finishes on its own at the next start (`startup/scripts/00-emmc-resize.sh`,
+   which removes itself). This page also appears after *Update Configs*.
+
+    [![Use the whole eMMC? with the power warning, Skip and Expand](../../assets/images/installer/emmc.png){ .oc-shot loading=lazy }](../../assets/images/installer/emmc.png)
+
+9. **Installation complete**: unplug the USB drive, then turn the printer off
    and on with its power switch. There's no reboot button.
    On a tunneled printer with GrumpyScreen, it reminds you to set `host` under
    `[moonraker]` in `/usr/data/grumpyscreen/grumpyscreen.cfg` to your SBC's

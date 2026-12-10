@@ -19,6 +19,7 @@ None of these warnings stops the installer on its own.
 | `Old Moonraker copies found in /usr/prog/moonraker! These will be backed up and removed!` | Leftover Moonraker copies are archived, then removed. |
 | `Printer model not detected (expected Creator5 or Creator5Pro in /usr/prog/app_startup.sh)` | Installing is blocked. |
 | `firmwareExe is back to stock, so OpenCreator is not running. Continuing will reinstall OpenCreator.` | See [Update available](walkthrough.md#update-available). |
+| `HelixScreen on a ... MB printer: not recommended; it may run the printer out of memory.` | HelixScreen is being installed on a [256 MB printer](../installation-and-safety/256mb-printers.md) because you chose it after the warning, or an earlier install recorded it. |
 
 ## Errors
 
@@ -39,7 +40,9 @@ you can fix the cause and start over.
 | `the printer is missing: ...; nothing was changed` | A system tool the installer needs is missing from the printer. Ask on Discord. |
 | `only ... MB free on /usr/data; a new install needs 2048 MB. Nothing was changed` | Free space first. |
 | `backup destination missing: ...`, `backup destination is not writable`, `cannot create backup directory` | Check the USB drive. |
-| `backup failed: /...` | The drive filled up or failed while backing up. |
+| `backup failed: the USB drive is full (... MB free; /... is ... MB before compression). Free up space on it ...` | The USB drive ran out of room. Delete older backups from its `opencreator/backups` folder, use a bigger drive, or *Install without backup*. Nothing half-written is left on it. |
+| `backup failed: /...` | The drive failed while backing up. |
+| `eMMC expansion failed; see the log. /usr/data was left as the log says` | *Expand* on the [Use the whole eMMC?](walkthrough.md#the-first-install) page stopped. OpenCreator itself is installed; read the log before you power cycle. |
 | `Entware's package list can't be downloaded; ...` | Something blocks `bin.entware.net`: a captive portal or DNS filter. Try another network. |
 | `Entware's server (bin.entware.net) didn't deliver opkg after 5 tries; ...` | Entware's server is busy. Run the installer again later. |
 | `Entware packages still damaged after reinstalling: ...` | Run the installer again; if it repeats, send the log. |

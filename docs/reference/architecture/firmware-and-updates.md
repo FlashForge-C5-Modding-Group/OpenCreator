@@ -114,7 +114,11 @@ Before you choose anything, `install.sh check` reports:
 - the previous install from `install.json`, free space (a new install needs
   2 GB free on `/usr/data`; 256 MB free gives a warning), the network, other
   custom firmware or old Moonraker copies that will be backed up and removed,
-  and whether `firmwareExe` went back to stock since the last install.
+  and whether `firmwareExe` went back to stock since the last install;
+- the RAM (`MEMORY <MB>` from `MemTotal`). Under 384 MB (a
+  [256 MB printer](../../getting-started/installation-and-safety/256mb-printers.md))
+  it also reports `NOHELIX`: the app labels HelixScreen *not recommended* and
+  asks again with a stronger warning before installing it.
 
 ### The install
 
@@ -127,15 +131,30 @@ Before you choose anything, `install.sh check` reports:
 3. **Backup** to the USB drive: FlashForge's `firmwareExe`,
    `/usr/prog/moonraker`, `/usr/data/opencreator`, the web UIs, nginx, the
    tunnel bridge, the boot logo, `app_startup.sh` and the stock timelapse
-   frames, each as a tar archive. Folders that weren't there are listed, so a
-   restore removes them again. *Install without backup* skips this, but other
-   custom firmware, old Moonraker copies and old FlashForge versions are
-   still archived before they're removed.
+   frames, each as a tar archive, gzip-compressed while it's written (BusyBox
+   tar has no `-z`, so `tar -cf - | gzip`), so no uncompressed copy ever has
+   to fit on the drive. A drive that fills up stops the install with how much
+   room it had, and the half-written archive is removed. Folders that weren't
+   there are listed, so a restore removes them again. *Install without backup*
+   skips this, but other custom firmware, old Moonraker copies and old
+   FlashForge versions are still archived before they're removed.
 4. Runs the payload steps for the chosen mode, in order. Any failure stops the
    install. After every step, and on a failure, `recover-app-startup.sh`
    makes sure stock's `app_startup.sh` is still there and executable, so the
    printer can always boot.
 5. Writes `/usr/data/opencreator/install.json`.
+6. **A bigger eMMC:** if the eMMC under `/usr/data` is over 8 GB and
+   `userdata` (`/usr/data`, the last partition) can grow, it reports
+   `EMMC <disk GB> <unallocated GB>` and the app asks before the done page.
+   The check is `common/emmc_expand.py` (the
+   [emmc-expand](https://github.com/FlashForge-C5-Modding-Group/emmc-expand)
+   plugin's script) in its check mode, which writes nothing. *Expand* runs the
+   `emmc-expand` action: the backup GPT is written first, then the primary,
+   so an interrupted write leaves the old table in charge; the kernel is told
+   the new size and `resize2fs` grows the mounted filesystem. If the kernel
+   won't take the new size while `/usr/data` is mounted (`EMMCREBOOT`), a
+   one-shot `startup/scripts/00-emmc-resize.sh` grows the filesystem at the
+   next start and removes itself. *Update Configs* ends with the same check.
 
 The payload steps:
 
@@ -195,10 +214,18 @@ The Entware step repairs what it can:
 ## The updater
 
 `opencreator_updater.py` runs on the printer from `99-opencreator-updater.sh`
-(on the hard-float Python). It watches the opencreator-fs checkout
-(`/usr/data/opencreator/opencreator-fs`) every 60 s. That checkout is what
-Moonraker's update manager pulls when you update **opencreator** in Fluidd or
-Mainsail. For each new commit it:
+(on the hard-float Python). The shell script is the watcher: every 60 s it
+compares a cheap fingerprint of what the updater acts on (the opencreator-fs
+checkout's commit, `mcu-firmware/SHA256SUMS` and `VERSION`, `updates.conf`,
+and the `.cfg` files in the config folder and their bases, minus the
+save_variables file) and starts `opencreator_updater.py soc --tick` only when
+it changed, `OC_UPDATE` asked, or a step that was put off is due. Python
+(about 17 MB) isn't resident between checks; what one check leaves for the
+next (backoffs, the last conflict) is in `/tmp/opencreator-updater.state`. A
+step put off for a print waits with a `curl` to Moonraker each minute, not a
+Python start. Temporary files go to `/usr/data/opencreator/tmp` on the eMMC.
+The commit it watches is what Moonraker's update manager pulls when you update
+**opencreator** in Fluidd or Mainsail. For each new commit it:
 
 1. **Merges the config templates** (every `.cfg` under `fs/usr/data/config/`)
    into the live config with a three-way merge against the last version it
@@ -225,14 +252,20 @@ Mainsail. For each new commit it:
    `/usr/prog/PROGRAM/software/firmwareExe` (only while that is OpenCreator's
    launcher, so a rollback to stock stays).
 3. **Brings Kalico to the newest commit of its branch**, so a config that
-   needs newer Kalico doesn't arrive without it. Not while printing, and not
-   over a checkout with local changes.
+   needs newer Kalico doesn't arrive without it: a `--depth 1` fetch (about
+   9 MB) and a reset. Not while printing, not with a heater on, not while
+   Moonraker's git works on the checkout (`index.lock`/`shallow.lock`), and
+   not over a checkout with local changes. Network git runs with small caches
+   and one thread, a 64 MB data limit, `nice 10` and `oom_score_adj` 1000, so
+   one that grows fails in seconds instead of freezing Klippy; a failed or
+   stopped fetch leaves no `objects/pack/tmp_*` behind.
 4. **Flashes the MCU firmware** when `mcu-firmware/` changed (above), only
-   after Moonraker confirms the printer is idle.
+   after Moonraker confirms the printer is idle with every heater off.
 
 It doesn't restart Klipper: restart it yourself to load new configs and
-code. New startup scripts run from the next boot. When an update replaces
-the updater itself, it restarts within a minute. It logs to
+code. New startup scripts run from the next boot. Each check runs the current
+`opencreator_updater.py`, and the watcher restarts itself when an update
+replaces it. It logs to
 `/tmp/opencreator-updater.log`. Tunnel SBCs run an identical copy of the
 updater, from opencreator-tunnel.
 

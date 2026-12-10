@@ -24,6 +24,12 @@ once the printer is idle. It doesn't restart Klipper for you. Details are in
 [The updater](../../reference/architecture/firmware-and-updates.md#the-updater)
 and [Making the configs yours](../../cfw/configs-guide/updates.md).
 
+!!! warning "256 MB printers"
+    On a printer with 256 MB of RAM, don't press **Check for updates** or
+    **Update all** while printing, paused or with a heater on: Moonraker's own
+    Kalico check can need more memory than the printer has. See
+    [256 MB printers](256mb-printers.md#keeping-a-256-mb-unit-safe).
+
 The update manager's entries come from `moonraker.conf` and the installer:
 **opencreator**, **mainsail** and **fluidd** (in the shipped `moonraker.conf`),
 **timelapse**, **grumpyscreen** or **helixscreen** (added by their install

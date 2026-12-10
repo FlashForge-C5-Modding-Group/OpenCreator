@@ -13,8 +13,8 @@ are on [MCU development and verification](../mcu-development/pins.md).
 | | |
 | --- | --- |
 | SoC | Ingenic X2600 (XBurst 2, MIPS32), two cores |
-| RAM | 512 MB |
-| Storage | eMMC. FlashForge's kernels run it at 25 MHz in HS200 (8-bit, 1.8 V), capped by their device tree; OpenCreator raises it to 100 MHz at boot |
+| RAM | 512 MB or 256 MB, depending on the unit (`MemTotal` about 484,000 or 229,000 kB). See [256 MB printers](../../getting-started/installation-and-safety/256mb-printers.md) |
+| Storage | eMMC: 8 GB, or bigger on some units (64 GB on the 256 MB units seen so far; FlashForge's partition table only uses the first 8 GB, and the installer offers to grow `/usr/data`). FlashForge's kernels run it at 25 MHz in HS200 (8-bit, 1.8 V), capped by their device tree; OpenCreator raises it to 100 MHz at boot |
 | Clock | No hardware clock: every boot starts at 1970 until the clock is set from the network |
 | Network | Wi-Fi only, from a USB adapter (`8821cu` module). A USB Ethernet adapter can be added (see [Wired Ethernet](../printer-features/network.md#wired-ethernet)) |
 | Screen | A portrait framebuffer (`/dev/fb0`) with a Goodix touch panel (`gt9xx_touch` module) |
