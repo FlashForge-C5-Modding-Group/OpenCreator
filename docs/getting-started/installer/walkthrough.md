@@ -70,7 +70,7 @@ whole install is in
     [![Installing, with the current step, progress bar and elapsed time](../../assets/images/installer/installing.png){ .oc-shot loading=lazy }](../../assets/images/installer/installing.png)
 
 8. **Use the whole eMMC?** Only on a printer with a bigger eMMC than
-   FlashForge's 8 GB (the 64 GB in [256 MB printers](../installation-and-safety/256mb-printers.md)),
+   FlashForge's 8 GB (the 64 GB in some units, 256 MB or 512 MB of RAM; see [hardware variants](../installation-and-safety/256mb-printers.md)),
    where the rest is still unallocated. *Expand* grows `/usr/data` onto all of
    it; your files stay and nothing else on the eMMC moves. It unlocks after a
    short countdown. **Only expand with a reliable source of power:** losing

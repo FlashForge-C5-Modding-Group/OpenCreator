@@ -1,13 +1,19 @@
 ---
-description: Some Creator 5 units have 256 MB of RAM instead of 512 MB, and some a 64 GB eMMC. What OpenCreator does differently on them, and how to keep them from running out of memory.
+description: Some Creator 5 units have 256 MB of RAM instead of 512 MB, and some a 64 GB eMMC instead of 8 GB. What OpenCreator does differently on them, and how to keep them from running out of memory.
 ---
 
 # 256 MB printers
 
-Not every Creator 5 or 5 Pro has the same hardware: some units have
-**512 MB of RAM**, others **256 MB**, whatever their age or model. Storage
-differs too: the 256 MB units seen so far have a **64 GB eMMC** instead of
-8 GB. With Klipper,
+Not every Creator 5 or 5 Pro has the same hardware, whatever its age or
+model. Three variants are known:
+
+| RAM | eMMC |
+| --- | --- |
+| 512 MB | 8 GB |
+| 512 MB | 64 GB |
+| 256 MB | 64 GB |
+
+With Klipper,
 Moonraker, the web UI, the camera and the touchscreen running, a 256 MB unit
 has about 115 MB free when idle and under 90 MB during a paused print, with no
 swap. Anything that grows past that makes Linux evict Klippy's code from
@@ -35,13 +41,26 @@ grep MemTotal /proc/meminfo
 OpenCreator treats anything under 384 MB as a 256 MB unit. The installer's
 log shows it too: `MEMORY <MB>` right after the printer check.
 
+For the eMMC size:
+
+```sh
+cat /sys/block/mmcblk0/size
+```
+
+It counts 512-byte sectors: about 15,300,000 is the 8 GB eMMC, about
+122,000,000 the 64 GB one. With a 64 GB eMMC, the installer's log shows
+`eMMC: <size> GB, <free> GB of it unallocated` at the end of an install.
+
 ## What OpenCreator does differently
 
 | | 256 MB unit | 512 MB unit |
 | --- | --- | --- |
 | Touchscreen | GrumpyScreen recommended. HelixScreen needs about 60 MB more, which the printer can barely spare: allowed after a warning | GrumpyScreen or HelixScreen |
-| Storage | The installer offers to grow `/usr/data` onto the whole 64 GB eMMC | Nothing to grow |
 | Updater | Same low-memory updater on both (below) | |
+
+Storage goes by the eMMC, not the RAM: on any unit with the 64 GB eMMC, 256 MB
+or 512 MB, the installer offers to grow `/usr/data` onto all of it. An 8 GB
+eMMC has nothing to grow.
 
 ### HelixScreen
 
@@ -58,7 +77,7 @@ See [Touchscreen](../../cfw/touchscreen.md).
 ### The whole eMMC
 
 FlashForge's image carries the partition table made for its 8 GB eMMC, so on
-a 64 GB unit about 54 GB is unallocated. At the end of an install or *Update
+a 64 GB unit (256 MB or 512 MB of RAM) about 54 GB is unallocated. At the end of an install or *Update
 Configs*, the installer offers to grow `/usr/data` onto all of it. Read the
 warning on that page: **only expand with a reliable source of power**. If the
 printer loses power or is turned off while the partition table and filesystem
