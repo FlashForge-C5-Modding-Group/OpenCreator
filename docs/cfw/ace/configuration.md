@@ -53,6 +53,7 @@ The table gives the module's default. Where OpenCreator's `ace-pro.cfg` and
 | `serial_log` | False | Log every ACE message to `AFC_ACE_serial.log`. Only for debugging: the ACE is polled several times a second, so the log grows by about 10 MB every few hours and costs Klipper CPU time. |
 | `baud_rate` | 230400 (ACE 2), 115200 (ACE Pro) | Serial speed. |
 | `feed_check_length` / `feed_error_length` | 200 / 185 | ACE 2 only: the feed check the firmware runs against its encoder. `feed_error_length` must be smaller than `feed_check_length`. `AFC_ACE_FEED_INFO` helps tune them. |
+| `slot_leds` | True | ACE 2 only: the lights on the front show which slots hold filament, lit where a spool is in and dark where it isn't, as on Anycubic's printers. False leaves the ACE's own behaviour, all four lit while it's idle. |
 
 The options for feeding several slots into one head are on
 [Multiplexing](multiplexing.md#options).
