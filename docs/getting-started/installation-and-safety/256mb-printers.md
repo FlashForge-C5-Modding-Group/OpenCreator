@@ -2,13 +2,14 @@
 description: Some Creator 5 units have 256 MB of RAM instead of 512 MB, and some a 64 GB eMMC instead of 8 GB. What OpenCreator does differently on them, and how to keep them from running out of memory.
 ---
 
-# 256 MB printers
+# 256 MB printers, higher and lower eMMC values
 
 Not every Creator 5 or 5 Pro has the same hardware, whatever its age or
-model. Three variants are known:
+model. Four variants are known:
 
 | RAM | eMMC |
 | --- | --- |
+| 512 MB | 7.65 GB |
 | 512 MB | 8 GB |
 | 512 MB | 64 GB |
 | 256 MB | 64 GB |
@@ -24,6 +25,15 @@ memory, which freezes the printer for minutes and can shut down the MCUs
     The 256 MB units and the memory freezes on them were found and researched
     by **@ni** on Discord: the measurements, the cause of the update freezes
     and the fixes on this page come from that work.
+
+## Variants not seen yet
+
+RAM and eMMC are separate parts, so other combinations probably exist, such as
+a 256 MB unit with the 8 GB or the 7.65 GB eMMC. None has been reported so far.
+OpenCreator handles them the same way: the RAM decides the touchscreen
+advice, the eMMC whether the installer offers to grow `/usr/data`. If you have
+one, tell us on Discord with the output of the two commands in
+[Which one do I have?](#which-one-do-i-have).
 
 ## Which one do I have?
 
@@ -47,8 +57,17 @@ For the eMMC size:
 cat /sys/block/mmcblk0/size
 ```
 
-It counts 512-byte sectors: about 15,300,000 is the 8 GB eMMC, about
-122,000,000 the 64 GB one. With a 64 GB eMMC, the installer's log shows
+It counts 512-byte sectors:
+
+| Sectors | eMMC |
+| --- | --- |
+| 14,942,208 | 7.65 GB |
+| 15,307,776 | 8 GB |
+| about 122,000,000 | 64 GB |
+
+The installer only offers to grow `/usr/data` on an eMMC bigger than 8 GB, so
+never on the two small sizes. With a
+64 GB eMMC, the installer's log shows
 `eMMC: <size> GB, <free> GB of it unallocated` at the end of an install.
 
 ## What OpenCreator does differently
