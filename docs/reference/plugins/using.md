@@ -31,7 +31,7 @@ Removing a plugin whose manifest can't be read restarts both.
   `plugins/<id>`. Then it runs the plugin's `install` script, links its parts in and starts its startup items.
   If the script fails, or a part can't be linked, the plugin is removed again: a half-installed plugin is worse
   than none. An unofficial catalog plugin prints a note that it isn't made or checked by OpenCreator.
-- **`update`** runs `git pull --ff-only` in each plugin's folder. When the new version has a broken manifest or
+- **`update`** runs `git pull --ff-only` in each plugin's folder. If the plugin's repository was rewritten (its new history shares no commit with the installed one), it fetches and switches to the new history instead, as long as none of the plugin's own files were edited; your settings and other untracked files are kept. When the new version has a broken manifest or
   isn't made for this printer, it resets to the old commit and says `not updated ... kept <commit>`. Otherwise it
   stops the startup items, runs the `update` script, and starts them again (unless the plugin is disabled). A
   plugin installed from a folder isn't a git checkout: `update` says so, and you install it again instead.

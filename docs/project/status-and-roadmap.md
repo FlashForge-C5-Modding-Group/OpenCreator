@@ -38,6 +38,7 @@ table shows each area and how well it has been tested on a printer. The
 - [x] Power loss recovery
 - [x] ACE Pro with auto feed and auto load
 - [x] Version tracking (Beta 1)
+- [x] Print failure detection on the printer (Creator 5 AI plugin)
 - [x] VFA rewritten: per-motor correction at every speed (Beta 1)
 - [ ] GrumpyScreen macros and extruding
 - [ ] SBC support out of testing
@@ -48,7 +49,7 @@ table shows each area and how well it has been tested on a printer. The
 - [ ] Further detection of print failures
 - [ ] Less wasted filament when a runout occurs
 
-AI failure detection already works through any Moonraker service on an SBC.
+Print failure detection runs on the printer itself with the Creator 5 AI plugin, on both SoC and SBC installs; see the [plugin catalog](../reference/plugins/catalog.md).
 Planned features aren't promised and may change or be dropped.
 
 ## Which version you have

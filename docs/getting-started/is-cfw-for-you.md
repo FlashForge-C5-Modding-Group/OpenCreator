@@ -62,8 +62,8 @@ and a web UI. It's in public beta, so it suits some people more than others.
 
     ---
 
-    With our special hand-crafted model in collaboration with [Printer Buddy](https://github.com/printer-buddy/printer-buddy), we give you [Printer Buddy Lite](https://github.com/FlashForge-C5-Modding-Group/printer-buddy-lite)
-    The best available local AI vision model for your Creator 5, running as a plugin to addon, with zero performance overhead.
+    [Creator 5 AI](https://github.com/FlashForge-C5-Modding-Group/c5-ai), our own AI model, watches your
+    prints for failures. It runs on the Creator 5's X2600 RISC-V core as a plugin, with zero performance overhead.
 
 -   :material-shopping: **Want an ever growing plugin list**
 
