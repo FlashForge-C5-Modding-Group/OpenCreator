@@ -124,11 +124,14 @@ If any stroke passes, the eboard answers `9`.
   The nozzle stays over the bucket, and afterwards the printer knows exactly
   where it is again, so no re-homing is needed.
 - **Driver mode.** The TMC2209 only gives a useful `SG_RESULT` in its quiet
-  StealthChop mode, so OpenCreator runs the extruder driver in StealthChop
-  (`stealthchop_threshold: 999999` on `[tmc2209 extruder]` to
-  `[tmc2209 extruder3]`). Klipper's default would be SpreadCycle. On stock
-  firmware the eboard sets up the driver itself, so the stock config has no
-  driver settings to compare with.
+  StealthChop mode, and OpenCreator's extruder drivers now run in SpreadCycle
+  (`stealthchop_threshold: 0` on `[tmc2209 extruder]` to `[tmc2209 extruder3]`)
+  for more torque and less heat in the shared motor. In SpreadCycle
+  `SG_RESULT` stays near zero, so the eboard's pressure-advance check never
+  passes; the switches are off by default. To try it, set
+  `stealthchop_threshold: 999999` on all four extruder sections first. On
+  stock firmware the eboard sets up the driver itself, so the stock config
+  has no driver settings to compare with.
 
 To see the driver settings the stock eboard uses, run
 `DUMP_TMC STEPPER=extruder` in the console of a printer still on stock

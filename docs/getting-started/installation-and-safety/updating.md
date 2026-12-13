@@ -36,6 +36,11 @@ The update manager's entries come from `moonraker.conf` and the installer:
 steps), plus Moonraker's own **klipper** and **moonraker** entries and any
 [plugins](../../reference/plugins/index.md) you installed.
 
+Moonraker looks for updates by itself once a day. It skips that check while a
+print is running or paused, so a slow download can't stall the printer
+mid-print; the check runs again once the printer is idle. **Check for
+updates** still works any time you press it.
+
 ## Way 2: OpenCreator Installer Update
 
 Sometimes an update can't be distributed like that; this is the other way for
