@@ -24,35 +24,44 @@ changes nothing else in either file, and it doesn't move anything for you (see
 [Moving what you already have](#moving-what-you-already-have)). On a tunneled
 printer you add the lines yourself, once: see [On an SBC](#on-an-sbc).
 
-Every file in a folder is read, in name order. When two of your files set the
-same option, the one whose name sorts last wins; start the names with numbers,
-like `10-motion.cfg` and `20-macros.cfg`, when the order matters.
+Keep one file per feature, named after what it changes, like
+`toolchanger.cfg`, `bed_mesh.cfg` or `macros.cfg`. That way you can see at a
+glance what you've changed, and drop one change by deleting one file. Every
+file in a folder is read, in name order: when two of your files set the same
+option, the one whose name sorts last wins. Put a number in front, like
+`10-toolchanger.cfg`, only when the order matters.
 
 ### Klipper settings
 
 1. In the web UI's config editor, open the `custom/klipper` folder and create a
-   file in it, for example `my-printer.cfg`.
+   file in it, named after what you're changing, for example `toolchanger.cfg`.
 2. Put the options you want to change in it, under their section name.
 3. Press **Save & Restart**.
 
 Only the options you list change; everything else keeps the shipped value. For
-example:
+example, three files:
 
 ```ini
-# custom/klipper/my-printer.cfg
+# custom/klipper/toolchanger.cfg
 
+[creator5_toolchanger]
 # Slower final approach into the docks
-[creator5_toolchanger]
 dock_approach_speed: 80
-
 # Soak the bed longer, and leave it a little higher at print end
-[creator5_toolchanger]
 bed_soak_minutes: 5
 lower_bed_z: 240
+```
+
+```ini
+# custom/klipper/bed_mesh.cfg
 
 # A coarser, faster bed mesh (10 x 10 shipped)
 [bed_mesh]
 probe_count: 7, 7
+```
+
+```ini
+# custom/klipper/macros.cfg
 
 # Your own macro
 [gcode_macro PARK_FRONT]
@@ -82,13 +91,13 @@ and restart.
 
 ### Moonraker settings
 
-1. Create a file in the `custom/moonraker` folder, for example
-   `my-moonraker.conf`.
+1. Create a file in the `custom/moonraker` folder, named after what you're
+   changing, for example `job_queue.conf`.
 2. Put the sections and options you want in it.
 3. Restart Moonraker from the power menu in Fluidd or Mainsail.
 
 ```ini
-# custom/moonraker/my-moonraker.conf
+# custom/moonraker/job_queue.conf
 
 # Load the job queue when Moonraker starts (False shipped)
 [job_queue]
@@ -112,7 +121,8 @@ If you made a file like `my-printer.cfg` and included it from `printer.cfg`
 (an earlier version of this page showed how):
 
 1. Delete its `[include my-printer.cfg]` line from `printer.cfg`.
-2. Move the file into `custom/klipper/`.
+2. Move the file into `custom/klipper/`. You can split it into one file per
+   feature while you're at it.
 3. Restart Klipper.
 
 Do both before you restart: an include that names a file that isn't there
@@ -133,7 +143,8 @@ stops Klipper with `Include file ... does not exist`.
     its name starts with a dot; turn on hidden files in its settings, or use SSH.
 
 2. For each option you changed, copy it, with its section name above it, into a
-   file in `custom/klipper/`.
+   file in `custom/klipper/` named after the feature: a change in
+   `[creator5_toolchanger]` goes in `toolchanger.cfg`.
 3. Put the shipped value back in the shipped file. When you've moved every edit
    from a file, copy `.opencreator-updater/base/<file>` over it instead.
 4. Restart Klipper and check the values with the `configfile` query above.
