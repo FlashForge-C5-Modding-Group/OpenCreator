@@ -59,7 +59,7 @@ the printer, `/tmp` is in RAM, so a log is moved aside to `.log.1` once it passe
 ## Compatibility
 
 ```json
-"requires": { "models": ["Creator5Pro"], "modes": ["soc"] }
+"requires": { "models": ["Creator5Pro"], "modes": ["soc"], "memory_mb": 512 }
 ```
 
 - **`models`:** `Creator5` and/or `Creator5Pro`, for hardware only one of them has, like the Pro's chamber
@@ -67,6 +67,12 @@ the printer, `/tmp` is in RAM, so a log is moved aside to `.log.1` once it passe
   can't be told, `oc-plugin` only warns.
 - **`modes`:** `soc` (Klipper on the printer itself) and/or `sbc` (Klipper on a Raspberry Pi or other SBC,
   including a printer tunneled to one).
+- **`memory_mb`:** `512` for a plugin that needs the 512 MB units, `256` for one that runs on any. Some
+  Creator 5s have 256 MB of RAM, reported by `grep MemTotal /proc/meminfo`; see
+  [256 MB printers](../../getting-started/installation-and-safety/256mb-printers.md). On a 256 MB unit a
+  `512` plugin isn't installed (`needs a 512 MB printer, this one has 256 MB`), and an update to one is
+  rolled back as incompatible; `--force` overrides. The catalog and `oc-plugin info` show it as
+  `Runs on: SoC, SBC on 512 MB printers only`. Leave it out if RAM doesn't matter to the plugin.
 
 Leave `requires` out if the plugin runs everywhere.
 
