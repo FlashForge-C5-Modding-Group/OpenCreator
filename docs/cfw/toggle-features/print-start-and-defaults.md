@@ -17,6 +17,8 @@ G-code instead. A value there wins over the switch for that print only.
 | `PURGE_LINE=0` or `1` | **purge_line** |
 | `PURGE_LINE_ALL_TOOLS=0` or `1` | **purge_line_all_tools** |
 | `BED_LEVELING=0` or `1` | **bed_leveling** |
+| `PURGE_WIPE=0` or `1` | **purge_wipe**: the switch is set for the whole print and put back when it ends |
+| `RUNOUT_DELAY=0` or `1` | **runout_delay**: the switch is set for the whole print and put back when it ends |
 | `HOST_PRESSURE_ADVANCE=0` or `1` | **host_pressure_advance** (PA branch only) |
 | `BUILDPLATE_CHECK=0` | Skips the build plate check (no switch) |
 | `POOP=<grams>` | Turns on notower for a multi-tool print (no switch), see [Print workflow](../../reference/print-workflow/notower.md) |
@@ -57,7 +59,7 @@ are options in `printer.creator5.cfg` under `[creator5_toolchanger]`:
 | `clog_detection_default` | False |
 | `lower_bed_on_end_default` | False |
 | `chamber_wait_default` | False |
-| `park_carriage_on_end_default`, `purge_wipe_default` | False (commented out, shown for reference) |
+| `park_carriage_on_end_default`, `purge_wipe_default`, `runout_delay_default` | False (commented out, shown for reference) |
 
 `purge_line_all_tools_default`, `quiet_mode_default` and `door_notify_default`
 aren't in the shipped file; they default to False. The Pro chamber fan switch
