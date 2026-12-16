@@ -16,6 +16,7 @@ We've used some open source projects, here's the ones we've used, this isn't ful
 | CleanFFC5P | A cleanup script for removing old G-Code, mods, and similar things | [MIT](https://github.com/d3dorsett/CleanFlashforgeCreator5Pro?tab=MIT-1-ov-file) |
 | HelixScreen | Optional screen which some people may like better than Grumpy | [GPLv3](https://github.com/prestonbrown/helixscreen?tab=GPL-3.0-1-ov-file) |
 | LVGL | The installer's touchscreen app | [MIT](https://github.com/lvgl/lvgl) |
+| MaskMesh | Shape-aware adaptive bed mesh | [MIT](https://github.com/SartorialGrunt0/maskmesh?tab=MIT-1-ov-file) |
 
 Also used, each under its own license:
 
