@@ -12,7 +12,7 @@ How the config tree is laid out on the printer is in
 | Page | What it covers |
 | --- | --- |
 | [Updates and conflicts](updates.md) | Three-way merges, urgent updates, conflict files, and restoring shipped files |
-| [Your own overrides](overrides.md) | Keeping your settings in a separate file and editing shipped templates directly |
+| [Your own overrides](overrides.md) | Keeping your Klipper and Moonraker settings in the `custom` folder, moving your changes there, and editing shipped templates directly |
 
 ## Where the configs are
 
@@ -67,7 +67,8 @@ The installer and the printer write a few files themselves:
 | `timelapse*.cfg`, `printer.kalico_mpc*.cfg`, `plugins/` | Optional parts and plugins, included only when they exist |
 | `support.zip` | `support-zip.sh`, when you ask for one (see [Getting help](../support.md#getting-help)) |
 
-Leave these alone.
+Leave these alone. The `custom` folder is the opposite: it's yours, and
+OpenCreator only makes it (see [Your own overrides](overrides.md)).
 
 Two config files aren't Klipper configs and aren't merged by updates:
 `moonraker.conf` and `camera.conf` (which camera streamer runs, read at boot;
