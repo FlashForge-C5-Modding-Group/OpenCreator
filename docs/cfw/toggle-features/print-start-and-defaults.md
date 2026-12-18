@@ -58,6 +58,7 @@ are options in `printer.creator5.cfg` under `[creator5_toolchanger]`:
 | `bed_soak_default` | False |
 | `clog_detection_default` | False |
 | `lower_bed_on_end_default` | False |
+| `dock_on_cancel_default` | True |
 | `chamber_wait_default` | False |
 | `park_carriage_on_end_default`, `purge_wipe_default`, `runout_delay_default` | False (commented out, shown for reference) |
 

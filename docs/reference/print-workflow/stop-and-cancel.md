@@ -24,6 +24,12 @@ a print was running or paused. A Cancel press while idle doesn't move or dock
 anything. Errors in the print file also end in `CANCEL_PRINT`
 (`on_error_gcode`).
 
+With **dock_on_cancel** off (`C5_MISC_DOCK_ON_CANCEL_OFF`; default on),
+`CANCEL_PRINT` calls `C5_PRINT_STOP DOCK=0`: a cancel leaves the attached tool
+on the head and skips **park_carriage_on_end**. Heaters and fans still turn
+off, the Z hop and bed lowering still happen, and a normal print end still
+docks.
+
 A cancel during print start doesn't wait for print start to finish. The
 Moonraker component `opencreator_cancel` first sends
 `_OC_START_CANCEL_INTERRUPT`, which stops any heat-up being waited for. Print
