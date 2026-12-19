@@ -36,7 +36,7 @@ reinstalling.
 - [x] Read [Installation and safety](installation-and-safety/index.md)
 - [x] Know how to [revert to stock firmware](installation-and-safety/going-back-to-stock.md)
 - [x] Have a USB drive that meets the [requirements](installation-and-safety/index.md#requirements-for-usb)
-- [x] Check that your FlashForge firmware is [supported](installation-and-safety/index.md#supported-flashforge-firmware) (1.7.8 to 2.0.0)
+- [x] Check that your FlashForge firmware is [supported](installation-and-safety/index.md#supported-flashforge-firmware) (1.7.8 to 2.0.2)
 - [x] Have 2 GB free on the printer's `/usr/data` for a new install, and internet on the printer
 - [x] Join the [Discord](https://discord.gg/RsdkqDtfww) for support
 

@@ -8,7 +8,7 @@ links for requirements, exact steps and limitations.
 ### Which printers and stock firmware versions are supported?
 
 The Creator 5 (PID 0028) and Creator 5 Pro (PID 0029), on FlashForge firmware
-1.7.8 through 2.0.0. You do not need to update or downgrade stock firmware
+1.7.8 through 2.0.2. You do not need to update or downgrade stock firmware
 first. A newer stock kernel needs installer support before it can proceed.
 See [Supported FlashForge firmware](installation-and-safety/index.md#supported-flashforge-firmware).
 

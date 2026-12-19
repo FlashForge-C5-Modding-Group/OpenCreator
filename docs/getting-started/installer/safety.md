@@ -81,7 +81,7 @@ those can still hold the old package.
 | --- | --- | --- |
 | 2.0.1 to 2.0.6 | 1.7.8 to 1.9.8 | `0x00a130d1` |
 | 2.0.7 | 1.9.9 | `0x00B330D1` |
-| 2.0.8 | 2.0.0 | `0x00B030D1` |
+| 2.0.8 | 2.0.0 and 2.0.2 | `0x00B030D1` |
 
 On any other package the installer opens on *Unsupported FlashForge firmware*
 and stops without changing anything. The mapping from FlashForge releases to

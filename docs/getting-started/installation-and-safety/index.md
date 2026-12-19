@@ -22,20 +22,20 @@ instead, use the [Legacy path](../../legacy/index.md) and its own instructions.
 ## Supported FlashForge firmware
 
 OpenCreator supports every FlashForge firmware version released for the Creator 5 and Creator 5 Pro,
-from 1.7.8 up to the latest, 2.0.0. You don't need to update or downgrade before installing.
+from 1.7.8 up to the latest, 2.0.2. You don't need to update or downgrade before installing.
 
 | FlashForge firmware | Kernel package |
 | --- | --- |
 | 1.7.8 to 1.9.7 | 2.0.1 to 2.0.5 |
 | 1.9.8 | 2.0.6 |
 | 1.9.9 | 2.0.7 |
-| 2.0.0 | 2.0.8 |
+| 2.0.0 and 2.0.2 | 2.0.8 |
 
 A newer FlashForge release with a new kernel needs an installer update first; until then the installer
 stops on *Unsupported FlashForge firmware* without changing anything. See
 [Supported kernel packages](../installer/safety.md#supported-kernel-packages).
 
-On kernel package 2.0.8 (FlashForge 2.0.0) the MCU boards aren't flashed during
+On kernel package 2.0.8 (FlashForge 2.0.0 and 2.0.2) the MCU boards aren't flashed during
 the install. The firmware is left in `/usr/data/opencreator/mcu-flash-pending/`
 and flashed at the next power-on, before anything wakes the boards. It tries on
 up to 3 boots and logs to `/usr/data/logs/oc-mcu-flash-pending.log`.
