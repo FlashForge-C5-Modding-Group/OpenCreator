@@ -2,15 +2,17 @@
 
 !!! warning
     Notower needs a poop bucket fitted on the printer for the purged filament
-    to drop into. A nozzle brush is recommended, so the purge doesn't trail
+    to drop into. A nozzle wiper is recommended, so the purge doesn't trail
     back onto the print.
 
 Notower purges into the bucket after each tool change instead of printing a
 prime tower. It only runs on prints that use more than one tool. Slice with the
 prime tower off, then turn it on for the print in one of these ways:
 
-- Tick **Notower** in [OpenCreator Send](https://github.com/FlashForge-C5-Modding-Group/opencreator-send)
-  and set the grams.
+- Tick **Notower** in [OpenCreator Send](https://github.com/FlashForge-C5-Modding-Group/opencreator-send).
+  It's offered on prints that use more than one tool; the grams per tool
+  change are set under **Print options**, and the window shows the poop bucket
+  warning under the switch while it's on.
 - Add a line `; poop=0.05` to the G-code, for example in the slicer's start
   G-code. The number is grams per tool change; without one it's 0.05 g, and
   `poop=0` turns it off.

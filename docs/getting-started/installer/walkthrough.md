@@ -30,24 +30,26 @@ whole install is in
     Choosing *Tunneled* first shows **Tunneled mode: read this first**: you must
     have read [OpenCreator for SBC](../../cfw/rpi-klipper/index.md) and have an SBC with USB
     gadget mode, such as a Pi Zero 2 W or a Pi 4/5 on its USB-C port, or the
-    printer won't work. **I understand** unlocks after 30 seconds. The warning
+    printer won't work. **I understand** unlocks after 15 seconds. The warning
     is skipped when the printer is already tunneled.
 
-4. **Web interface** (SoC only): Fluidd (recommended) or Mainsail. Both are installed; the
+4. **Web interface** (SoC only): Fluidd or Mainsail; *Back* returns to the
+   previous page. Both are installed; the
    one you pick is the one the printer's web page shows.
 
-    [![Choose web interface: Fluidd (recommended) or Mainsail](../../assets/images/installer/web.png){ .oc-shot loading=lazy }](../../assets/images/installer/web.png)
+    [![Choose web interface: Fluidd or Mainsail](../../assets/images/installer/web.png){ .oc-shot loading=lazy }](../../assets/images/installer/web.png)
 
-5. **Touchscreen**: *GrumpyScreen (recommended)*, *HelixScreen* or *No*.
-   HelixScreen has limited support: it uses a lot of the printer's CPU and
-   memory, which Klipper needs too, so a print may stop with
-   "Timer too close". A warning page asks you to accept that first. It's
-   installed from its newest release, betas included, using its build for the
-   FlashForge AD5X, which has the same chip. On a
-   [256 MB printer](../installation-and-safety/256mb-printers.md) the button
-   says *HelixScreen (not recommended)*, and the warning page says it can
-   freeze the printer and stop prints when memory runs out; *Install anyway*
-   unlocks after a countdown. See
+5. **Touchscreen**: *GrumpyScreen (recommended)*, *HelixScreen* or *No*, and
+   *Back* to the previous page.
+   HelixScreen is not the recommended option, and full support for it may not
+   be possible. It's installed from its newest release, betas included. On a
+   [256 MB printer](../installation-and-safety/256mb-printers.md) in SoC mode
+   (tunneled, Klipper runs on the SBC, so the RAM isn't a concern) the button
+   says *HelixScreen (not recommended)*, and a warning page says it may use up
+   to 60 MB more than GrumpyScreen during memory-heavy tasks, can freeze the
+   printer and stop prints when memory runs out, may leave no room for plugins,
+   and that you may get no support from OpenCreator for it; *Install anyway*
+   unlocks after 5 seconds. See
    [Touchscreen choice](what-gets-installed.md#touchscreen-choice).
 
     [![Install touchscreen UI? page](../../assets/images/installer/touch.png){ .oc-shot loading=lazy }](../../assets/images/installer/touch.png)
@@ -116,6 +118,8 @@ installer opens on **OpenCreator is up to date**:
   needs internet. Reboot afterwards.
 - **Restore backup** and **Rollback to stock** show up when there's a backup or
   the model is known. See [Restore, rollback and clean-up](restore-and-rollback.md).
+- **Tools** has System information, Serial number, Printer model and Clean up
+  storage. It's on every start page. See [Tools](tools.md).
 
 ### Update available
 
@@ -146,5 +150,5 @@ a wrong date and the printer has no hardware clock.
 
 On a kernel package the installer doesn't know, it opens on
 *Unsupported FlashForge firmware* and stops without changing anything; only
-**Clean up storage** is offered. The packages it knows are listed in
+[Tools](tools.md) is offered. The packages it knows are listed in
 [Supported kernel packages](safety.md#supported-kernel-packages).

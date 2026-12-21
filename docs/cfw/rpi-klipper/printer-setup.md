@@ -12,7 +12,7 @@ touchscreen. Klipper, Moonraker and the web UI run on the SBC instead.
 1. Make sure the printer is on any FlashForge firmware, then plug in the
    [OpenCreator Installer](../../getting-started/installer/index.md) media as outlined on the [installation page](../../getting-started/installation-and-safety/index.md).
 2. Click to use "Tunneled". A warning asks you to read this page and have an SBC with USB
-   gadget mode ready; **I understand** unlocks after 30 seconds. Then choose the touchscreen:
+   gadget mode ready; **I understand** unlocks after 15 seconds. Then choose the touchscreen:
    GrumpyScreen, HelixScreen or none.
 3. Wait for installation to finish. The printer needs internet: it installs Entware, LoopScript,
    a hard-float Python (which `oc-tunneled` and `oc-plugin` run on) and the socat bridge

@@ -51,7 +51,8 @@ for how AFC and the toolchanger split the work.
 | --- | --- |
 | Put a new spool in a slot | The ACE grips it, then feeds it all the way to that head's filament switch and stops. A spool put in during a print waits until the print ends. |
 | Press load (Fluidd, Mainsail or GrumpyScreen) | The filament goes from the switch into the gears, the head heats to the filament's temperature and purges. |
-| Press unload | The head heats first, the filament is pulled out of the head, and the ACE winds it back to just outside the unit. |
+| Press unload on an ACE lane | The head heats first, the filament is pulled out of the head, and the ACE winds it back to just outside the unit. |
+| Press unload on a head lane (`extruder0` to `extruder3`) | Nothing moves. A prompt says to cut the filament where it enters the head, then pull it back out of the tube by hand. |
 | Press eject | The ACE winds the filament fully back into the unit so you can take the spool out. |
 
 How far each of these moves, and how fast, is set on
@@ -66,6 +67,7 @@ on a Creator 5:
 | --- | --- |
 | `CHANGE_TOOL LANE=<lane>` | The UIs' lane load button. When the printer is not printing or paused: a head lane (`extruder1` to `extruder3`) loads with `C5_LOAD_FILAMENT`; an ACE lane that is not in its head yet runs `_ACE_AUTOLOAD`. Otherwise it is AFC's normal head swap. |
 | `TOOL_LOAD LANE=<lane> [TEMP=<C>]` | `TEMP=` first saves that spool's load temperature (`AFC_SET_SPOOL_TEMP`). A head lane loads with `C5_LOAD_FILAMENT` when idle; anything else goes to AFC's own `TOOL_LOAD`. |
+| `TOOL_UNLOAD [LANE=<lane>]` | From `printer.afc-standalone.cfg`. An ACE lane (an `AFC_lane`) runs AFC's own unload. A head lane, with or without an ACE, is unloaded by hand: it only shows the cut-and-pull prompt (`_C5_UNLOAD_PROMPT`). Without `LANE`, it's the loaded lane. |
 | `_ACE_AUTOLOAD LANE=<lane>` | `TOOL_LOAD` (which picks the head up and feeds it), then `_ACE_PURGE`, then `_ACE_AUTOLOAD_DOCK`. |
 | `_ACE_PURGE` | Sets the head's automatic nozzle Z (`C5_AUTO_NOZZLE_Z ... FIRST_LAYER_HEIGHT=0.2`), as print start does, then purges with `C5_TOOL_PURGE KEEP_Z=1`. |
 | `_ACE_AUTOLOAD_DOCK` | Waits for the nozzle to cool for docking (`C5_COOL_FOR_DOCK`) if it was heated, docks the head (`AFC_UNSELECT_TOOL`) and turns its heater off. |

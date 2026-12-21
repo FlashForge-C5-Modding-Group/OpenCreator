@@ -115,6 +115,7 @@ nav:
       - Installing step by step: getting-started/installer/walkthrough.md
       - What gets installed: getting-started/installer/what-gets-installed.md
       - Restore, rollback and clean-up: getting-started/installer/restore-and-rollback.md
+      - Tools: getting-started/installer/tools.md
       - Root login and SSH: getting-started/installer/root-login.md
       - Installer safety features: getting-started/installer/safety.md
       - Installer messages: getting-started/installer/messages.md

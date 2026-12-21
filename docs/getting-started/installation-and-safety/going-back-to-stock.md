@@ -6,7 +6,8 @@ and choose **Rollback to stock**. It offers two kinds of rollback:
 | | Quick rollback | Full rollback |
 | --- | --- | --- |
 | Offered | When a stock `firmwareExe` copy is on the printer | Always, once the model is detected |
-| `firmwareExe` | FlashForge's, from the copy OpenCreator kept | FlashForge's, from the kept copy, or downloaded if the printer has none |
+| `firmwareExe` | FlashForge's, from the copy OpenCreator kept | FlashForge's newest for your model, downloaded |
+| FlashForge's Klipper, configs and system files | Left as they are | FlashForge's newest for your model, downloaded with `firmwareExe` so they match the MCU firmware; `printer.cfg` and its calibration are kept |
 | Boot logo | Stays OpenCreator's | Stock logo put back |
 | MCU firmware | Left as it is | FlashForge's newest for your model is downloaded and flashed by the stock firmware at the next boot (a few minutes) |
 | Needs internet | No | Yes |

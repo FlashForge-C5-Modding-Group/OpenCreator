@@ -49,6 +49,12 @@ you can fix the cause and start over.
 | `failed: <step>.sh` | One install step failed. The lines above it in the log say why. |
 | `no stock firmwareExe found on the printer; nothing was changed` | Quick rollback has nothing to restore. Use *Full rollback*. |
 | `could not download ... ; nothing was changed`, `... failed its checksum; nothing was changed` | Full rollback couldn't fetch FlashForge's files. Check the internet and try again. |
+| `/usr/data needs ... MB free for the stock files, ... MB free; nothing was changed` | Full rollback needs 128 MB free. Free space with [Clean up storage](restore-and-rollback.md#clean-up-storage). |
+| `could not read the software version in ...; nothing was changed`, `the archive's ... ; nothing was changed` | The firmware archive isn't laid out as the installer expects. Use the stock-2.0 USB drive, and report it on Discord. |
+| `could not install ...`, `could not replace ...` | Full rollback stopped while writing FlashForge's files. Run it again; if it repeats, send the log. |
+| `A serial number is 4 to 32 letters, digits or dashes; nothing was changed` | [Serial number](tools.md#serial-number): retype it as on the printer's label. |
+| `No writable backup drive for the old boot scripts; nothing was changed` | [Printer model](tools.md#printer-model) copies the boot scripts to the USB drive first. Check the drive. |
+| `The current model could not be detected; nothing was changed`, `No boot script declares the model; nothing was changed` | `/usr/prog/app_startup.sh` has no `MACHINE=` line, so there's nothing to switch. |
 | `backup archive damaged: ...` | Restore found a damaged backup archive. |
 
 When the MCU firmware package on the drive fails its checksum, nothing is

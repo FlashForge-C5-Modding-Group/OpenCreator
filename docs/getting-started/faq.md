@@ -58,7 +58,8 @@ a copy in the backup. See [Moving from Legacy to CFW](../legacy/index.md#moving-
 
 Fluidd and Mainsail are both installed in SoC mode; your installer choice
 controls which one the printer serves. For the screen, choose GrumpyScreen,
-HelixScreen or none. HelixScreen has limited support and can contribute to
+HelixScreen or none. HelixScreen isn't the recommended option, full support for
+it may not be possible, and it can contribute to
 `Timer too close` stops. See [Touchscreen choice](installer/what-gets-installed.md#touchscreen-choice).
 
 ### Can I change the touchscreen later?
@@ -114,8 +115,8 @@ new installer release. See [Updating OpenCreator](installation-and-safety/updati
 ### How do I go back to stock?
 
 Run the installer and choose **Rollback to stock**. Quick rollback restores the
-stock launcher without internet; full rollback also restores the stock boot
-logo and MCU firmware. See [Going back to stock](installation-and-safety/going-back-to-stock.md).
+stock launcher without internet; full rollback installs FlashForge's whole
+firmware (program, Klipper, boot logo and MCU firmware). See [Going back to stock](installation-and-safety/going-back-to-stock.md).
 
 ### What does Restore backup do differently?
 

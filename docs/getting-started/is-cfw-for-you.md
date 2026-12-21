@@ -83,7 +83,7 @@ and a web UI. It's in public beta, so it suits some people more than others.
     ---
 
     Rolling back takes a couple of buttons in the installer. *Full rollback* puts back FlashForge's
-    firmware program, boot logo and MCU firmware; *Restore backup* puts back the copies made before
+    firmware program, Klipper, boot logo and MCU firmware; *Restore backup* puts back the copies made before
     you installed. See [Uninstalling OpenCreator](installation-and-safety/going-back-to-stock.md).
 
 -   :material-save: **Want a firmware that updates according to user suggestions**

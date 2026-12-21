@@ -8,6 +8,7 @@ the printer must be homed first, they offer to home.
 | Macro | What it does |
 | --- | --- |
 | `LOAD_MENU` | Pick a tool to load. Each tool loads at its AFC lane's temperature (the spool's own, else its material preset), 220 °C if that's outside 150–320 °C. `TEMP=` sets one temperature for all |
+| AFC **Unload** (`TOOL_UNLOAD`) | A Creator 5 head is unloaded by hand: the prompt says to cut the filament where it enters the head, then pull it back out of the tube. Nothing moves. Lanes on an [ACE](../../cfw/ace/index.md) are unloaded by the ACE |
 | `CAL_DOCK_MENU` | Pick a tool for [dock calibration](tool-calibration.md#toolhead-dock-calibration) |
 | `TOOL_OFFSETS_MENU` | The [offset calibration](tool-calibration.md#offset-calibration) wizard |
 | `LEVEL_SAVE_MENU` | Pick a bed temperature (cold, 50, 60, 80 or 100 °C) and a soak time (none, 2, 5, 10 or 20 minutes), then probe a full mesh |

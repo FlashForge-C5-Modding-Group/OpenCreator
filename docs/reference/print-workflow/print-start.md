@@ -76,6 +76,9 @@ flowchart TD
    hotends heat at once at this point: more draws too much power and can
    reset the printer. The other tools are warmed one at a time before
    meshing.
+   With **chamber_wait** on and a chamber target (`CHAMBER`, Pro only), it then
+   heats the chamber and waits for it, capped at the heater's `max_temp`, so Z
+   is homed at chamber temperature, the same as the mesh measured later.
 3. Home for printing (`C5_HOME_FOR_PRINT`). If a tool is still attached, it
    homes X/Y, docks it, then homes Z. Every tool must read as docked, or the
    print stops with `Confirm all heads are docked before print homing`.
@@ -83,8 +86,8 @@ flowchart TD
    comparison offset calibration uses). Without a plate the print is
    cancelled with `Cancelling print: build plate not detected. Install the
    build plate and restart the print.` `BUILDPLATE_CHECK=0` skips the check.
-5. Set each used tool's MPC material, start the chamber heater on a Pro (no
-   wait), and wait for the bed to reach its target. The nozzle Z for every
+5. Set each used tool's MPC material, set the chamber target on a Pro (already
+   reached with **chamber_wait** on), and wait for the bed to reach its target. The nozzle Z for every
    tool is planned from the hotend and bed temperatures (`C5_PRINT_Z_PLAN`).
 6. If flow calibration or purge is enabled, prepare each used tool in turn:
    pick it up, move to the purge bucket, establish its nozzle Z, heat it to

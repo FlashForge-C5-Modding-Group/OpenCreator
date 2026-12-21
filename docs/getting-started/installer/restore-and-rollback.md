@@ -11,7 +11,7 @@ remain afterwards, see [Going back to stock](../installation-and-safety/going-ba
 | --- | --- | --- |
 | **Restore backup** | Start pages and the error page after a failed install, when a backup exists | Puts back FlashForge's `firmwareExe`, Moonraker, the `opencreator` folder, the web UIs, nginx, the tunnel bridge, the boot logo and the stock timelapse frames from the newest backup, and removes folders that didn't exist before. MCU firmware isn't rolled back, and Entware stays. |
 | **Quick rollback** | *Rollback to stock*, when a stock `firmwareExe` copy is on the printer | Puts only FlashForge's `firmwareExe` back. The printer boots as stock; MCU firmware and the boot logo stay. No internet needed. |
-| **Full rollback** | *Rollback to stock* | Puts FlashForge's `firmwareExe` back (downloaded if the printer has none), the stock boot logo, and FlashForge's newest MCU firmware for the model, which the stock firmware flashes at the next boot (a few minutes). Every download is checked against its hash first. |
+| **Full rollback** | *Rollback to stock* | Downloads FlashForge's newest software for the model and installs it as a FlashForge update would: `firmwareExe`, FlashForge's Klipper and its `printer.*.cfg` includes (your `printer.cfg` and calibration are kept), `app_startup.sh`, `/usr/prog/bin`, the stock login files and the Wi-Fi module, together with the matching MCU firmware, which the stock firmware flashes at the next boot (a few minutes). It also puts the stock boot logo back. The camera firmware, kernel and library aren't changed. It needs 128 MB free on `/usr/data`, and every file is checked against its hash before anything changes. |
 
 Both rollbacks remove the early boot hook and the login banner hook, and
 rename `install.json` to `install.json.rolled-back`. OpenCreator's files stay
@@ -25,10 +25,11 @@ MCUs again.
 
 ## Clean up storage
 
-Every start page (first install, update, already installed, no internet and
-unsupported kernel) has **Clean up storage**. Its confirmation page warns that
-nothing can be brought back, and *Yes, delete* only works after a 10-second
-countdown. It deletes:
+**Clean up storage** is in [Tools](tools.md), on every start page (first
+install, update, already installed, no internet and unsupported kernel). The
+*Not enough free space* page offers it directly. Its confirmation page warns
+that nothing can be brought back, and *Yes, delete* only works after a
+10-second countdown. It deletes:
 
 [![Clean up storage? The list of what is deleted, the warning, and Yes, delete counting down from 10](../../assets/images/installer/cleanup.png){ .oc-shot loading=lazy }](../../assets/images/installer/cleanup.png)
 

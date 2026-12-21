@@ -74,7 +74,7 @@ never on the two small sizes. With a
 
 | | 256 MB unit | 512 MB unit |
 | --- | --- | --- |
-| Touchscreen | GrumpyScreen recommended. HelixScreen needs about 60 MB more, which the printer can barely spare: allowed after a warning | GrumpyScreen or HelixScreen |
+| Touchscreen | GrumpyScreen recommended. HelixScreen may use up to 60 MB more during memory-heavy tasks, which the printer can barely spare: allowed after a warning | GrumpyScreen or HelixScreen |
 | Plugins | A plugin that says it needs 512 MB is refused here (`needs a 512 MB printer, this one has 256 MB`); `--force` installs it anyway | Every plugin |
 | Updater | Same low-memory updater on both (below) | |
 
@@ -84,12 +84,16 @@ eMMC has nothing to grow.
 
 ### HelixScreen
 
-- The installer labels HelixScreen *not recommended*. Choosing it shows
-  **HelixScreen on a 256 MB printer**: it can freeze the printer for minutes
-  and stop a print with an MCU shutdown when memory runs out, and it isn't
-  supported on 256 MB printers. *Install anyway* unlocks after a countdown.
-  If you insist, it's installed, and the log notes it.
+- In SoC mode the installer labels HelixScreen *not recommended*. Choosing it shows
+  **HelixScreen on a 256 MB printer**: it may use up to 60 MB more than
+  GrumpyScreen during memory-heavy tasks, can freeze the printer for minutes
+  and stop a print with an MCU shutdown when memory runs out, may leave no room
+  for plugins to run, and you may get no support from OpenCreator for problems
+  it causes. *Install anyway* unlocks after 5 seconds. If you insist, it's
+  installed, and the log notes it.
 - `oc-switchscreen helix` refuses unless you add `--force`.
+- Tunneled, none of this applies: Klipper and Moonraker run on the SBC, so the
+  printer has room for HelixScreen.
 - Nothing blocks it at boot: once installed, it runs.
 
 See [Touchscreen](../../cfw/touchscreen.md).

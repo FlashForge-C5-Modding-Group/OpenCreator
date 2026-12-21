@@ -16,6 +16,7 @@ This section is the user's view.
 | [Installing step by step](walkthrough.md) | Every page of the installer, with screenshots, and the start pages for updates, an installed printer and no internet |
 | [What gets installed](what-gets-installed.md) | Each install step in SoC and tunneled mode, the touchscreen choice and Entware repairs |
 | [Restore, rollback and clean-up](restore-and-rollback.md) | Restoring a backup, the quick and full rollback to stock, and freeing storage |
+| [Tools](tools.md) | System information, the serial number, the printer model and Clean up storage |
 | [Root login and SSH](root-login.md) | The `opencreator` root login, changing its password, and the SSH login banner |
 | [Safety features](safety.md) | The model and kernel checks, the backup, and what keeps the printer bootable |
 | [Installer messages](messages.md) | Every warning and error the installer shows, and what to do about it |
