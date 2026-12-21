@@ -29,11 +29,13 @@ where each one runs (SoC, SBC or both). Install one by its id, for example `oc-p
 Official plugins are made or checked by the OpenCreator team. Unofficial ones are listed so they're easy to
 find, but nobody from OpenCreator has reviewed them: read what a plugin does before installing it.
 
-The catalog is `catalog.json` in [opencreator-fs](https://github.com/FlashForge-C5-Modding-Group/opencreator-fs)
-(`fs/usr/data/opencreator/plugin-manager/`). `oc-plugin` downloads it from GitHub each time, so a newly
-listed plugin shows up right away, without an OpenCreator update. Offline, it uses the last download
-(`plugins/.catalog.json`), or the copy that came with OpenCreator. To get a plugin listed, open a pull
-request adding it; the
+The catalog is the [plugin-catalog](https://github.com/FlashForge-C5-Modding-Group/plugin-catalog) repo.
+It has a folder for each plugin, inside `official/` or `unofficial/`, and each folder holds an
+`opencreator-plugin.json` manifest with the plugin's catalog entry. `oc-plugin` downloads it from GitHub each
+time, so a newly listed plugin shows up right away, without an OpenCreator update. Offline, it uses the last
+download (`plugins/.catalog.json`), or the bundled copy in `opencreator-fs`
+(`fs/usr/data/opencreator/plugin-manager/catalog.json`). To get a plugin listed, open a pull request adding
+its folder and manifest; the
 [example plugin's README](https://github.com/FlashForge-C5-Modding-Group/OpenCreator-Plugin-Example#getting-into-the-catalog)
 shows an entry.
 

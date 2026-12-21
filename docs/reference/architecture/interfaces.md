@@ -143,5 +143,7 @@ items without touching Kalico's or Moonraker's own files. `oc-plugin`
 `/usr/data/opencreator/plugins/` and links their parts in;
 `10-klipper.sh` and `20-msmr.sh` sync the links before every Klipper and
 Moonraker start, and `startup.sh` starts their startup items at boot. The
-catalog shown in the plugin manager is `plugin-manager/catalog.json`.
+catalog shown in the plugin manager comes from the
+[plugin-catalog](https://github.com/FlashForge-C5-Modding-Group/plugin-catalog) repo, with a bundled copy in
+`plugin-manager/catalog.json`.
 Everything about writing and using them is on [Plugins](../plugins/index.md).
