@@ -33,7 +33,7 @@ startup loops, then starts the chosen one. It refuses with:
 | Message | Why |
 | --- | --- |
 | `this printer has N MB of RAM; HelixScreen is meant for 512 MB printers and may run it out of memory (freezes, MCU shutdowns). To switch anyway: oc-switchscreen helix --force` | A [256 MB printer](../getting-started/installation-and-safety/256mb-printers.md). Add `--force` if you accept the risk |
-| `a print is running; switch after it ends` | A print is running or paused. HelixScreen needs about 60 MB more memory than GrumpyScreen |
+| `a print is running; switch after it ends` | A print is running or paused |
 | `<screen> isn't installed. Install it with the OpenCreator Installer (touchscreen setting).` | That screen was never installed |
 | `run it as root` | You aren't logged in as root |
 

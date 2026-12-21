@@ -58,8 +58,7 @@ a copy in the backup. See [Moving from Legacy to CFW](../legacy/index.md#moving-
 
 Fluidd and Mainsail are both installed in SoC mode; your installer choice
 controls which one the printer serves. For the screen, choose GrumpyScreen,
-HelixScreen or none. HelixScreen has limited support and can contribute to
-`Timer too close` stops. See [Touchscreen choice](installer/what-gets-installed.md#touchscreen-choice).
+HelixScreen or none. HelixScreen has limited support. See [Touchscreen choice](installer/what-gets-installed.md#touchscreen-choice).
 
 ### Can I change the touchscreen later?
 

@@ -39,9 +39,8 @@ whole install is in
     [![Choose web interface: Fluidd (recommended) or Mainsail](../../assets/images/installer/web.png){ .oc-shot loading=lazy }](../../assets/images/installer/web.png)
 
 5. **Touchscreen**: *GrumpyScreen (recommended)*, *HelixScreen* or *No*.
-   HelixScreen has limited support: it uses a lot of the printer's CPU and
-   memory, which Klipper needs too, so a print may stop with
-   "Timer too close". A warning page asks you to accept that first. It's
+   HelixScreen has limited support. A warning page asks you to accept that
+   first. It's
    installed from its newest release, betas included, using its build for the
    FlashForge AD5X, which has the same chip. On a
    [256 MB printer](../installation-and-safety/256mb-printers.md) the button

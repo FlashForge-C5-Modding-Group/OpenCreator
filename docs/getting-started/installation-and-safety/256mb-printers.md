@@ -74,7 +74,7 @@ never on the two small sizes. With a
 
 | | 256 MB unit | 512 MB unit |
 | --- | --- | --- |
-| Touchscreen | GrumpyScreen recommended. HelixScreen needs about 60 MB more, which the printer can barely spare: allowed after a warning | GrumpyScreen or HelixScreen |
+| Touchscreen | GrumpyScreen recommended. HelixScreen is the heavier screen (about 5 MB less available memory than GrumpyScreen at idle, measured on a 256 MB Creator 5 Pro), and memory is tight here: allowed after a warning | GrumpyScreen or HelixScreen |
 | Plugins | A plugin that says it needs 512 MB is refused here (`needs a 512 MB printer, this one has 256 MB`); `--force` installs it anyway | Every plugin |
 | Updater | Same low-memory updater on both (below) | |
 

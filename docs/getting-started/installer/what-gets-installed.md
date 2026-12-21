@@ -56,8 +56,7 @@ over SSH (no reboot needed):
 | `oc-switchscreen grumpy` | GrumpyScreen on, HelixScreen off |
 | `oc-switchscreen helix` | HelixScreen on, GrumpyScreen off |
 
-`oc-switchscreen` refuses while a print is running or paused (HelixScreen
-needs about 60 MB more memory), and can't switch to a screen that was never
+`oc-switchscreen` refuses while a print is running or paused and can't switch to a screen that was never
 installed. It updates `install.json`, so a later install or update keeps the
 choice. See also [Touchscreen](../../reference/architecture/interfaces.md#touchscreen).
 

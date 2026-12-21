@@ -71,7 +71,7 @@ each start their screen only when its binary is executable.
 
 `oc-switchscreen grumpy` or `oc-switchscreen helix` switches between them
 over SSH, right away and without a reboot. It refuses during a print
-(HelixScreen needs about 60 MB more memory), and records the choice in
+and records the choice in
 `install.json` so a later install or update keeps it.
 
 GrumpyScreen work is separate from the core Klipper and filesystem
