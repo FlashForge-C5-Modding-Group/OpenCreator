@@ -27,7 +27,7 @@ After every tool change in the print, the new tool goes to the bucket at
 300 mm/s (20 000 mm/s² acceleration), heats to its print temperature, purges
 that much filament at 10 mm³/s with the part fan at `purge_fan` (full by
 default), retracts the tool's slicer tool-change length (`RETRACT<n>`, else
-1 mm), wipes the nozzle on the pad when the **purge_wipe** switch is on, moves
+1 mm), optionally wipes the nozzle on the pad (`variable_wipe`, off by default), moves
 5 mm straight out of the bucket along X so it doesn't clip a docked toolhead,
 and goes back to the print. The weight becomes a length with the
 filament density from the slicer (PLA's 1.24 g/cm³ if it has none). 0.05 g of
@@ -52,6 +52,7 @@ The settings are variables of `[gcode_macro _OC_NOTOWER]` in
 | `variable_retract` | `1.0` | Retract after the purge, mm |
 | `variable_default_density` | `1.24` | g/cm³ when the slicer gives no density |
 | `variable_purge_fan` | `1.0` | Part fan during the purge, 0 to 1. At 0 the purge curls up in the bucket; with the purge wipe on, the wipe still runs the fan at full for 2 s afterwards |
+| `variable_wipe` | `0` | Set it to 1 to also wipe the nozzle on the pad after each tool change. The **purge_wipe** switch has to be on too. It adds a few seconds to every tool change |
 
 To change one, see [Making the configs yours](../../cfw/configs-guide/index.md).
 For the `POOP` and per-tool density parameters, see

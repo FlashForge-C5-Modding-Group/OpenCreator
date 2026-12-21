@@ -18,9 +18,12 @@ along Y. `C5_PURGE_WIPE` shows the pad, or changes it:
 | `SPEED=` | Wipe speed, 300 to 12000 |
 
 The wipe runs after every `C5_TOOL_PURGE` (print start, filament load,
-runout continue, resume) and after every notower purge in a multi-tool print.
-Each tool change that wipes also runs the part fan at full for `FAN_TIME`,
+runout continue, resume). Before it, the part fan runs at full for `FAN_TIME`,
 2 s by default, so the wipe does not drag a hot nozzle over the pad.
+
+[Notower](../../reference/print-workflow/notower.md) tool changes don't wipe by
+default, because it adds a few seconds to each one. To wipe there too, set
+`variable_wipe: 1` in `[gcode_macro _OC_NOTOWER]` in `printer.creator5.cfg`.
 
 The values are saved with the switches, so they survive restarts. The pad must
 fit where the head can reach:

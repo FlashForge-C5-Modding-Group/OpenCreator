@@ -55,7 +55,7 @@ still lists its own changes on
 
 - **Notower** purges at each tool's print temperature and slicer volumetric
   speed (`FLOW<n>`), retracts that tool's slicer tool-change length
-  (`RETRACT<n>`), wipes on the pad after the purge when **purge_wipe** is on,
+  (`RETRACT<n>`), can wipe on the pad after each purge (off by default),
   runs the part fan at `purge_fan`, and leaves the bucket the same way as every
   other purge; see [Notower](reference/print-workflow/notower.md).
 - **[OpenCreator Send](https://github.com/FlashForge-C5-Modding-Group/opencreator-send)**
