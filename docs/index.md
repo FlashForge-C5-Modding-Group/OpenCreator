@@ -27,9 +27,9 @@ and can be changed.
 
 </div>
 
-!!! tip "Beta 1"
-    OpenCreator CFW is in public beta. [What's new in Beta 1](beta-1.md), and
-    the one thing to do after updating.
+!!! tip "Beta 2"
+    OpenCreator CFW is in public beta. See [what's new in Beta 2](beta-2.md)
+    and what changes after updating.
 
 Running a Raspberry Pi or another SBC? [OpenCreator for SBC](cfw/rpi-klipper/index.md)
 runs the same stack there, with the printer's boards tunnelled over USB. Want to

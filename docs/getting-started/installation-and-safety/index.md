@@ -1,6 +1,6 @@
 # Installation and safety
 
-OpenCreator CFW is in public beta ([what's new in Beta 1](../../beta-1.md)). Download the
+OpenCreator CFW is in public beta ([what's new in Beta 2](../../beta-2.md)). Download the
 [latest release on GitHub](https://github.com/FlashForge-C5-Modding-Group/OpenCreator/releases/latest).
 
 !!! warning "Beta"

@@ -2,7 +2,7 @@
 
 There are two ways to update. Smaller updates come through Fluidd or Mainsail;
 a new installer release handles updates that can't be distributed that way.
-Check [what's new in Beta 1](../../beta-1.md) for any extra steps required by
+Check [what's new in Beta 2](../../beta-2.md) for any extra steps required by
 the current beta.
 
 ## Way 1: Fluidd/Mainsail

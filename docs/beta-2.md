@@ -1,0 +1,169 @@
+---
+description: What's new in OpenCreator CFW Beta 2, everything since Beta 1, what to do after updating, and who contributed.
+---
+
+# What's new in Beta 2
+
+Beta 2 is the Christmas release. It covers everything since Beta 1: opencreator-fs releases `0.1.1` to
+`0.1.18` and the changes after them, Kalico and the board firmware, and the
+installer from `0.1.0` to **Public Beta 0.2.0**. Each opencreator-fs release
+still lists its own changes on
+[GitHub](https://github.com/FlashForge-C5-Modding-Group/opencreator-fs/releases).
+
+## After updating
+
+- **Nothing to recalibrate.** Your settings and calibrations are kept.
+- **Cancelling a print now docks the tool** (**dock_on_cancel**, on by
+  default). Turn it off to leave the tool on the head; see
+  [Switches](cfw/toggle-features/index.md).
+- **Flow calibration is gone.** Its switches stay off, and first setup no
+  longer asks about it.
+- **Unloading a head is by hand.** AFC's Unload on a head lane shows what to do
+  instead of moving: cut the filament where it enters the head, then pull it
+  back out of the tube. Lanes on an ACE still unload on their own; see
+  [ACE Pro and ACE 2 Pro](cfw/ace/index.md#what-happens-with-filament).
+
+## FlashForge firmware and the boards
+
+- **FlashForge 2.0.2 is supported** (kernel package 2.0.8, the same as 2.0.0);
+  see [Supported FlashForge firmware](getting-started/installation-and-safety/index.md#supported-flashforge-firmware).
+- **No more 198 Hz tone from the X/Y motors.** The mainboard's control loop now
+  runs above its step events (board firmware `a55a2a146`, arriving with the
+  normal update and flashed by itself).
+- **Going back to stock 2.0.2 works.** Beta 2's board firmware (`0e7985bd2`,
+  in the normal update, installer 0.2.0 and the tunneled MCU updates) answers
+  stock 2.0.2's `boot_restart`, so a FlashForge 2.0.2 update can flash the
+  boards again instead of failing until a power cycle.
+- On stock kernels, board firmware updates wait for the next power-on instead
+  of flashing live, and the eMMC runs at 100 MHz.
+
+## Print start and meshing
+
+- **MaskMesh**: an adaptive mesh shaped to the print, including the prime tower.
+- **Chamber wait before homing.** With **chamber_wait** on, a Pro heats the
+  chamber and waits for it before homing, so Z is homed at chamber temperature,
+  like the mesh; see [Print start](reference/print-workflow/print-start.md).
+- Z is homed at the bed centre before the print tool is picked up, and re-zeroed
+  before the mesh rather than after it.
+- **Bed soak** runs on its own switch, with or without print bed leveling.
+- **Purge line for every tool** purges each tool once.
+- Cancelling during print start stops it.
+
+## Notower and OpenCreator Send
+
+- **Notower** purges at the tool's print temperature, retracts each tool's
+  slicer tool-change length (`RETRACT<n>`), wipes on the pad after the purge
+  when **purge_wipe** is on, runs the part fan at `purge_fan`, and leaves the
+  bucket the same way as every other purge; see
+  [Notower](reference/print-workflow/notower.md).
+- **[OpenCreator Send](https://github.com/FlashForge-C5-Modding-Group/opencreator-send)**
+  (the OrcaSlicer plugin) has a new setup window: a card per sliced filament
+  with its lane, auto match by material and colour, and options behind a
+  **Print options** sheet. Notower's grams are set there, and the window warns
+  that it needs a poop bucket while it's on. It also sends the purge wipe and
+  runout delay switches.
+
+## Runout, AFC and ACE
+
+- **runout_delay** (off by default) keeps printing on the filament between the
+  tool's runout sensor and the nozzle, then docks the tool and waits for a
+  refill; see [Switches](cfw/toggle-features/index.md).
+- AFC's core is upstream 1.3.0, and its config writes no longer stall Klipper.
+- **ACE**: an ACE 2 Pro no longer keeps a stale spool tag after a swap, its lane
+  LEDs show which slots hold filament, and a spool removed while the ACE is busy
+  is no longer missed.
+
+## Toolchanging, heaters and motion
+
+- Toolchanges keep a full 0.25 s start lead afterwards.
+- **MPC**: the heater blocks are opt-in again in `printer.mpc.cfg`, an
+  uncalibrated MPC heater refuses to heat, and `M109 T<n>` with a slicer
+  comment works.
+- Offset calibration heats the tool to 120 °C and the bed to 50 °C, at most two
+  hotends at once, and turns the heads off afterwards.
+- The extruders run in spreadCycle.
+- **VFA** calibrates at the worst speeds from a quick sweep, and refits from
+  every measurement.
+
+## Performance and 256 MB printers
+
+- Klipper's logs go to RAM (to the eMMC on 256 MB printers), its periodic
+  statistics are off, and saving variables, nozzle hours and ACE flags no longer
+  stalls Klipper.
+- The camera drops to 1 fps while nobody is watching.
+- **256 MB printers**: GrumpyScreen is used; HelixScreen needs `--force` or the
+  installer's warning, except on tunneled printers, and plugins that need
+  512 MB are refused. See
+  [256 MB printers](getting-started/installation-and-safety/256mb-printers.md).
+
+## Updates, network and plugins
+
+- **Update mode** in `updates.conf`: off, manual or auto (the default);
+  `OC_UPDATE` installs on request. The updater backs off network failures,
+  stops a git fetch that doesn't answer, skips the automatic check while a print
+  is paused, and refuses a config merge that would break a macro.
+  `FORCE=all` resets every config.
+- Moonraker checks for updates once a day, and only trusts private networks
+  and the printer's own subnet.
+- The printer announces itself over mDNS, on the SoC and tunneled.
+- New in the plugin catalog: OpenCreator Config Sync, FilaMan connector, WLED
+  and eMMC expand. Plugin updates follow rewritten histories.
+- **Tunneled (SBC) printers** get every config change: the tunnel configs are
+  now generated from opencreator-fs and kept in step automatically, and
+  `oc-tunneled` updates the socat bridge from opencreator-tunnel.
+
+## Installer 0.2.0
+
+- **Tools** on every start page: System information (also saved to the USB
+  drive), Serial number and Printer model, each behind a warning, and Clean up
+  storage; see [Tools](getting-started/installer/tools.md).
+- **Full rollback** installs FlashForge's whole firmware for the model (its
+  program, Klipper and configs, boot logo and the matching board firmware), so
+  a rolled back printer no longer sticks on the FlashForge logo.
+- **256 MB printers and bigger eMMCs**: HelixScreen is warned against on 256 MB
+  printers that run Klipper themselves, a bigger eMMC can be grown into
+  `/usr/data`, and the info line shows the RAM and eMMC size.
+- Backups are compressed as they're written to the USB drive.
+- Entware installs fall back to GitHub and a package snapshot when its server
+  is down, and always reinstall into a clean tree.
+- Fluidd and Mainsail are offered as equals, the web interface and touchscreen
+  pages have a Back button, and the tunneled warning unlocks after 15 seconds.
+- `OpenCreator-Beta-0.2.0.zip` on the
+  [release](https://github.com/FlashForge-C5-Modding-Group/OpenCreator/releases/latest);
+  tunneled printers get the board firmware as `MCU-Update-Creator5-Tunneled.zip`
+  or `MCU-Update-Creator5Pro-Tunneled.zip`.
+
+## Contributors
+
+Thank you to everyone whose work is in Beta 2:
+
+- [Cartrigger](https://github.com/cartrigger)
+- [bytesoverflow](https://github.com/bytesoverflow): chamber wait and Z
+  re-zero at print start, MPC `M109 T<n>` fix
+- [zanchovi](https://github.com/zanchovi): updater update modes, network
+  backoff and base detection, Moonraker trusted networks
+- [pappicio](https://github.com/pappicio): mDNS service, OpenCreator Config Sync
+  and the plugin catalog
+- [russellshigeoka](https://github.com/russellshigeoka): notower tool-change
+  retraction, wipe and purge fan
+- [ni4223](https://github.com/ni4223): OpenCreator Send's new setup window,
+  notower bucket exit, ACE spool removal fix
+- [wondercrash](https://github.com/wondercrash): `boot_restart` for stock 2.0.2
+- [FizzyPandora](https://github.com/FizzyPandora): notower purge temperature
+- [JosemyAB](https://github.com/JosemyAB): bed soak independent of bed leveling
+
+## Reporting problems
+
+It's a beta: report anything odd on the [Discord](https://discord.gg/RsdkqDtfww),
+with the version number of the release you're on.
+
+To find the version, look at the opencreator-fs entry in Fluidd's or
+Mainsail's update manager, or see
+[Which version you have](project/status-and-roadmap.md#which-version-you-have).
+For logs, run `sh /usr/data/opencreator/startup/commands/support-zip.sh` over
+SSH: it writes `support.zip` with the recent logs, your configs (with tokens
+and passwords removed) and the versions to the config folder, where you can
+download it from the web UI. See
+[Early boot](reference/early-boot.md#troubleshooting) for what it contains.
+For the installer, [System information](getting-started/installer/tools.md#system-information)
+saves the printer's details to the USB drive.

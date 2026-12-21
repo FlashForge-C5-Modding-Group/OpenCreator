@@ -4,7 +4,7 @@ OpenCreator has two paths. [Legacy](../legacy/index.md) keeps the mostly
 stock FlashForge control stack and adds selected modifications.
 [OpenCreator CFW](../cfw/index.md) replaces more of that stack with
 community-maintained Klipper and printer-side components. CFW is in public
-beta: see [what's new in Beta 1](../beta-1.md), download the
+beta: see [what's new in Beta 2](../beta-2.md), download the
 [latest release](https://github.com/FlashForge-C5-Modding-Group/OpenCreator/releases/latest) and read
 [Installation and safety](installation-and-safety/index.md).
 Not sure which one fits? Read [Is OpenCreator CFW for you?](is-cfw-for-you.md)

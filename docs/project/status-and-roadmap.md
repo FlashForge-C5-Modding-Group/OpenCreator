@@ -1,6 +1,6 @@
 # Status and roadmap
 
-OpenCreator CFW is in public beta: see [what's new in Beta 1](../beta-1.md). The
+OpenCreator CFW is in public beta: see [what's new in Beta 2](../beta-2.md). The
 table shows each area and how well it has been tested on a printer. The
 [feature list](../cfw/cfwfeatures.md) goes into each feature.
 
