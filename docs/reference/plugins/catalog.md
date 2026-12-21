@@ -31,7 +31,8 @@ find, but nobody from OpenCreator has reviewed them: read what a plugin does bef
 
 The catalog is the [plugin-catalog](https://github.com/FlashForge-C5-Modding-Group/plugin-catalog) repo.
 It has a folder for each plugin, inside `official/` or `unofficial/`, and each folder holds an
-`opencreator-plugin.json` manifest with the plugin's catalog entry. `oc-plugin` downloads it from GitHub each
+`opencreator-plugin.json` manifest with the plugin's catalog entry. The folder decides whether a plugin is
+official or unofficial; manifests do not set it. `oc-plugin` downloads it from GitHub each
 time, so a newly listed plugin shows up right away, without an OpenCreator update. Offline, it uses the last
 download (`plugins/.catalog.json`), or the bundled copy in `opencreator-fs`
 (`fs/usr/data/opencreator/plugin-manager/catalog.json`). To get a plugin listed, open a pull request adding
@@ -45,9 +46,9 @@ the plugin was installed from, and lists Klipper (and Moonraker, if the plugin h
 the services to restart after an update. A plugin installed from a tag with `--ref` sits on no branch, so it
 gets no entry; neither does one installed from a folder.
 
-Each catalog entry has an `id`, `name`, `author`, `description`, `url` and `official` (true or false), and
-optionally `requires` (as in a [manifest](writing.md#compatibility)), a `note` shown by `oc-plugin search`, and a `ref`
-to install by default.
+Each catalog entry has an `id`, `name`, `author`, `description` and `url`, and optionally `requires` (as in a
+[manifest](writing.md#compatibility)), a `note` shown by `oc-plugin search`, and a `ref` to install by default.
+Whether a plugin is official comes from its `official/` or `unofficial/` folder.
 
 To browse every plugin in the catalog, run `OC_PLUGIN_MARKET`, tap **Plugin Marketplace** in GrumpyScreen's
 macros, or tap **Marketplace** at the bottom of the `OC_PLUGINS` dialog. Official plugins are blue, unofficial
