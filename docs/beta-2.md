@@ -106,7 +106,6 @@ still lists its own changes on
   `FORCE=all` resets every config.
 - Moonraker checks for updates once a day, and only trusts private networks
   and the printer's own subnet.
-- The printer announces itself over mDNS, on the SoC and tunneled.
 - New in the plugin catalog: OpenCreator Config Sync, FilaMan connector, WLED
   and eMMC expand. Plugin updates follow rewritten histories.
 - **Tunneled (SBC) printers** get every config change: the tunnel configs are
@@ -143,8 +142,8 @@ Thank you to everyone whose work is in Beta 2:
   re-zero at print start, MPC `M109 T<n>` fix
 - [zanchovi](https://github.com/zanchovi): updater update modes, network
   backoff and base detection, Moonraker trusted networks
-- [pappicio](https://github.com/pappicio): mDNS service, OpenCreator Config Sync
-  and the plugin catalog
+- [pappicio](https://github.com/pappicio): OpenCreator Config Sync and the
+  plugin catalog
 - [russellshigeoka](https://github.com/russellshigeoka): notower tool-change
   retraction, wipe and purge fan
 - [ni4223](https://github.com/ni4223): OpenCreator Send's new setup window,
