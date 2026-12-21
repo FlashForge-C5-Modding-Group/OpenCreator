@@ -90,7 +90,8 @@ still lists its own changes on
 - Klipper's logs go to RAM (to the eMMC on 256 MB printers), its periodic
   statistics are off, and saving variables, nozzle hours and ACE flags no longer
   stalls Klipper.
-- The camera drops to 1 fps while nobody is watching.
+- With ustreamer (experimental), the camera drops to 1 fps while nobody is
+  watching. mjpg_streamer, the default, always streams at full rate.
 - **256 MB printers**: GrumpyScreen is used; HelixScreen needs `--force` or the
   installer's warning, except on tunneled printers, and plugins that need
   512 MB are refused. See

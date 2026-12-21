@@ -5,7 +5,9 @@
 The camera streams with mjpg_streamer by default. [ustreamer](https://github.com/pikvm/ustreamer)
 is available as an experimental alternative. It passes the camera's own MJPEG
 frames through with almost no CPU, copes better with several viewers or a slow
-connection, and skips repeated frames when nothing moves.
+connection, and skips repeated frames when nothing moves. While nobody has the
+stream open it drops to 1 fps, and returns to full rate when a viewer connects
+(snapshots still answer, at most about a second old).
 
 To switch, edit `camera.conf` in the config folder (Fluidd or Mainsail: Configuration),
 then restart the printer:
