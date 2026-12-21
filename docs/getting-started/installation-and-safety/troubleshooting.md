@@ -95,5 +95,8 @@ files. It holds:
 
 Logs in `/tmp` are lost at a reboot, so make the zip before rebooting. For an
 installer problem, send `opencreator-installer.log` from the USB drive instead.
+On a stock printer, the [printer info USB drive](../installer/tools.md#without-the-installer)
+writes the model, RAM, storage and versions to `printer-info.txt` without
+installing anything.
 The full list of logs is in
 [Printer-side layout](../../reference/architecture/printer-layout.md#logs).

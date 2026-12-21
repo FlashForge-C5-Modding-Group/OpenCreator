@@ -27,6 +27,23 @@ Lists, read from the printer:
 drive as `opencreator/backups/system-info.txt`, so you can attach it when
 asking for help.
 
+### Without the installer
+
+For a printer you don't want to install anything on, download the stand-alone
+printer info tool: [OpenCreator-Printer-Info.zip](../../assets/downloads/OpenCreator-Printer-Info.zip).
+
+1. Copy `runFirmwareExe.sh` from the zip to the root of a FAT32 USB drive.
+2. Plug the drive in and turn the printer on. FlashForge's boot script runs
+   `runFirmwareExe.sh` from the drive, the same way it would for a FlashForge
+   USB update.
+3. When the printer finishes starting, unplug the drive and open
+   `printer-info.txt` on it. It lists the model and PID, RAM, eMMC size,
+   FlashForge firmware and control versions, kernel, `mmcblk0` partitions and
+   mounted storage.
+
+It installs nothing, changes nothing on the printer, and lets the normal boot
+continue.
+
 ## Serial number
 
 !!! danger "Changing the serial number is dangerous"
