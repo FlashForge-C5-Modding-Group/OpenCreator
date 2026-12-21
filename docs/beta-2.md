@@ -127,8 +127,8 @@ still lists its own changes on
   repo, with a folder and manifest per plugin under `official/` and
   `unofficial/`; the bundled copy stays as the offline fallback. The catalog
   now includes Creator 5 AI, eMMC expand, OpenCreator Config Sync, OpenCreator
-  Filaman Connector, OpenCreator mDNS, OpenCreator Power Manager and OpenCreator
-  WLED. Plugin updates follow rewritten histories.
+  Filaman Connector, OpenCreator mDNS, OpenCreator Power Manager, OpenCreator
+  WireGuard and OpenCreator WLED. Plugin updates follow rewritten histories.
 - **Tunneled (SBC) printers** get every config change: the tunnel configs are
   now generated from opencreator-fs and kept in step automatically, and
   `oc-tunneled` updates the socat bridge from opencreator-tunnel.
@@ -137,12 +137,14 @@ still lists its own changes on
 
 - **Tools** on the start pages: System information (also saved to the USB
   drive), Serial number and Printer model, with warnings before changing the
-  serial number or printer model, and Clean up storage; see
-  [Tools](getting-started/installer/tools.md).
+  serial number or printer model, and Clean up storage. **Save logs to USB**
+  packs the logs and configs into one file for support, even when the printer
+  doesn't start; see [Tools](getting-started/installer/tools.md).
 - **Full rollback** installs FlashForge's stock software for the model (its
   program, Klipper and configs, and boot logo) and stages its control package
   so the next boot flashes the matching board firmware, so a rolled back printer
-  no longer sticks on the FlashForge logo.
+  no longer sticks on the FlashForge logo. It saves the files it replaces to the
+  USB drive first, and puts them back if a step fails.
 - **256 MB printers and bigger eMMCs**: HelixScreen is warned against on 256 MB
   printers that run Klipper themselves, a bigger eMMC can be grown into
   `/usr/data`, and the info line shows the RAM and eMMC size.

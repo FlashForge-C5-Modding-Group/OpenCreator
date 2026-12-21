@@ -6,7 +6,7 @@ unsupported kernel, and the Wi-Fi page when the printer has no internet) have a
 
 | Tool | What it does |
 | --- | --- |
-| [System information](#system-information) | Shows the printer's model, serial number, RAM, storage and versions, and saves them to the USB drive |
+| [System information](#system-information) | Shows the printer's model, serial number, RAM, storage and versions, and saves them to the USB drive. Also [saves the logs](#save-logs-to-usb) |
 | [Serial number](#serial-number) | Sets the serial number the stock firmware reports |
 | [Printer model](#printer-model) | Switches the printer between Creator 5 and Creator 5 Pro |
 | [Clean up storage](restore-and-rollback.md#clean-up-storage) | Deletes print files, videos, logs and leftovers to free space |
@@ -26,6 +26,20 @@ Lists, read from the printer:
 **Refresh** reads them again. Each time, the same list is saved to the USB
 drive as `opencreator/backups/system-info.txt`, so you can attach it when
 asking for help.
+
+### Save logs to USB
+
+**Save logs to USB** on the same page packs what we need to help you into one
+file, `opencreator/backups/support-<date>.tar.gz` on the USB drive. It works
+even when the printer doesn't get past the boot logo. It holds:
+
+- the Klipper, Moonraker, AFC, boot, MCU flashing and installer logs (the last
+  2 MB of each);
+- your configs, with passwords, tokens and URLs removed;
+- the system information above, including the serial number, plus the kernel
+  log, running programs and free space.
+
+Look through it before posting it in public.
 
 ### Without the installer
 
@@ -63,7 +77,8 @@ seconds. Then type the serial number on the screen's keyboard and press ✓.
   `/usr/data/firmwareRes/config/device_config.conf`, where the stock firmware
   keeps it. The file's other lines, such as the print hours, stay as they were.
 - The old file is copied to the USB drive first, as
-  `opencreator/backups/device_config.conf.<date>`.
+  `opencreator/backups/device_config.conf.<date>`. If it can't be, nothing is
+  changed.
 - The stock firmware reads it at its next start.
 
 ## Printer model

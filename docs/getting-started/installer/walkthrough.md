@@ -116,8 +116,10 @@ installer opens on **OpenCreator is up to date**:
   the printer but stops starting it. Nothing is backed up. Anything the new
   setup needs that isn't on the printer yet is downloaded, so the printer
   needs internet. Reboot afterwards.
-- **Restore backup** and **Rollback to stock** show up when there's a backup or
-  the model is known. See [Restore, rollback and clean-up](restore-and-rollback.md).
+- **Restore or rollback** opens one page with *Restore backup* (when there's a
+  backup) and the rollbacks to stock. It's on every start page once there's a
+  backup or the model is known. See
+  [Restore, rollback and clean-up](restore-and-rollback.md).
 - **Tools** has System information, Serial number, Printer model and Clean up
   storage. It's on every start page. See [Tools](tools.md).
 

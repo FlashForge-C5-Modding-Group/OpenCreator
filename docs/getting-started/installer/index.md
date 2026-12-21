@@ -79,7 +79,7 @@ page is described in [Installing step by step](walkthrough.md).
 
 On a printer that already has OpenCreator, the installer opens on a different
 start page: **Update available** for an older version, or **OpenCreator is up
-to date** with *Update Configs*, *Restore backup* and *Rollback to stock*. See
+to date** with *Update Configs* and *Restore or rollback*. See
 [Other start pages](walkthrough.md#other-start-pages).
 
 !!! danger "Power"

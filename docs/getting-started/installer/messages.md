@@ -51,9 +51,11 @@ you can fix the cause and start over.
 | `could not download ... ; nothing was changed`, `... failed its checksum; nothing was changed` | Full rollback couldn't fetch FlashForge's files. Check the internet and try again. |
 | `/usr/data needs ... MB free for the stock files, ... MB free; nothing was changed` | Full rollback needs 128 MB free. Free space with [Clean up storage](restore-and-rollback.md#clean-up-storage). |
 | `could not read the software version in ...; nothing was changed`, `the archive's ... ; nothing was changed` | The firmware archive isn't laid out as the installer expects. Use the stock-2.0 USB drive, and report it on Discord. |
-| `could not install ...`, `could not replace ...` | Full rollback stopped while writing FlashForge's files. Run it again; if it repeats, send the log. |
+| `could not install ... The old files were put back`, `could not replace ... The old files were put back` | Full rollback stopped while writing FlashForge's files and undid its changes. Run it again; if it repeats, send the log. |
+| `... Not everything could be put back (...); the old files are in ...` | Full rollback stopped and couldn't undo all of it. Leave the printer on, run it again, and ask on Discord if it repeats. The old files are in that folder on the USB drive. |
 | `A serial number is 4 to 32 letters, digits or dashes; nothing was changed` | [Serial number](tools.md#serial-number): retype it as on the printer's label. |
-| `No writable backup drive for the old boot scripts; nothing was changed` | [Printer model](tools.md#printer-model) copies the boot scripts to the USB drive first. Check the drive. |
+| `No writable backup drive for the old boot scripts; nothing was changed`, `No writable backup drive for the old device_config.conf; nothing was changed` | [Printer model](tools.md#printer-model) and [Serial number](tools.md#serial-number) copy the old files to the USB drive first. Check the drive. |
+| `The USB drive isn't writable, so the logs weren't saved`, `could not save the logs; is the USB drive full?` | [Save logs to USB](tools.md#save-logs-to-usb) needs a writable drive with some free space. |
 | `The current model could not be detected; nothing was changed`, `No boot script declares the model; nothing was changed` | `/usr/prog/app_startup.sh` has no `MACHINE=` line, so there's nothing to switch. |
 | `backup archive damaged: ...` | Restore found a damaged backup archive. |
 
@@ -70,6 +72,11 @@ The installer asks time servers and then web servers for the time; if all of
 them fail, the log says `Could not set the clock; HTTPS downloads may fail`
 with the `date -s` command to set it by hand.
 
-For help, send `opencreator-installer.log` from the USB drive on the
+The installer's log is on the USB drive, at
+`opencreator/backups/opencreator-installer.log`, with a copy on the printer at
+`/usr/data/logs/opencreator-installer.log`. The **Log** screen and the pages
+shown when something stops say so too. Each run of the installer starts a new
+log. The 20 runs before it are kept next to it: `opencreator-installer.1.log`
+is the last one, `.2.log` the one before that. For help, send the log on the
 [Discord](https://discord.gg/RsdkqDtfww). For problems after the install, see
 [Asking for help](../installation-and-safety/troubleshooting.md#asking-for-help).

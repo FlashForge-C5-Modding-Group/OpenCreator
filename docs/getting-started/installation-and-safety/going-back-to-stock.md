@@ -1,7 +1,7 @@
 # Going back to stock
 
 Launch the [OpenCreator Installer](../installer/index.md) from the USB drive
-and choose **Rollback to stock**. It offers two kinds of rollback:
+and choose **Restore or rollback**. It offers two kinds of rollback:
 
 | | Quick rollback | Full rollback |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ installer run offers a fresh install. OpenCreator's files stay on the printer;
 install again to go back. When you do, the installer notices that
 `firmwareExe` is back to stock and runs a full install, flashing the MCUs again.
 
-There's also **Restore backup**, which unpacks the installer's last backup from
+The same page has **Restore backup**, which unpacks the installer's last backup from
 the USB drive. That puts back FlashForge's `firmwareExe`, Moonraker, the
 `opencreator` folder, the web UIs, nginx and the boot logo as they were before
 the install, and removes folders that didn't exist then. It does not roll back

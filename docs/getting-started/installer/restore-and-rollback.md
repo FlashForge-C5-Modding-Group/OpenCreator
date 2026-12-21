@@ -9,15 +9,23 @@ remain afterwards, see [Going back to stock](../installation-and-safety/going-ba
 
 | Action | Where | What it does |
 | --- | --- | --- |
-| **Restore backup** | Start pages and the error page after a failed install, when a backup exists | Puts back FlashForge's `firmwareExe`, Moonraker, the `opencreator` folder, the web UIs, nginx, the tunnel bridge, the boot logo and the stock timelapse frames from the newest backup, and removes folders that didn't exist before. MCU firmware isn't rolled back, and Entware stays. |
-| **Quick rollback** | *Rollback to stock*, when a stock `firmwareExe` copy is on the printer | Puts only FlashForge's `firmwareExe` back. The printer boots as stock; MCU firmware and the boot logo stay. No internet needed. |
-| **Full rollback** | *Rollback to stock* | Downloads FlashForge's newest software for the model and installs it as a FlashForge update would: `firmwareExe`, FlashForge's Klipper and its `printer.*.cfg` includes (your `printer.cfg` and calibration are kept), `app_startup.sh`, `/usr/prog/bin`, the stock login files and the Wi-Fi module, together with the matching MCU firmware, which the stock firmware flashes at the next boot (a few minutes). It also puts the stock boot logo back. The camera firmware, kernel and library aren't changed. It needs 128 MB free on `/usr/data`, and every file is checked against its hash before anything changes. |
+| **Restore backup** | *Restore or rollback* on the start pages, and the error page after a failed install, when a backup exists | Puts back FlashForge's `firmwareExe`, Moonraker, the `opencreator` folder, the web UIs, nginx, the tunnel bridge, the boot logo and the stock timelapse frames from the newest backup, and removes folders that didn't exist before. MCU firmware isn't rolled back, and Entware stays. |
+| **Quick rollback** | *Restore or rollback*, when a stock `firmwareExe` copy is on the printer | Puts only FlashForge's `firmwareExe` back. The printer boots as stock; MCU firmware and the boot logo stay. No internet needed. |
+| **Full rollback** | *Restore or rollback* | Downloads FlashForge's newest software for the model and installs it as a FlashForge update would: `firmwareExe`, FlashForge's Klipper and its `printer.*.cfg` includes (your `printer.cfg` and calibration are kept), `app_startup.sh`, `/usr/prog/bin`, the stock login files and the Wi-Fi module, together with the matching MCU firmware, which the stock firmware flashes at the next boot (a few minutes). It also puts the stock boot logo back. The camera firmware, kernel and library aren't changed. It needs 128 MB free on `/usr/data`, and every file is checked against its hash before anything changes. |
 
 Both rollbacks remove the early boot hook and the login banner hook, and
 rename `install.json` to `install.json.rolled-back`. OpenCreator's files stay
 on the printer; install again to go back. When you do, the installer notices
 that `firmwareExe` is stock and runs a full install, including flashing the
 MCUs again.
+
+Full rollback asks once more on a warning page; *Yes, roll back* unlocks after
+10 seconds.
+
+Before a full rollback replaces anything, it saves those files to the USB drive
+as `opencreator/backups/rollback-<date>/`, and stops if it can't. If a step then
+fails, it puts them back. If the power goes out partway, run it again. *Restore
+backup* doesn't use this folder; it's there for recovery by hand.
 
 !!! warning "After a full rollback"
     Unplug the USB drive and reboot. Do not power off during the next boot,
@@ -52,6 +60,5 @@ or removes. Based on
 
 The error page identifies whether installation, restore, rollback or cleanup
 stopped, and **Log** shows the failing step. The common recovery errors are in
-[Installer messages](messages.md#errors). Keep
-`opencreator/backups/opencreator-installer.log` from the USB drive when asking
-for help.
+[Installer messages](messages.md#errors). When asking for help, send the file
+from [Save logs to USB](tools.md#save-logs-to-usb).

@@ -114,7 +114,7 @@ new installer release. See [Updating OpenCreator](installation-and-safety/updati
 
 ### How do I go back to stock?
 
-Run the installer and choose **Rollback to stock**. Quick rollback restores the
+Run the installer and choose **Restore or rollback**. Quick rollback restores the
 stock launcher without internet; full rollback installs FlashForge's whole
 firmware (program, Klipper, boot logo and MCU firmware). See [Going back to stock](installation-and-safety/going-back-to-stock.md).
 
