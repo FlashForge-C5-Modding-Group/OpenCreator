@@ -37,9 +37,9 @@ printer info tool: [OpenCreator-Printer-Info.zip](../../assets/downloads/OpenCre
    `runFirmwareExe.sh` from the drive, the same way it would for a FlashForge
    USB update.
 3. When the printer finishes starting, unplug the drive and open
-   `printer-info.txt` on it. It lists the model and PID, RAM, eMMC size,
-   FlashForge firmware and control versions, kernel, `mmcblk0` partitions and
-   mounted storage.
+   `printer-info.txt` on it. It lists the model and PID, serial number, RAM,
+   eMMC size, FlashForge firmware and control versions, kernel, `mmcblk0`
+   partitions and mounted storage.
 
 It installs nothing, changes nothing on the printer, and lets the normal boot
 continue.
