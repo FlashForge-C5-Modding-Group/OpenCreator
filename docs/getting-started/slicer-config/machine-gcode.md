@@ -26,12 +26,7 @@ Set your start G-code to this:
 SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
 M140 S[bed_temperature_initial_layer_single]
 M191 S[overall_chamber_temperature]
-M106 
-M106 P2 S0 ; Center_Fresh_Air_Input_Fan_for_PLA30%_(80_0-255)
-M106 S0 ; Model_Fan_(Heat_Break_Cooler_80-255)100%=255
-M106 P3 S0 ; Filter_Unit_Fan_0-255(ABS=255)
-G90
-M83
+M106 S0
 ;start_gcode end
 ```
 
@@ -43,8 +38,6 @@ What each line does on OpenCreator:
 | `M140 S…` | Bed target. Print start has already heated the bed to the first `M140` it found in the file |
 | `M191 S…` | Chamber target on a Pro; with **chamber_wait** on, it also waits for it. A Creator 5 without chamber heater ignores it (`No chamber heater on a Creator 5; M191 ignored`) |
 | `M106` / `M106 S0` | Part cooling fan, full then off. Without `P`, `M106` drives the part fan; no `S` means full speed |
-| `M106 P2 S0`, `M106 P3 S0` | Pro only: chamber circulation and cooling fans (`P2`) and the filter fan (`P3`). Ignored on a Creator 5 |
-| `G90`, `M83` | Absolute moves, relative extrusion |
 
 There's no `C5_PRINT_START` in it on purpose. To change print start for one
 profile, for example to skip the purge line, add a `C5_PRINT_START` line with
