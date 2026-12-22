@@ -34,7 +34,8 @@ All of these commands take `UNIT=ACE_1` (your unit's name).
 The normal AFC commands work too: `TOOL_LOAD LANE=lane1`, `TOOL_UNLOAD`,
 `LANE_UNLOAD LANE=lane1` (eject), `SET_MATERIAL`, `SET_COLOR`, and
 `SET_FILAMENT_INFO LANE=lane1 VENDOR="Polymaker" NAME="PolyTerra PLA"` for the
-brand and filament name.
+brand and filament name. To fix a wrong loaded status or clear an error, see
+[AFC commands](../afc-commands.md).
 
 The web UI load buttons are wrapped by OpenCreator's ACE macros. Their exact
 behavior is described under [What the load button runs](index.md#what-the-load-button-runs).

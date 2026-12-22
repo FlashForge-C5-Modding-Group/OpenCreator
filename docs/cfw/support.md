@@ -62,3 +62,4 @@ printer. Where each log comes from is in
 | `Conflicting dock/grab sensors; motion blocked` | A head reads as both docked and picked up |
 | `<file>.conflict` in the config folder | An update changed lines you also changed; see [Resolving a conflict](configs-guide/updates.md#resolving-a-conflict) |
 | `Creator 5 bed soak skipped: bed target ... is below 45 C` | Bed soak is on, but the bed target is too low to need it |
+| AFC says a tool is loaded when it's empty, or the other way round | Set it right with `UNSET_LANE_LOADED` or `SET_LANE_LOADED`; see [AFC commands](afc-commands.md#fix-the-loaded-status) |

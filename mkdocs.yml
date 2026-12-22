@@ -133,6 +133,7 @@ nav:
     - Full feature set: cfw/cfwfeatures.md
     - Touchscreen: cfw/touchscreen.md
     - Commands and support: cfw/support.md
+    - AFC commands: cfw/afc-commands.md
     - OpenCreator for SBC:
       - Overview: cfw/rpi-klipper/index.md
       - Set up the SBC: cfw/rpi-klipper/sbc-setup.md

@@ -22,6 +22,7 @@ for printer files, configuration, and installation helpers.
 | [Feature status](status.md) | The support goals and current state of the newer CFW path |
 | [Touchscreen](touchscreen.md) | Choosing and switching between GrumpyScreen and HelixScreen |
 | [Commands and support](support.md) | Printer-side SSH commands, support bundles and common messages |
+| [AFC commands](afc-commands.md) | Fix a wrong loaded status, load and unload filament, clear AFC errors |
 | [Full feature set](cfwfeatures.md) | The detailed implementation and status list |
 
 For configuration, filament hardware and host choices, see

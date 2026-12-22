@@ -35,6 +35,7 @@ With `fallback_without_ace: False` a missing ACE is an error instead.
 | `AFC_ACE_DRY: ROTATE disabled ... still has filament loaded` | A lane on that unit has filament loaded to the hub or head. Drying runs without rotation; wind the filament back to rotate. |
 | `Hub calibration requires a physical hub sensor, not virtual` | `AFC_ACE_CALIBRATE_HUB` on the shipped config. Keep `dist_hub` as it is, or set it by hand. |
 | The print pauses for a stuck spool | Tangle detection tripped. Free the spool and resume. Turn it off until the next restart with `AFC_ACE_STUCK_SPOOL_DETECTION UNIT=ACE_1 ENABLE=0`. |
+| AFC says a tool is loaded, but it's empty | Check that the filament is out of the head, switch to that tool and run `UNSET_LANE_LOADED`; see [AFC commands](../afc-commands.md#fix-the-loaded-status). |
 | A load stops short of the gears | Raise `sensor_to_gears`, or run `AFC_ACE_CALIBRATE` for that lane if it stops before the switch. |
 
 ## What to send for support
