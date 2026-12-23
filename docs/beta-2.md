@@ -13,6 +13,8 @@ still lists its own changes on
 ## After updating
 
 - **Nothing to recalibrate.** Your settings and calibrations are kept.
+- **Turn the printer off and on once** after updating GrumpyScreen, or the old
+  version keeps running. After that it restarts by itself when it's updated.
 - **Cancelling a print now docks the tool** (**dock_on_cancel**, on by
   default). Turn it off to leave the tool on the head; see
   [Switches](cfw/toggle-features/index.md).
@@ -67,6 +69,28 @@ still lists its own changes on
   leveling choice (kept across Refresh), and recovers a missing first-layer
   height from Orca's trailing metadata.
 
+## GrumpyScreen
+
+- **Setting filament is step by step**: tap a spool, then **Set filament**, and
+  pick the material, the colour by name and how much is left (Full to 1/4,
+  3 kg, or **Custom** in grams). There are 40 materials to choose from, each
+  with a loading temperature in AFC.
+- **It asks when you put filament in** while the printer is idle, and offers
+  what was there before, with the amount that was left.
+- **Tools are matched to your filament before a print**: each tool gets the
+  closest colour of the right material, and **Match colours** does it again. It
+  warns when the material differs or a spool holds less than the print needs.
+- **Print tool** on a spool's screen changes which tool prints from it. Set it
+  before starting a print from the slicer or the web interface; it can't be
+  changed during a print. **Reset all tools** puts them back, and so does the
+  end of a print.
+- ACE slots and heads have clear names (**ACE 1**, **Head T1**). Unload on a
+  spool's screen unloads that spool, and picking an extruder brings that head
+  even when tools are mapped differently.
+- The Extruder tab's **Unload** button works again.
+- Tap a file to open it; it no longer has to be held down.
+- The new screens are translated into all seven languages.
+
 ## Runout, AFC and ACE
 
 - **runout_delay** (off by default) keeps printing on the filament between the
@@ -102,6 +126,10 @@ still lists its own changes on
 
 ## Performance and 256 MB printers
 
+- **Klipper spends about half the CPU time on each line of a print**, measured
+  on the printer: bed mesh, reading commands and skipping comments are all
+  faster. The moves it makes are the same. It helps most on small, detailed
+  parts.
 - Klipper's logs stay on the eMMC, its MCU and serial statistics log every
   5 seconds instead of every second, the bed mesh is no longer dumped at
   startup, and saving variables, nozzle hours, AFC config rewrites and ACE flags
