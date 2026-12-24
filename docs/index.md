@@ -62,7 +62,7 @@ FlashForge's software instead of replacing it.
     AFC with toolchanger support, ACE Pro auto feed and load, and material and
     colour synced into OrcaSlicer like an AMS.
 
--   :material-monitor-dashboard:{ .lg .middle } **Fluidd, Mainsail and GrumpyScreen**
+-   :material-monitor-dashboard:{ .lg .middle } **Fluidd, Mainsail and HappyScreen**
 
     ---
 
@@ -131,8 +131,8 @@ still in testing.
 <div class="oc-shots" markdown>
 
 [![OpenCreator boot logo on the Creator 5 screen](assets/images/oc-boot-logo.jpg){ loading=lazy }](assets/images/oc-boot-logo.jpg "Boot logo")
-[![GrumpyScreen home screen with all four extruders, bed and chamber](assets/images/grumpyscreen-home.jpg){ loading=lazy }](assets/images/grumpyscreen-home.jpg "GrumpyScreen home")
-[![GrumpyScreen spool page with the four spools and their materials](assets/images/grumpyscreen-spools.jpg){ loading=lazy }](assets/images/grumpyscreen-spools.jpg "GrumpyScreen spools")
+[![HappyScreen home screen with nozzle, bed, filament, fan and light widgets](assets/images/happyscreen-home.png){ loading=lazy }](assets/images/happyscreen-home.png "HappyScreen home")
+[![HappyScreen filament page with four ACE lanes and three heads](assets/images/happyscreen-filament.png){ loading=lazy }](assets/images/happyscreen-filament.png "HappyScreen filament")
 
 </div>
 

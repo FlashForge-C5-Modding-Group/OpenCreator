@@ -46,7 +46,7 @@ flowchart LR
     nginx["nginx<br/>Fluidd or Mainsail"]
     moon[Moonraker<br/>port 7125]
     klippy["Kalico (Klippy)<br/>+ AFC"]
-    screen["Touchscreen<br/>GrumpyScreen or HelixScreen"]
+    screen["Touchscreen<br/>HappyScreen, GrumpyScreen or HelixScreen"]
     cam[Camera streamer]
     updater[OpenCreator updater]
   end

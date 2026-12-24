@@ -52,7 +52,8 @@ Klipper loads it. A Klipper restart is all it takes; you don't need to reboot.
 | `ace/ace-pro.cfg`, `ace/ace-2-pro.cfg`, `ace/ace-macros.cfg` | ACE Pro and ACE 2 Pro, off until you uncomment their include in `printer.cfg` (see [ACE](../ace/index.md)) |
 | `KAMP_LiTE/*.cfg` | KAMP: adaptive mesh, purge line and smart park |
 | `mainsail.cfg` | Mainsail's client macros (pause, resume, cancel) |
-| `grumpyscreen.cfg` | GrumpyScreen's settings, when GrumpyScreen is installed |
+| `happyscreen.cfg` | HappyScreen's settings, used when HappyScreen is the touchscreen |
+| `grumpyscreen.cfg` | GrumpyScreen's settings, used when GrumpyScreen is the touchscreen |
 
 ## Files written by the printer
 

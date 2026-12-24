@@ -64,21 +64,25 @@ cards. The installer also sets up the OpenCreator Fluidd theme.
 
 ## Touchscreen
 
-The installer puts one touchscreen UI on the printer, GrumpyScreen or
-HelixScreen. Both talk to Moonraker like the web UI does. Both can be
-installed, but only one runs: `40-grumpyscreen.sh` and `41-helixscreen.sh`
+The installer puts one touchscreen UI on the printer: HappyScreen, GrumpyScreen or
+HelixScreen. All talk to Moonraker like the web UI does. All can be installed, but
+only one runs: `40-grumpyscreen.sh`, `41-helixscreen.sh` and `42-happyscreen.sh`
 each start their screen only when its binary is executable.
 
-`oc-switchscreen grumpy` or `oc-switchscreen helix` switches between them
+`oc-switchscreen happy`, `grumpy` or `helix` switches between them
 over SSH, right away and without a reboot. It refuses during a print
 (HelixScreen needs about 60 MB more memory), and records the choice in
 `install.json` so a later install or update keeps it.
 
+[HappyScreen](https://github.com/FlashForge-C5-Modding-Group/HappyScreen) is
+OpenCreator's own screen. It lives in `/usr/data/happyscreen`, and its config is
+`happyscreen.cfg` in the config folder.
+
 GrumpyScreen work is separate from the core Klipper and filesystem
 repositories, and is mostly kept up to date and committed to mainline
 SimpleAF GrumpyScreen. Its config is `grumpyscreen.cfg` in the config folder.
-On a tunneled printer, point it at the SBC (`host` under `[moonraker]` in
-`/usr/data/grumpyscreen/grumpyscreen.cfg`).
+On a tunneled printer, point either at the SBC (`host` under `[moonraker]` in
+`/usr/data/happyscreen/happyscreen.cfg` or `/usr/data/grumpyscreen/grumpyscreen.cfg`).
 
 ## Kalico's Creator 5 modules
 

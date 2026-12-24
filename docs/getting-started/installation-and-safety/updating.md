@@ -32,8 +32,8 @@ and [Making the configs yours](../../cfw/configs-guide/updates.md).
 
 The update manager's entries come from `moonraker.conf` and the installer:
 **opencreator**, **mainsail** and **fluidd** (in the shipped `moonraker.conf`),
-**timelapse**, **grumpyscreen** or **helixscreen** (added by their install
-steps), plus Moonraker's own **klipper** and **moonraker** entries and any
+**timelapse**, **happyscreen**, **grumpyscreen** or **helixscreen** (added by
+their install steps), plus Moonraker's own **klipper** and **moonraker** entries and any
 [plugins](../../reference/plugins/index.md) you installed.
 
 Moonraker looks for updates by itself once a day. It skips that check while a

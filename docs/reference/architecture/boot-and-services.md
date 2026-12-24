@@ -100,6 +100,7 @@ you with Wi-Fi and SSH.
 | `30-camera.sh` | Starts the camera streamer chosen in `camera.conf`: `mjpg_streamer`, or `ustreamer` (experimental, downloaded the first time it's chosen and checked against a pinned SHA-256). Falls back to `mjpg_streamer` when `ustreamer` keeps stopping. Sets white balance, saturation, contrast and hue. See [Camera streamer](../printer-features/camera-and-timelapse.md#camera-streamer-experimental-option). |
 | `40-grumpyscreen.sh` | Runs GrumpyScreen in a loop, if its binary is executable. It finds the touch panel's input device and uses `grumpyscreen.cfg` from the config folder, so you can edit it from the web UI. |
 | `41-helixscreen.sh` | Runs HelixScreen, if its binary is executable, on the framebuffer, turned for the portrait panel. |
+| `42-happyscreen.sh` | Runs HappyScreen in a loop, if its binary is executable, with `happyscreen.cfg` from the config folder. |
 | `99-opencreator-updater.sh` | Runs the OpenCreator updater (see [Firmware, installer and updates](firmware-and-updates.md#the-updater)). |
 
 New or changed startup scripts take effect at the next boot. A running script

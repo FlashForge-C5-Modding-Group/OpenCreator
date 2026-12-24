@@ -45,7 +45,7 @@ Details: [Firmware, installer and updates](architecture/firmware-and-updates.md)
 | Path | What |
 | --- | --- |
 | `fs/usr/data/` | Mirrors the printer's `/usr/data`; everything below is copied there |
-| `fs/usr/data/config/` | The config templates: `printer.cfg` and its `printer.*.cfg` includes, `moonraker.conf`, `AFC/`, `ace/`, `KAMP_LiTE/`, `grumpyscreen.cfg`, the Fluidd theme |
+| `fs/usr/data/config/` | The config templates: `printer.cfg` and its `printer.*.cfg` includes, `moonraker.conf`, `AFC/`, `ace/`, `KAMP_LiTE/`, `happyscreen.cfg`, `grumpyscreen.cfg`, the Fluidd theme |
 | `fs/usr/data/opencreator/startup/` | `startup.sh`, the numbered startup scripts in `scripts/`, the updater `opencreator_updater.py`, the user commands in `commands/` (`oc-switchscreen`, `support-zip.sh`, `restart-klipper.sh`, `restart-gui.sh`, `restart-wifi.sh`), the login banner and USB network modules |
 | `fs/usr/data/opencreator/firmware/` | `driver.sh` (the [early boot hook](early-boot.md)), `firmwareExe` (the launcher) and the boot progress screen |
 | `fs/usr/data/opencreator/plugin-manager/` | `oc-plugin` and the bundled fallback plugin `catalog.json` ([Plugins](plugins/index.md)) |
@@ -53,7 +53,7 @@ Details: [Firmware, installer and updates](architecture/firmware-and-updates.md)
 | `fs/usr/data/opencreator/moonraker/` | Moonraker components: sliced 3MF uploads, print cancel, the machine provider (so Moonraker can reboot and restart services on the printer), the shaper and VFA graphs |
 | `fs/usr/data/opencreator/fluidd/` | `macros.json`, the Fluidd categories for OpenCreator's macros, and the script that adds new ones to existing printers |
 | `fs/usr/data/opencreator/tunneled/` | `tunneled.sh` and `oc-tunneled`, the printer side of tunnel mode |
-| `fs/usr/data/grumpyscreen/`, `fs/usr/data/nginx/` | GrumpyScreen's config and languages, and the nginx config |
+| `fs/usr/data/happyscreen/`, `fs/usr/data/grumpyscreen/`, `fs/usr/data/nginx/` | The screens' configs and languages, and the nginx config |
 | `mcu-firmware/` | The four board images (`eBoard.hex`, `heaterBoard.hex`, `levelBoard.hex`, `mainBoardGD.hex`), `SHA256SUMS` and `VERSION` |
 | `kalico/` | Extra Kalico config (`printer.kalico_mpc.cfg`) |
 | `config-docs/` | Technical notes per feature (`CREATOR5_*.md`, `UPDATER.md`, `MOONRAKER_REPO.md`) |

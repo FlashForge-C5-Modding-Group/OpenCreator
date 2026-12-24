@@ -50,8 +50,8 @@ explains what to attach when asking for help.
 
 | Symptom | Short answer | Full guide |
 | --- | --- | --- |
-| The wrong touchscreen starts, or both seem to start | Check `"touchscreen"` in `install.json` and use `oc-switchscreen grumpy` or `oc-switchscreen helix`; only an installed screen can be selected. | [The wrong touchscreen starts](installation-and-safety/troubleshooting.md#the-wrong-touchscreen-starts) |
-| GrumpyScreen cannot reach Klipper in tunneled mode | Set `host` under `[moonraker]` in `grumpyscreen.cfg` to the SBC address. HelixScreen asks for the SBC's Moonraker address in its setup wizard. | [Installation complete](installer/walkthrough.md#the-first-install) |
+| The wrong touchscreen starts, or both seem to start | Check `"touchscreen"` in `install.json` and use `oc-switchscreen happy`, `grumpy` or `helix`; apart from HappyScreen, only an installed screen can be selected. | [The wrong touchscreen starts](installation-and-safety/troubleshooting.md#the-wrong-touchscreen-starts) |
+| HappyScreen or GrumpyScreen cannot reach Klipper in tunneled mode | Set `host` under `[moonraker]` in `happyscreen.cfg` or `grumpyscreen.cfg` to the SBC address. HelixScreen asks for the SBC's Moonraker address in its setup wizard. | [Installation complete](installer/walkthrough.md#the-first-install) |
 | The SBC tunnel reports missing git | Entware is missing or broken on the printer; run the installer again so it can repair the tunnel prerequisites. | [SBC installation](../cfw/rpi-klipper/printer-setup.md#installation-on-the-printer) |
 
 ## Collecting logs

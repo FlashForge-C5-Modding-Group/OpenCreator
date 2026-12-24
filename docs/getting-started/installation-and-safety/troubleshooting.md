@@ -57,19 +57,20 @@ head sits properly in its dock, and see
 ## The wrong touchscreen starts
 
 The touchscreen UI that runs is the `"touchscreen"` value in
-`/usr/data/opencreator/install.json`: `yes` for GrumpyScreen, `helix` for
-HelixScreen, `no` for none. The installer writes it, and at boot each screen's
+`/usr/data/opencreator/install.json`: `happy` for HappyScreen, `yes` for
+GrumpyScreen, `helix` for HelixScreen, `no` for none. The installer writes it, and at boot each screen's
 startup script reads it and only starts its own screen. To switch between
 installed screens, log in over SSH and run:
 
 ```sh
 oc-switchscreen            # which screen is on, and whether it's running
-oc-switchscreen grumpy     # GrumpyScreen on, HelixScreen off
-oc-switchscreen helix      # HelixScreen on, GrumpyScreen off
+oc-switchscreen happy      # HappyScreen on; downloads it if it isn't installed
+oc-switchscreen grumpy     # GrumpyScreen on
+oc-switchscreen helix      # HelixScreen on
 ```
 
 It switches right away and keeps the choice after a reboot. It refuses while a
-print is running or paused, and can only switch to a screen that's installed;
+print is running or paused, and apart from HappyScreen it can only switch to a screen that's installed;
 otherwise run the installer and use *Update Configs*. Until the printer has
 booted once with the command, run it as
 `sh /usr/data/opencreator/startup/commands/oc-switchscreen`.

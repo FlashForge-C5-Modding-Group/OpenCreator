@@ -122,7 +122,7 @@ and a web UI. It's in public beta, so it suits some people more than others.
 | Firmware on the printer | OpenCreator's launcher replaces FlashForge's `firmwareExe` and starts Kalico, Moonraker and nginx |
 | MCU boards | OpenCreator's firmware, flashed by the installer and kept current by updates |
 | Web interface | Fluidd or Mainsail |
-| Touchscreen | GrumpyScreen, HelixScreen or none, instead of FlashForge's UI |
+| Touchscreen | HappyScreen, GrumpyScreen, HelixScreen or none, instead of FlashForge's UI |
 | Slicer | OrcaSlicer over Moonraker, see [Slicer Configuration](slicer-config/index.md) |
 | Updates | The web UI's update manager, and new installer releases |
 | Root login | A root login over SSH and SFTP, see [Root login](installer/root-login.md) |

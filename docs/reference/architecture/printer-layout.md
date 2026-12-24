@@ -59,7 +59,7 @@ FlashForge's kernels run the eMMC at 25 MHz. At every boot,
 | `/usr/data/bin/opt` | Entware (mounted at `/opt`) |
 | `/usr/data/mainsail`, `/usr/data/fluidd` | The web UIs |
 | `/usr/data/nginx` | nginx's site config and OpenCreator's snippets in `conf.d/` |
-| `/usr/data/grumpyscreen`, `/usr/data/helixscreen` | The touchscreen UIs, when installed |
+| `/usr/data/happyscreen`, `/usr/data/grumpyscreen`, `/usr/data/helixscreen` | The touchscreen UIs, when installed |
 | `/usr/data/firmwareRes/config` | Stock-format calibration data: `extruder.json`, `zoffset.json` and `test.json` |
 | `/usr/data/logs` | Logs from the boot scripts and MCU flashing (below) |
 

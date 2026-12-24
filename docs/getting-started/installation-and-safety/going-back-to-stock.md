@@ -32,7 +32,7 @@ MCU firmware, and Entware stays. The recovery actions are compared in
 
 !!! warning "Files left over"
     Some files are left over after uninstalling. They can be removed manually:
-    `/usr/data/opencreator`, `/usr/data/grumpyscreen`, `/usr/data/helixscreen`
+    `/usr/data/opencreator`, `/usr/data/happyscreen`, `/usr/data/grumpyscreen`, `/usr/data/helixscreen`
     and `/usr/data/python-hf`.
 
     Moonraker is also updated by OpenCreator, so if you go back to stock you'll need

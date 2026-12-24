@@ -74,7 +74,7 @@ never on the two small sizes. With a
 
 | | 256 MB unit | 512 MB unit |
 | --- | --- | --- |
-| Touchscreen | GrumpyScreen recommended. HelixScreen may use up to 60 MB more during memory-heavy tasks, which the printer can barely spare: allowed after a warning | GrumpyScreen or HelixScreen |
+| Touchscreen | HappyScreen recommended, or GrumpyScreen. HelixScreen may use up to 60 MB more during memory-heavy tasks, which the printer can barely spare: allowed after a warning | HappyScreen, GrumpyScreen or HelixScreen |
 | Plugins | A plugin that says it needs 512 MB is refused here (`needs a 512 MB printer, this one has 256 MB`); `--force` installs it anyway | Every plugin |
 | Updater | Same low-memory updater on both (below) | |
 
@@ -84,7 +84,7 @@ eMMC has nothing to grow.
 
 ### HelixScreen
 
-- In SoC mode the installer labels HelixScreen *not recommended*. Choosing it shows
+- In SoC mode the installer labels HelixScreen *not advised*. Choosing it shows
   **HelixScreen on a 256 MB printer**: it may use up to 60 MB more than
   GrumpyScreen during memory-heavy tasks, can freeze the printer for minutes
   and stop a print with an MCU shutdown when memory runs out, may leave no room

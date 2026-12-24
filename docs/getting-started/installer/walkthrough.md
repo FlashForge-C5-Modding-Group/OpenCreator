@@ -39,13 +39,13 @@ whole install is in
 
     [![Choose web interface: Fluidd or Mainsail](../../assets/images/installer/web.png){ .oc-shot loading=lazy }](../../assets/images/installer/web.png)
 
-5. **Touchscreen**: *GrumpyScreen (recommended)*, *HelixScreen* or *No*, and
-   *Back* to the previous page.
+5. **Touchscreen**: *HappyScreen* (recommended), *GrumpyScreen*, *HelixScreen* or
+   *No*, and *Back* to the previous page.
    HelixScreen is not the recommended option, and full support for it may not
    be possible. It's installed from its newest release, betas included. On a
    [256 MB printer](../installation-and-safety/256mb-printers.md) in SoC mode
    (tunneled, Klipper runs on the SBC, so the RAM isn't a concern) the button
-   says *HelixScreen (not recommended)*, and a warning page says it may use up
+   says *HelixScreen not advised*, and a warning page says it may use up
    to 60 MB more than GrumpyScreen during memory-heavy tasks, can freeze the
    printer and stop prints when memory runs out, may leave no room for plugins,
    and that you may get no support from OpenCreator for it; *Install anyway*
@@ -86,9 +86,9 @@ whole install is in
 
 9. **Installation complete**: unplug the USB drive, then turn the printer off
    and on with its power switch. There's no reboot button.
-   On a tunneled printer with GrumpyScreen, it reminds you to set `host` under
-   `[moonraker]` in `/usr/data/grumpyscreen/grumpyscreen.cfg` to your SBC's
-   address; until then the screen can't reach Klipper. HelixScreen's setup
+   On a tunneled printer with HappyScreen or GrumpyScreen, it reminds you to set
+   `host` under `[moonraker]` in `/usr/data/happyscreen/happyscreen.cfg` or
+   `/usr/data/grumpyscreen/grumpyscreen.cfg` to your SBC's address; until then the screen can't reach Klipper. HelixScreen's setup
    wizard asks for the SBC's Moonraker address (port 7125) on its first start.
 
     [![Installation complete](../../assets/images/installer/done.png){ .oc-shot loading=lazy }](../../assets/images/installer/done.png)

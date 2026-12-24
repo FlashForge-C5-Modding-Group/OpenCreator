@@ -13,14 +13,14 @@ touchscreen. Klipper, Moonraker and the web UI run on the SBC instead.
    [OpenCreator Installer](../../getting-started/installer/index.md) media as outlined on the [installation page](../../getting-started/installation-and-safety/index.md).
 2. Click to use "Tunneled". A warning asks you to read this page and have an SBC with USB
    gadget mode ready; **I understand** unlocks after 15 seconds. Then choose the touchscreen:
-   GrumpyScreen, HelixScreen or none.
+   HappyScreen (recommended), GrumpyScreen, HelixScreen or none.
 3. Wait for installation to finish. The printer needs internet: it installs Entware, LoopScript,
    a hard-float Python (which `oc-tunneled` and `oc-plugin` run on) and the socat bridge
    ([details](../../getting-started/installer/what-gets-installed.md)). No Klipper, Moonraker or web UI is installed on
    the printer in this mode.
 4. Restart your printer.
-5. If you installed GrumpyScreen, it opens up for a Moonraker printer. Edit
-   `/usr/data/grumpyscreen/grumpyscreen.cfg` and set `host:` under `[moonraker]` to your
+5. If you installed HappyScreen or GrumpyScreen, it opens up for a Moonraker printer. Edit
+   `/usr/data/happyscreen/happyscreen.cfg` or `/usr/data/grumpyscreen/grumpyscreen.cfg` and set `host:` under `[moonraker]` to your
    Pi's IP address. HelixScreen's setup wizard asks for the SBC's address itself. See
    [Touchscreen and plugins](touchscreen.md).
 

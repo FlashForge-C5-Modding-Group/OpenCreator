@@ -1,5 +1,5 @@
 ---
-description: Choosing GrumpyScreen, HelixScreen or no touchscreen, and switching screens safely over SSH.
+description: Choosing HappyScreen, GrumpyScreen, HelixScreen or no touchscreen, and switching screens safely over SSH.
 ---
 
 # Touchscreen
@@ -9,15 +9,43 @@ in `/usr/data/opencreator/install.json`:
 
 | Value | Screen |
 | --- | --- |
+| `happy` | HappyScreen (recommended) |
 | `yes` | GrumpyScreen |
 | `helix` | HelixScreen |
 | `no` | None |
 
 The installer writes it, and `oc-switchscreen` changes it. At every boot,
-`40-grumpyscreen.sh` and `41-helixscreen.sh` read it, and the screen that
-wasn't chosen has its binary made non-executable and isn't started. That boot
+`40-grumpyscreen.sh`, `41-helixscreen.sh` and `42-happyscreen.sh` read it, and
+the screens that weren't chosen have their binary made non-executable and aren't
+started. That boot
 check matters: an update from Moonraker's update manager unpacks a screen's
-binary as executable again, which would otherwise start both screens.
+binary as executable again, which would otherwise start two screens.
+
+## HappyScreen
+
+[HappyScreen](https://github.com/FlashForge-C5-Modding-Group/HappyScreen) is the recommended screen. It has a home
+screen you can arrange, a filament page for every head and ACE lane, printing
+progress in the sidebar, dark and light mode, and 11 languages.
+
+!!! warning "New"
+    HappyScreen 0.1.0 is a test release. It has been tested in a simulator, but
+    not yet on many printers. You can switch back at any time.
+
+- **To get it on a printer that already runs OpenCreator**, update
+  **opencreator** in Fluidd or Mainsail, wait a minute for it to finish, then run
+  `oc-switchscreen happy` over SSH. It downloads the latest
+  [release](https://github.com/FlashForge-C5-Modding-Group/HappyScreen/releases) and
+  switches to it.
+- **Its settings** are in `happyscreen.cfg` in the config folder, so you can edit
+  them in Fluidd or Mainsail. GrumpyScreen keeps its own `grumpyscreen.cfg`, and
+  changes in one don't carry over to the other.
+- **Updates** come through Moonraker's update manager, as **happyscreen**. After
+  `oc-switchscreen` installed it, the entry shows up once Moonraker restarts.
+- **Animated background**: it follows the season by default and pauses while
+  printing. Turn it off in **Settings**, **Display** if you want the screen to
+  use as little of the processor as possible.
+
+## HelixScreen
 
 HelixScreen is meant for **512 MB printers**. On a
 [256 MB printer](../getting-started/installation-and-safety/256mb-printers.md)
@@ -27,15 +55,18 @@ is fine with 256 MB: Klipper and Moonraker run on the SBC.
 
 ## Switching screens
 
-`oc-switchscreen grumpy` or `oc-switchscreen helix` switches right away, with
-no reboot, and the choice stays after one. It stops both screens and their
-startup loops, then starts the chosen one. It refuses with:
+`oc-switchscreen happy`, `oc-switchscreen grumpy` or `oc-switchscreen helix`
+switches right away, with no reboot, and the choice stays after one. It stops the
+screens and their startup loops, then starts the chosen one. `happy` also
+downloads HappyScreen first if it isn't installed. It refuses with:
 
 | Message | Why |
 | --- | --- |
 | `this printer has N MB of RAM; HelixScreen is meant for 512 MB printers and may run it out of memory (freezes, MCU shutdowns). To switch anyway: oc-switchscreen helix --force` | A [256 MB printer](../getting-started/installation-and-safety/256mb-printers.md) not tunneled. Add `--force` if you accept the risk |
 | `a print is running; switch after it ends` | A print is running or paused. HelixScreen needs about 60 MB more memory than GrumpyScreen |
-| `<screen> isn't installed. Install it with the OpenCreator Installer (touchscreen setting).` | That screen was never installed |
+| `<screen> isn't installed. Install it with the OpenCreator Installer (touchscreen setting).` | GrumpyScreen or HelixScreen was never installed |
+| `HappyScreen isn't installed, and this OpenCreator is too old to add it. ...` | Update **opencreator** first, or use the installer. A tunneled printer always needs the installer for this |
+| `could not find a HappyScreen release ...` or `could not download HappyScreen ...` | The printer can't reach GitHub. Nothing was changed |
 | `run it as root` | You aren't logged in as root |
 
 If the command isn't found yet, run it as

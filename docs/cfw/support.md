@@ -12,7 +12,7 @@ path after the printer has booted once with OpenCreator:
 | Command | What it does |
 | --- | --- |
 | `oc-switchscreen` | Shows which touchscreen is on and whether it's running |
-| `oc-switchscreen grumpy` / `helix` | Switches the touchscreen, see [Touchscreen](touchscreen.md) |
+| `oc-switchscreen happy` / `grumpy` / `helix` | Switches the touchscreen, see [Touchscreen](touchscreen.md) |
 | `oc-plugin` | Finds, installs and manages plugins, see [Plugins](../reference/plugins/index.md) |
 | `oc-tunneled` | Tunneled printers only: updates OpenCreator's files on the printer, see [Updating the printer side](rpi-klipper/printer-setup.md#updating-the-printer-side) |
 

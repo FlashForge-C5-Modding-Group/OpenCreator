@@ -20,7 +20,7 @@ for printer files, configuration, and installation helpers.
 | Page | What it covers |
 | --- | --- |
 | [Feature status](status.md) | The support goals and current state of the newer CFW path |
-| [Touchscreen](touchscreen.md) | Choosing and switching between GrumpyScreen and HelixScreen |
+| [Touchscreen](touchscreen.md) | Choosing and switching between HappyScreen, GrumpyScreen and HelixScreen |
 | [Commands and support](support.md) | Printer-side SSH commands, support bundles and common messages |
 | [AFC commands](afc-commands.md) | Fix a wrong loaded status, load and unload filament, clear AFC errors |
 | [Full feature set](cfwfeatures.md) | The detailed implementation and status list |
@@ -41,7 +41,7 @@ each part in depth.
 | Kalico | The Klipper host, plus OpenCreator's Creator 5 modules (toolchanger, motor control, dryer, power loss recovery) | [Interfaces](../reference/architecture/interfaces.md#kalicos-creator-5-modules) |
 | MCU firmware | Kalico firmware on all four boards: mainboard, eBoard, heaterBoard and levelBoard | [Firmware, installer and updates](../reference/architecture/firmware-and-updates.md#mcu-firmware) |
 | Moonraker, Fluidd, Mainsail | The API and web UIs, mainstream versions with an OpenCreator theme | [Interfaces](../reference/architecture/interfaces.md#klipper-moonraker-and-the-web-ui) |
-| Touchscreen | GrumpyScreen or HelixScreen, one at a time | [Touchscreen](touchscreen.md) and [Interfaces](../reference/architecture/interfaces.md#touchscreen) |
+| Touchscreen | HappyScreen, GrumpyScreen or HelixScreen, one at a time | [Touchscreen](touchscreen.md) and [Interfaces](../reference/architecture/interfaces.md#touchscreen) |
 | Startup scripts | Bring up the clock, SFTP, USB, the MCUs, Klipper, Moonraker, the camera and the screen at boot | [Boot and services](../reference/architecture/boot-and-services.md#startup-scripts) |
 | Configs | Plain Klipper configs in `/usr/data/opencreator/klipper/config`, merged on update | [Making the configs yours](configs-guide/index.md) |
 | Updater | Keeps configs, startup files, Kalico and MCU firmware current | [Firmware, installer and updates](../reference/architecture/firmware-and-updates.md#the-updater) |

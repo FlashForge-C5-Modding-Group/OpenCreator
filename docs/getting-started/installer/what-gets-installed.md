@@ -15,7 +15,7 @@ launcher last, after the other steps have succeeded.
     | Moonraker | The latest Moonraker, replacing FlashForge's older one. Its update manager lists Kalico, Moonraker, Mainsail, Fluidd and **opencreator** (the OpenCreator configs). Updating *opencreator* merges the new config templates into yours within a minute, keeping your own edits. Restart Klipper afterwards to load them. |
     | Timelapse | moonraker-timelapse, kept current by Moonraker's update manager. |
     | Web UI | The latest Mainsail and Fluidd; the printer's web page (port 80) shows the one you chose. |
-    | Touchscreen | The latest [GrumpyScreen](https://github.com/FlashForge-C5-Modding-Group/grumpyscreen) release, or HelixScreen, if chosen. |
+    | Touchscreen | The latest [HappyScreen](https://github.com/FlashForge-C5-Modding-Group/HappyScreen) or [GrumpyScreen](https://github.com/FlashForge-C5-Modding-Group/grumpyscreen) release, or HelixScreen, if chosen. |
     | Root login and SFTP | Adds the root login `opencreator` (password `FlashForge2026`) for SSH, and SFTP on the same login. See [Root login](root-login.md). |
     | Dryer | Turns on the dryer config only when a VDS dryer answers. See [Filament dryer](../../reference/printer-features/other-features.md#filament-dryer-vds). |
     | MCU firmware | Last of all: flashes all four boards (eBoard, heaterBoard, levelBoard, mainBoardGD) from the package on the USB drive, after checking its checksum. Skipped if the boards already run that firmware. On kernel 2.0.8 the boards are flashed at the next power-on instead. |
@@ -29,7 +29,7 @@ launcher last, after the other steps have succeeded.
     | LoopScript | Same as SoC mode; in tunnel mode it starts the bridge instead of Klipper. |
     | Python | The hard-float Python in `/usr/data/python-hf`, for `oc-plugin` and `oc-tunneled`. |
     | Bridge | Installs the socat bridge in `/usr/prog/c5-tunnel-socat` and switches the printer's board to bridge-only mode, so it forwards the four boards to your SBC over USB. |
-    | Touchscreen | The latest [GrumpyScreen](https://github.com/FlashForge-C5-Modding-Group/grumpyscreen) release, or HelixScreen, if chosen. Point GrumpyScreen at your SBC afterwards: set `host` under `[moonraker]` in `/usr/data/grumpyscreen/grumpyscreen.cfg`. |
+    | Touchscreen | The latest [HappyScreen](https://github.com/FlashForge-C5-Modding-Group/HappyScreen) or [GrumpyScreen](https://github.com/FlashForge-C5-Modding-Group/grumpyscreen) release, or HelixScreen, if chosen. Point HappyScreen or GrumpyScreen at your SBC afterwards: set `host` under `[moonraker]` in `/usr/data/happyscreen/happyscreen.cfg` or `/usr/data/grumpyscreen/grumpyscreen.cfg`. |
     | Root login and SFTP | Same as SoC mode. |
     | MCU firmware | Same as SoC mode. |
     | Camera firmware | Same as SoC mode. |
@@ -41,10 +41,11 @@ The full list of payload steps, with their file names, is in
 ## Touchscreen choice
 
 Your touchscreen choice is saved as `"touchscreen"` in
-`/usr/data/opencreator/install.json`: `yes` for GrumpyScreen, `helix` for
-HelixScreen, `no` for none. At boot, `40-grumpyscreen.sh` and
-`41-helixscreen.sh` read it and only start their own screen; the one you
-didn't choose stays on the printer but isn't started. Each screen is also added
+`/usr/data/opencreator/install.json`: `happy` for HappyScreen, `yes` for
+GrumpyScreen, `helix` for HelixScreen, `no` for none. At boot,
+`40-grumpyscreen.sh`, `41-helixscreen.sh` and `42-happyscreen.sh` read it and only
+start their own screen; the ones you didn't choose stay on the printer but aren't
+started. Each screen is also added
 to Moonraker's update manager.
 
 To switch later, use *Update Configs* in the installer, or `oc-switchscreen`
@@ -53,12 +54,13 @@ over SSH (no reboot needed):
 | Command | Does |
 | --- | --- |
 | `oc-switchscreen` | Shows which screen is on and whether it's running |
-| `oc-switchscreen grumpy` | GrumpyScreen on, HelixScreen off |
-| `oc-switchscreen helix` | HelixScreen on, GrumpyScreen off |
+| `oc-switchscreen happy` | HappyScreen on; downloads it first if it isn't installed |
+| `oc-switchscreen grumpy` | GrumpyScreen on |
+| `oc-switchscreen helix` | HelixScreen on |
 
 `oc-switchscreen` refuses while a print is running or paused (HelixScreen
-needs about 60 MB more memory), and can't switch to a screen that was never
-installed. It updates `install.json`, so a later install or update keeps the
+needs about 60 MB more memory), and apart from HappyScreen can't switch to
+a screen that was never installed. It updates `install.json`, so a later install or update keeps the
 choice. See also [Touchscreen](../../reference/architecture/interfaces.md#touchscreen).
 
 ## Entware repairs

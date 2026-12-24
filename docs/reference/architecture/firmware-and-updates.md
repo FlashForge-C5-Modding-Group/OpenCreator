@@ -117,7 +117,7 @@ Before you choose anything, `install.sh check` reports:
   and whether `firmwareExe` went back to stock since the last install;
 - the RAM (`MEMORY <MB>` from `MemTotal`). Under 384 MB (a
   [256 MB printer](../../getting-started/installation-and-safety/256mb-printers.md))
-  it also reports `NOHELIX`: the app labels HelixScreen *not recommended* and
+  it also reports `NOHELIX`: the app labels HelixScreen *not advised* and
   asks again with a stronger warning before installing it.
 
 ### The install
@@ -168,7 +168,7 @@ The payload steps:
 | `15-install-moonraker.sh` | Yes | | Current Moonraker in `/usr/prog/moonraker/moonraker` with a virtualenv on the hard-float Python |
 | `17-install-timelapse.sh` | Yes | | moonraker-timelapse: the Moonraker component and Klipper macros, linked from a clone Moonraker's update manager keeps current |
 | `20-install-web.sh` | Yes | | The latest Mainsail and Fluidd, with nginx serving the chosen one on port 80 |
-| `30-install-grumpyscreen.sh`, `31-install-helixscreen.sh` | Yes | Yes | The chosen touchscreen UI |
+| `30-install-grumpyscreen.sh`, `31-install-helixscreen.sh`, `32-install-happyscreen.sh` | Yes | Yes | The chosen touchscreen UI |
 | `85-enable-root.sh`, `86-enable-sftp.sh` | Yes | Yes | The root login and SFTP |
 | `88-detect-dryer.sh` | Yes | | Turns on `printer.dryer.cfg` only when a VDS dryer answers on `/dev/ttyS3` |
 | `90-activate-loopscript.sh` | Yes | Yes | Last: switches to OpenCreator's `firmwareExe`, the early boot hook and the OpenCreator boot logo. Earlier failures leave the stock ones. |
@@ -248,7 +248,7 @@ The commit it watches is what Moonraker's update manager pulls when you update
    next to the live folder, the new files laid over the copy, files an older
    version installed and the new one dropped are removed unless you changed
    them, and the copy is swapped in. It also updates the nginx snippets,
-   GrumpyScreen's translations, the early boot hook and
+   GrumpyScreen's and HappyScreen's translations, the early boot hook and
    `/usr/prog/PROGRAM/software/firmwareExe` (only while that is OpenCreator's
    launcher, so a rollback to stock stays).
 3. **Brings Kalico to the newest commit of its branch**, so a config that

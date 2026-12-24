@@ -64,7 +64,7 @@ flowchart TD
   N -->|yes| E{Where should<br/>Klipper run?}
   E -->|On printer SoC| F[Choose Fluidd or Mainsail]
   E -->|Tunneled| T[Read the tunneled-mode warning]
-  F --> G[Touchscreen: GrumpyScreen,<br/>HelixScreen or No]
+  F --> G[Touchscreen: HappyScreen,<br/>GrumpyScreen, HelixScreen or No]
   T --> G
   G --> H[Ready to install:<br/>summary]
   H --> I[Back up, then install]

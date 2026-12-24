@@ -22,7 +22,7 @@ Join our [Discord](https://discord.gg/RsdkqDtfww) for support and to report prob
 | --- | --- | --- | --- |
 | Runs the printer | FlashForge's firmware | Kalico on the printer's own SoC | Kalico on your SBC; the printer only forwards its boards |
 | Web UI | Depends on the guides you follow | Fluidd or Mainsail | Fluidd on the SBC (the SBC installer sets it up) |
-| Touchscreen | Stock | GrumpyScreen, HelixScreen or none | GrumpyScreen, HelixScreen or none, pointed at the SBC |
+| Touchscreen | Stock | HappyScreen, GrumpyScreen, HelixScreen or none | HappyScreen, GrumpyScreen, HelixScreen or none, pointed at the SBC |
 | Install | Per guide | [OpenCreator Installer](installer/index.md) | Installer, then the SBC installer from [OpenCreator for SBC](../cfw/rpi-klipper/index.md) |
 | Extra hardware | None | None | An SBC with USB gadget mode, such as a Pi Zero 2 W or a Pi 4/5 on its USB-C port |
 

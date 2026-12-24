@@ -74,9 +74,9 @@ When `driver.sh` starts OpenCreator, it also starts `bootlogo.sh`. Stock has alr
 | 1 | Preparing the system | `/etc` is mounted |
 | 2 | Starting OpenCreator | `firmwareExe` took the boot lock |
 | 3 | Starting services | `startup.sh` is launching the startup scripts |
-| 4 | Starting the touchscreen | `40-grumpyscreen.sh` or `41-helixscreen.sh` was launched |
+| 4 | Starting the touchscreen | `40-grumpyscreen.sh`, `41-helixscreen.sh` or `42-happyscreen.sh` was launched |
 
-It stops when GrumpyScreen, HelixScreen or the boot video runs, when tunneled mode takes the boot, or after 3 minutes. A boot that `app_startup.sh` takes over shows no progress. If the screen stays on one stage, that's roughly where the boot stopped: check the [logs](#logs). On a custom kernel the script also turns off the boot messages it would otherwise print over the frames.
+It stops when HappyScreen, GrumpyScreen, HelixScreen or the boot video runs, when tunneled mode takes the boot, or after 3 minutes. A boot that `app_startup.sh` takes over shows no progress. If the screen stays on one stage, that's roughly where the boot stopped: check the [logs](#logs). On a custom kernel the script also turns off the boot messages it would otherwise print over the frames.
 
 The frames are made with `tools/gen-bootlogo.py` in opencreator-fs.
 

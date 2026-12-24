@@ -69,6 +69,24 @@ still lists its own changes on
   leveling choice (kept across Refresh), and recovers a missing first-layer
   height from Orca's trailing metadata.
 
+## HappyScreen
+
+[HappyScreen](https://github.com/FlashForge-C5-Modding-Group/HappyScreen) is a new
+touchscreen, and the installer's recommended one. GrumpyScreen and HelixScreen
+are still there, and your current screen stays until you change it.
+
+- **Get it** with `oc-switchscreen happy` over SSH, or in the installer; see
+  [Touchscreen](cfw/touchscreen.md#happyscreen).
+- **Arrange the home screen**: hold a widget to move, remove or add widgets and
+  pages.
+- **Filament page** with every head and ACE lane, its spool, material and colour.
+- **Printing progress** in the sidebar, the finish time, and a summary at the end.
+- **Exclude objects** by tapping them on a picture of the bed.
+- **Dark and light mode**, your own accent colour, and animated backgrounds that
+  follow the season and pause while printing.
+- **11 languages**, with Japanese, Polish and Russian new.
+- Everything below for GrumpyScreen is in HappyScreen too.
+
 ## GrumpyScreen
 
 - **Setting filament is step by step**: tap a spool, then **Set filament**, and
@@ -136,7 +154,7 @@ still lists its own changes on
   no longer stalls Klipper.
 - With ustreamer (experimental), the camera drops to 1 fps while nobody is
   watching. mjpg_streamer, the default, always streams at full rate.
-- **256 MB printers**: GrumpyScreen is recommended; HelixScreen needs `--force`
+- **256 MB printers**: HappyScreen or GrumpyScreen is recommended; HelixScreen needs `--force`
   or the installer's warning when Klipper runs on the printer, is unrestricted
   on tunneled printers, and plugins that need 512 MB are refused. See
   [256 MB printers](getting-started/installation-and-safety/256mb-printers.md).

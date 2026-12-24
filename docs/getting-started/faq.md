@@ -57,15 +57,15 @@ a copy in the backup. See [Moving from Legacy to CFW](../legacy/index.md#moving-
 ### Which web interface and touchscreen can I use?
 
 Fluidd and Mainsail are both installed in SoC mode; your installer choice
-controls which one the printer serves. For the screen, choose GrumpyScreen,
-HelixScreen or none. HelixScreen isn't the recommended option, full support for
+controls which one the printer serves. For the screen, choose HappyScreen
+(recommended), GrumpyScreen, HelixScreen or none. HelixScreen isn't the recommended option, full support for
 it may not be possible, and it can contribute to
 `Timer too close` stops. See [Touchscreen choice](installer/what-gets-installed.md#touchscreen-choice).
 
 ### Can I change the touchscreen later?
 
-Yes. Use **Update Configs** in the installer, or `oc-switchscreen grumpy` /
-`oc-switchscreen helix` over SSH. Switching by command needs no reboot but is
+Yes. Use **Update Configs** in the installer, or `oc-switchscreen happy`,
+`grumpy` or `helix` over SSH. `happy` downloads HappyScreen if you don't have it. Switching by command needs no reboot but is
 refused during a running or paused print. See
 [The wrong touchscreen starts](installation-and-safety/troubleshooting.md#the-wrong-touchscreen-starts).
 
