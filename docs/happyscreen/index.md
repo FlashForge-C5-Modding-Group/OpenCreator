@@ -7,7 +7,9 @@ description: "What HappyScreen is, what it can do, and how to get it on a Creato
 
 [HappyScreen](https://github.com/FlashForge-C5-Modding-Group/HappyScreen) is a touchscreen interface for Klipper printers. It draws
 straight to the printer's own display and talks to Moonraker, so it needs no
-desktop, no browser and no phone. On the Creator 5 it uses about 7 MB of memory.
+desktop, no browser and no phone. On the Creator 5 it takes
+about 2 MB of memory for itself. Tools may show about 7 MB, but the rest is the program
+file, which Linux can drop from memory when something else needs the space.
 
 It is the recommended touchscreen for OpenCreator, and it also runs on other
 Klipper printers.
