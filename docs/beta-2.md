@@ -124,6 +124,10 @@ are still there, and your current screen stays until you change it.
 
 ## Toolchanging, heaters and motion
 
+- **Gentle toolchange** (off by default) makes tool changes softer: about 4
+  seconds instead of 3, with a third of the acceleration and slower moves into
+  and out of the docks. Turn it on with `C5_MISC_GENTLE_TOOLCHANGE_ON` in Fluidd
+  or Mainsail, even during a print; see [Switches](cfw/toggle-features/index.md).
 - Toolchanges keep the short 0.1 s start lead after each stop-and-check.
 - **MPC**: the heater blocks are opt-in again in `printer.mpc.cfg`, an
   uncalibrated MPC heater refuses to heat, and `M109 T<n>` with a slicer

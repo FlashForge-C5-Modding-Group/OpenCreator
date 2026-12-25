@@ -60,7 +60,7 @@ are options in `printer.creator5.cfg` under `[creator5_toolchanger]`:
 | `lower_bed_on_end_default` | False |
 | `dock_on_cancel_default` | True |
 | `chamber_wait_default` | False |
-| `park_carriage_on_end_default`, `purge_wipe_default`, `runout_delay_default` | False (commented out, shown for reference) |
+| `park_carriage_on_end_default`, `purge_wipe_default`, `runout_delay_default`, `gentle_toolchange_default` | False (commented out, shown for reference) |
 
 `purge_line_all_tools_default`, `quiet_mode_default` and `door_notify_default`
 aren't in the shipped file; they default to False. The Pro chamber fan switch
