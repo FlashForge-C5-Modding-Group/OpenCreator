@@ -504,3 +504,38 @@
   .md-header, .md-tabs, .md-sidebar, .md-footer, .md-content__button { display: none !important; }
   .md-content { max-width: none; }
 }
+
+/* javascripts/snow.js: behind text, photos and cards */
+.snow,
+.snow-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  pointer-events: none;
+}
+
+/* the flakes that land show through the footer */
+.md-footer:has(.snow-bank) {
+  background-color: transparent;
+}
+.md-footer-meta:has(.snow-bank) {
+  background-color: rgb(127 135 150 / 16%);
+}
+
+.snow-bank {
+  display: block;
+  width: 100%;
+  height: 64px;
+  margin-top: -8px;
+  pointer-events: none;
+}
+
+@media print {
+  .snow,
+  .snow-bar,
+  .snow-bank {
+    display: none;
+  }
+}

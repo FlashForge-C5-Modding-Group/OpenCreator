@@ -66,6 +66,9 @@ copyright: OpenCreator is a community project, not affiliated with FlashForge.
 extra_css:
   - stylesheets/extra.css
 
+extra_javascript:
+  - javascripts/snow.js
+
 markdown_extensions:
   - admonition
   - pymdownx.details
