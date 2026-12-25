@@ -5,8 +5,8 @@ description: What's new in OpenCreator CFW Beta 2, everything since Beta 1, what
 # What's new in Beta 2
 
 Beta 2 is the Christmas release. It covers everything since Beta 1: opencreator-fs releases `0.1.1` to
-`0.1.18` and `0.2.0`, Kalico and the board firmware, and the
-installer from `0.1.0` to **Public Beta 0.2.0**. Each opencreator-fs release
+`0.1.18`, `0.2.0` and `0.2.1`, Kalico and the board firmware, and the
+installer from `0.1.0` to **Public Beta 0.2.1**. Each opencreator-fs release
 still lists its own changes on
 [GitHub](https://github.com/FlashForge-C5-Modding-Group/opencreator-fs/releases).
 
@@ -32,10 +32,13 @@ still lists its own changes on
   see [Supported FlashForge firmware](getting-started/installation-and-safety/index.md#supported-flashforge-firmware).
 - **No more 198 Hz tone from the X/Y motors.** The mainboard's control loop now
   runs above its step events (board firmware `a55a2a146` and later, since 0.1.9).
-- **Going back to stock 2.0.2 works.** The Beta 2 board firmware (`0e7985bd2`),
-  in the normal update, installer 0.2.0 and the tunneled MCU updates, answers
+- **Going back to stock 2.0.2 works.** The Beta 2 board firmware (`0e7985bd2` and later),
+  in the normal update, the installer and the tunneled MCU updates, answers
   stock 2.0.2's `boot_restart`, so a FlashForge 2.0.2
   update can flash the boards again instead of failing until a power cycle.
+- **Steadier nozzle probing.** The toolhead board waits longer before it zeroes its
+  sensor again (500 samples instead of 200, like stock 2.0.2), so a slowly building
+  contact is less likely to be missed (board firmware `f0665968f`, since 0.2.1).
 - On stock kernels, board firmware updates wait for the next power-on instead
   of flashing live, and the eMMC runs at 100 MHz.
 
@@ -195,7 +198,7 @@ are still there, and your current screen stays until you change it.
   now generated from opencreator-fs and kept in step automatically, and
   `oc-tunneled` updates the socat bridge from opencreator-tunnel.
 
-## Installer 0.2.0
+## Installer 0.2.1
 
 - **Tools** on the start pages: System information (also saved to the USB
   drive), Serial number and Printer model, with warnings before changing the
@@ -216,7 +219,7 @@ are still there, and your current screen stays until you change it.
   is down, and always reinstall into a clean tree.
 - Fluidd and Mainsail are offered as equals, the web interface and touchscreen
   pages have a Back button, and the tunneled warning unlocks after 15 seconds.
-- `OpenCreator-Beta-0.2.0.zip` on the
+- `OpenCreator-Beta-0.2.1.zip` on the
   [release](https://github.com/FlashForge-C5-Modding-Group/OpenCreator/releases/latest);
   tunneled printers get the board firmware as `MCU-Update-Creator5-Tunneled.zip`
   or `MCU-Update-Creator5Pro-Tunneled.zip`.
