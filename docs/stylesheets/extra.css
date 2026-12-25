@@ -391,6 +391,11 @@
   border-radius: 0.3rem;
   padding: 0 0.8rem;
 }
+/* The theme makes the row of tabs as wide as the phone; here it has a box, and
+   more tabs than fit scroll inside it */
+.md-content__inner > .tabbed-set .tabbed-labels {
+  max-width: calc(100% + 1.6rem);
+}
 
 /* Home page photo row: three small thumbnails, full size on click. */
 .md-typeset .oc-shots p {
