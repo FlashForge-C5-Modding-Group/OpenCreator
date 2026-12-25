@@ -28,7 +28,7 @@ screen you can arrange, a filament page for every head and ACE lane, printing
 progress in the sidebar, dark and light mode, and 11 languages.
 
 !!! warning "New"
-    HappyScreen 0.1.0 is a test release. It has been tested in a simulator, but
+    HappyScreen is a test release. It has been tested in a simulator, but
     not yet on many printers. You can switch back at any time.
 
 - **To get it on a printer that already runs OpenCreator**, update

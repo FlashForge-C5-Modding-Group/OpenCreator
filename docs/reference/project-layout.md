@@ -67,10 +67,10 @@ Where each file ends up on the printer is on
 ### Releases
 
 Every push to `main` of opencreator-fs gets one GitHub release and tag,
-numbered `0.1.x` in order (`0.1.0`, `0.1.1`, ...), however many commits the
+numbered `0.2.x` in order (`0.2.0`, `0.2.1`, ...; `0.1.x` before Beta 2), however many commits the
 push has. `.github/workflows/release.yml` runs
 `.github/scripts/release-per-push.sh` for this. The release notes list every
-change since `0.1.0`, newest release first, each under its version.
+change since the last `0.1.x`, newest release first, each under its version.
 
 A push gets no release when its newest commit has `-nover` or `--nover` in
 its message as a word of its own (for example `fix typo -nover`). Its commits

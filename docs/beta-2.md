@@ -5,7 +5,7 @@ description: What's new in OpenCreator CFW Beta 2, everything since Beta 1, what
 # What's new in Beta 2
 
 Beta 2 is the Christmas release. It covers everything since Beta 1: opencreator-fs releases `0.1.1` to
-`0.1.18` and the changes after them, Kalico and the board firmware, and the
+`0.1.18` and `0.2.0`, Kalico and the board firmware, and the
 installer from `0.1.0` to **Public Beta 0.2.0**. Each opencreator-fs release
 still lists its own changes on
 [GitHub](https://github.com/FlashForge-C5-Modding-Group/opencreator-fs/releases).
@@ -33,8 +33,8 @@ still lists its own changes on
 - **No more 198 Hz tone from the X/Y motors.** The mainboard's control loop now
   runs above its step events (board firmware `a55a2a146` and later, since 0.1.9).
 - **Going back to stock 2.0.2 works.** The Beta 2 board firmware (`0e7985bd2`),
-  coming on Beta 2 day in the normal update, installer 0.2.0 and the tunneled
-  MCU updates, answers stock 2.0.2's `boot_restart`, so a FlashForge 2.0.2
+  in the normal update, installer 0.2.0 and the tunneled MCU updates, answers
+  stock 2.0.2's `boot_restart`, so a FlashForge 2.0.2
   update can flash the boards again instead of failing until a power cycle.
 - On stock kernels, board firmware updates wait for the next power-on instead
   of flashing live, and the eMMC runs at 100 MHz.
@@ -81,6 +81,13 @@ are still there, and your current screen stays until you change it.
   pages.
 - **Filament page** with every head and ACE lane, its spool, material and colour.
 - **Printing progress** in the sidebar, the finish time, and a summary at the end.
+- **Switches** in Settings turns the printer's options on and off: purge, bed
+  leveling, gentle tool changes, dock on cancel and the rest.
+- **Print again** on the home screen, with a picture of the last print.
+- **Bed map**: tap where the head should go, with the docks marked off.
+- **Turns the light off after a print**, if you want it to; a touch or a new
+  print turns it back on.
+- **Sort and search files**, and see how each one's last print went.
 - **Exclude objects** by tapping them on a picture of the bed.
 - **Dark and light mode**, your own accent colour, and animated backgrounds that
   follow the season and pause while printing.
@@ -179,6 +186,11 @@ are still there, and your current screen stays until you change it.
   now includes Creator 5 AI, eMMC expand, OpenCreator Config Sync, OpenCreator
   Filaman Connector, OpenCreator mDNS, OpenCreator Power Manager, OpenCreator
   WireGuard and OpenCreator WLED. Plugin updates follow rewritten histories.
+- **[Creator 5 AI](https://github.com/FlashForge-C5-Modding-Group/c5-ai) 2.1.0**, the
+  plugin that watches your prints, gives far fewer false alarms: trained on photos
+  from printers that share them, it went from 37% to 4% on printers it had not seen.
+  It can send you a message with the photo through Apprise (Discord, Telegram, ntfy
+  and many more).
 - **Tunneled (SBC) printers** get every config change: the tunnel configs are
   now generated from opencreator-fs and kept in step automatically, and
   `oc-tunneled` updates the socat bridge from opencreator-tunnel.
