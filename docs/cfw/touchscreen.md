@@ -1,4 +1,5 @@
 ---
+full_title: "Creator 5 touchscreen: HappyScreen, GrumpyScreen, HelixScreen"
 description: Choosing HappyScreen, GrumpyScreen, HelixScreen or no touchscreen, and switching screens safely over SSH.
 ---
 

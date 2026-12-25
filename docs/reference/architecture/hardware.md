@@ -1,4 +1,5 @@
 ---
+full_title: "Creator 5 and 5 Pro hardware: SoC, boards and motors"
 description: The Creator 5 and 5 Pro hardware as OpenCreator sees it, the Linux SoC, the four MCU boards and their links, motors, toolheads and temperature limits.
 ---
 

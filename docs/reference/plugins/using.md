@@ -1,3 +1,7 @@
+---
+description: "Installing, updating, turning off and removing OpenCreator plugins on a Creator 5 with oc-plugin."
+---
+
 # Using plugins
 
 Plugins are managed with `oc-plugin` over SSH:

@@ -1,3 +1,7 @@
+---
+description: "The open-source projects OpenCreator is built on, including Klipper, Kalico, AFC and HappyScreen, with their licenses."
+---
+
 # Attributions to OpenSource Projects:
 We've used some open source projects, here's the ones we've used, this isn't fully finished.
 

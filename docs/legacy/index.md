@@ -1,3 +1,8 @@
+---
+full_title: "OpenCreator Legacy: mods for stock Creator 5 firmware"
+description: "OpenCreator Legacy adds mods and root access to the FlashForge Creator 5 while keeping its mostly stock software."
+---
+
 # OpenCreator Legacy
 
 OpenCreator Legacy improves the Creator 5 while retaining its mostly stock

@@ -1,3 +1,8 @@
+---
+full_title: "Install Klipper on the Creator 5 and 5 Pro: requirements and steps"
+description: "What you need to install OpenCreator on a Creator 5 or 5 Pro: supported FlashForge firmware, the USB drive, the steps and the risks."
+---
+
 # Installation and safety
 
 OpenCreator CFW is in public beta ([what's new in Beta 2](../../beta-2.md)). Download the

@@ -1,3 +1,7 @@
+---
+description: "What OpenCreator does on the Creator 5 when a print starts, changes tools, pauses, is cancelled or ends."
+---
+
 # Print workflow
 
 The `C5_PRINT_START` macro prepares only the tools the job uses. These pages

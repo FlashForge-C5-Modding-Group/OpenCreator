@@ -1,4 +1,5 @@
 ---
+full_title: "Creator 5 performance and motion vs stock"
 description: OpenCreator's host performance, handling of short moves, and motor VFA compensation compared with stock firmware.
 ---
 

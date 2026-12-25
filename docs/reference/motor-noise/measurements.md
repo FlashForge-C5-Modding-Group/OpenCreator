@@ -1,3 +1,7 @@
+---
+description: "Vibration measured on a Creator 5 Pro before and after OpenCreator's motor ripple correction."
+---
+
 # Motor-noise measurements
 
 These measurements are from a Creator 5 Pro using its toolhead accelerometer.

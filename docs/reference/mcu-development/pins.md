@@ -1,3 +1,7 @@
+---
+description: "Pins of the Creator 5's boards, and how four toolheads share one extruder motor and driver."
+---
+
 # Pins and shared MCU hardware
 
 ## One motor, four logical tools

@@ -1,3 +1,8 @@
+---
+full_title: "Printable mods for the Creator 5 and 5 Pro"
+description: "Printable parts for the FlashForge Creator 5 and 5 Pro: poop buckets, nozzle wipers and more, made by the OpenCreator community."
+---
+
 # Printable Mods
 
 Printable parts made for the Creator 5 and 5 Pro from the community of the OpenCreator project.

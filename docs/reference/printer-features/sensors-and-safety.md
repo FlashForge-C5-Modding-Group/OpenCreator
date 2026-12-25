@@ -1,3 +1,7 @@
+---
+description: "Clog and runout detection, door sensors and other safety features on a Creator 5 with OpenCreator."
+---
+
 # Sensors and safety
 
 ## Clog detection

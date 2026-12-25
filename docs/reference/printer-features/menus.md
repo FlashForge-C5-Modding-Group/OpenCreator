@@ -1,3 +1,7 @@
+---
+description: "The calibration, load and unload menus OpenCreator adds to Fluidd, Mainsail and the Creator 5's touchscreen."
+---
+
 # Menus in Fluidd and on the touchscreen
 
 These macros open a dialog in Fluidd, Mainsail and on the touchscreen, so a

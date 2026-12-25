@@ -1,3 +1,7 @@
+---
+description: "How a print starts on an OpenCreator Creator 5: choosing tools, heating, homing, bed mesh and purging."
+---
+
 # Print start
 
 ## How a print starts

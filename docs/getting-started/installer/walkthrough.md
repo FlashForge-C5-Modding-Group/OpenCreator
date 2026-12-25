@@ -1,3 +1,8 @@
+---
+full_title: "Install custom firmware on the Creator 5, step by step"
+description: "Every page of the OpenCreator Installer in order, as you see it on the Creator 5's touchscreen, from the first install to updates."
+---
+
 # Installing step by step
 
 This page goes through every page of the [OpenCreator Installer](index.md) in

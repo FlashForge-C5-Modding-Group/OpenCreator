@@ -1,4 +1,5 @@
 ---
+full_title: "ACE Pro spool tags and firmware"
 description: Reading NFC spool tags and flashing ACE 2 Pro firmware from the printer.
 ---
 

@@ -1,3 +1,8 @@
+---
+full_title: "Installer tools: logs, serial number, printer model"
+description: "The installer's tools for the Creator 5: system information, saving logs to USB, serial number, printer model and storage clean-up."
+---
+
 # Tools
 
 The installer's start pages (first install, update, already installed and

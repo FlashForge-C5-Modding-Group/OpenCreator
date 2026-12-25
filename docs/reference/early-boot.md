@@ -1,3 +1,7 @@
+---
+description: "How OpenCreator still starts after a FlashForge update, and how a USB recovery stick repairs a Creator 5 that doesn't boot properly."
+---
+
 # Early boot and recovery stick
 
 FlashForge updates overwrite `/usr/prog/app_startup.sh` and `firmwareExe`, the two files that normally start OpenCreator. So OpenCreator also boots from a file their updates don't overwrite: `/usr/prog/module/driver.sh`. Stock's rootfs runs it at every boot, long before `app_startup.sh`. The same file runs a recovery script from a USB stick, so a printer whose startup is broken can still be fixed without opening it up.

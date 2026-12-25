@@ -1,3 +1,7 @@
+---
+description: "Which files and partitions OpenCreator uses on the Creator 5, the one FlashForge file it replaces, and what is backed up."
+---
+
 # What changes on the printer
 
 Almost everything goes on the writable `/usr/prog` and `/usr/data` partitions,

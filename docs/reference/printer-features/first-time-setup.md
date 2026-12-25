@@ -1,3 +1,7 @@
+---
+description: "What to set up and calibrate after installing OpenCreator on a Creator 5, and what carries over from the stock firmware."
+---
+
 # First-time setup
 
 The first time you open Fluidd (or Mainsail, or look at the touchscreen) after

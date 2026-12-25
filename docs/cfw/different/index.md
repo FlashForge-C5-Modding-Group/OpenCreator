@@ -1,4 +1,5 @@
 ---
+full_title: "Creator 5 custom firmware vs stock firmware"
 description: The firmware, toolchanging, host and software differences between OpenCreator and stock Creator 5 firmware.
 ---
 

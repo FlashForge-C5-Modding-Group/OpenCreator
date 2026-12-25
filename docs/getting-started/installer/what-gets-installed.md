@@ -1,3 +1,7 @@
+---
+description: "The software the OpenCreator Installer puts on a Creator 5: Kalico, Moonraker, Fluidd or Mainsail, Entware and a touchscreen."
+---
+
 # What gets installed
 
 The [installer](index.md) installs only the components needed by the mode you

@@ -1,4 +1,5 @@
 ---
+full_title: "Creator 5 with 256 MB RAM or a 64 GB eMMC"
 description: Some Creator 5 units have 256 MB of RAM instead of 512 MB, and some a 64 GB eMMC instead of 8 GB. What OpenCreator does differently on them, and how to keep them from running out of memory.
 ---
 

@@ -1,3 +1,7 @@
+---
+description: "DOOM, Sonic Mania and other community game ports that run on the FlashForge Creator 5's own touchscreen with OpenCreator."
+---
+
 # Games on the Creator 5
 
 The Creator 5 runs on an **Ingenic X2600**, a low-power embedded chip that's very

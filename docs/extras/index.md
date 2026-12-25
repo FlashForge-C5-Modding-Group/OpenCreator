@@ -1,4 +1,5 @@
 ---
+full_title: "Creator 5 mods and extras"
 description: Community printable parts and game ports for the FlashForge Creator 5 and Creator 5 Pro.
 ---
 

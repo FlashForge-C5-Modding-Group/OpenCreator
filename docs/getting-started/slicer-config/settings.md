@@ -1,3 +1,8 @@
+---
+full_title: "OrcaSlicer settings for the Creator 5"
+description: "Recommended OrcaSlicer and Flash Studio settings for the Creator 5 with OpenCreator: print profile, Moonraker connection and 3MF uploads."
+---
+
 # Slicer settings
 
 These settings are for OrcaSlicer or Flash Studio with an OpenCreator printer.

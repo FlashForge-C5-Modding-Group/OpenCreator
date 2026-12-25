@@ -1,3 +1,7 @@
+---
+description: "Restoring a backup, rolling the Creator 5 back to stock and freeing storage with the OpenCreator Installer."
+---
+
 # Restore, rollback and clean-up
 
 The [OpenCreator Installer](index.md) is also the recovery tool for an install.

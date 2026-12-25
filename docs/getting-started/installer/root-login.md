@@ -1,3 +1,8 @@
+---
+full_title: "Creator 5 root access and SSH"
+description: "How to get root access and SSH or SFTP into a FlashForge Creator 5 or 5 Pro with OpenCreator, and change the password."
+---
+
 # Root login and SSH
 
 The installer adds a root login named `opencreator`, so you can SSH and SFTP

@@ -1,3 +1,7 @@
+---
+description: "How Prusa's phase stepping inspired OpenCreator's quieter X and Y motors on the Creator 5."
+---
+
 # Phase stepping background
 
 ## Inspiration: Prusa's phase stepping

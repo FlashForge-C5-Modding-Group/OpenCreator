@@ -1,4 +1,5 @@
 ---
+full_title: "Set up a Raspberry Pi for the Creator 5"
 description: Installing Klipper, Moonraker, Fluidd and the USB gadget tunnel on an SBC, then updating them.
 ---
 

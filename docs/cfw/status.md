@@ -1,4 +1,5 @@
 ---
+full_title: "Creator 5 custom firmware feature status"
 description: Current support goals and implementation status for OpenCreator's full custom firmware path.
 ---
 

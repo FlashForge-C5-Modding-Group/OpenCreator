@@ -1,3 +1,7 @@
+---
+description: "The filament dryer and other smaller features OpenCreator supports on the FlashForge Creator 5."
+---
+
 # Other features
 
 ## Filament dryer (VDS)

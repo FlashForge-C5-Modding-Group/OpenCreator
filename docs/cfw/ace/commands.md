@@ -1,4 +1,5 @@
 ---
+full_title: "ACE Pro commands for the Creator 5"
 description: ACE-specific AFC commands for status, calibration, feeding, materials, sensors and troubleshooting.
 ---
 

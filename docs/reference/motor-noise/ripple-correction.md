@@ -1,3 +1,7 @@
+---
+description: "What makes the Creator 5's stepper motors vibrate, and how OpenCreator corrects the ripple."
+---
+
 # Ripple correction
 
 A stepper motor doesn't turn perfectly evenly. Its detent torque and the

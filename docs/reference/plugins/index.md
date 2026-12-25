@@ -1,3 +1,8 @@
+---
+full_title: "Creator 5 plugins"
+description: "Plugins add Klipper modules, macros and Moonraker components to OpenCreator without changing its own files."
+---
+
 # Plugins
 
 OpenCreator CFW can install plugins: add-ons that bring their own Klipper modules, macros and Moonraker

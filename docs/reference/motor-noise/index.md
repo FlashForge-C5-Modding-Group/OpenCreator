@@ -1,4 +1,5 @@
 ---
+full_title: "Quieter motors on the Creator 5"
 description: How OpenCreator makes the Creator 5's X and Y motors quieter, step interpolation and ripple correction, with measurements.
 ---
 

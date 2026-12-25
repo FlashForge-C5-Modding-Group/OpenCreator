@@ -1,3 +1,8 @@
+---
+full_title: "Wired Ethernet on the Creator 5"
+description: "How to connect a FlashForge Creator 5 or 5 Pro by Ethernet with a USB network adapter, and which adapters work."
+---
+
 # Wired Ethernet
 
 The Creator 5 only has Wi-Fi, and FlashForge's firmware has no drivers for USB network

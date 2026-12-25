@@ -1,3 +1,8 @@
+---
+full_title: "Print without a prime tower on the Creator 5"
+description: "Multicolour printing on the Creator 5 without a prime tower: purge into a bucket after each tool change with notower."
+---
+
 # Notower (no prime tower)
 
 !!! warning

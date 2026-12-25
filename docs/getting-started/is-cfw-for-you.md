@@ -1,3 +1,8 @@
+---
+full_title: "Should you install custom firmware on the Creator 5 Pro?"
+description: "Who should install custom firmware on a Creator 5 or 5 Pro, what you gain over FlashForge's software, and who should wait."
+---
+
 # Is OpenCreator CFW for you?
 
 OpenCreator CFW replaces FlashForge's software on the Creator 5 and Creator 5 Pro with Kalico, Moonraker

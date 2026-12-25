@@ -1,4 +1,5 @@
 ---
+full_title: "ACE Pro configuration: unit, lanes and hubs"
 description: Every option of OpenCreator's ACE Pro and ACE 2 Pro unit, and the lane, hub and head sections that set the filament path.
 ---
 

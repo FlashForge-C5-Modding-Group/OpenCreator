@@ -1,3 +1,8 @@
+---
+full_title: "Creator 5 Pro custom firmware features"
+description: "Every OpenCreator feature for the Creator 5 and 5 Pro, how it is implemented, and whether it is finished, in testing or not working yet."
+---
+
 # OpenCreator CFW Full Feature Set
 
 <span class="oc-status ok">Finished</span> works on a printer &nbsp;

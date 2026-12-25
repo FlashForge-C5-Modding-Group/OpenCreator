@@ -1,3 +1,8 @@
+---
+full_title: "Creator 5 camera and timelapse"
+description: "Setting up the Creator 5's camera stream and timelapse with OpenCreator, including the lighter ustreamer option."
+---
+
 # Camera and timelapse
 
 ## Camera streamer (experimental option)

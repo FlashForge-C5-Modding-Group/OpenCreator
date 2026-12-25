@@ -1,3 +1,8 @@
+---
+full_title: "Creator 5 custom firmware FAQ"
+description: "Short answers about OpenCreator on the FlashForge Creator 5 and 5 Pro: supported firmware, installing, going back to stock, slicers and touchscreens."
+---
+
 # Frequently asked questions
 
 Short answers to questions covered elsewhere in the documentation. Follow the

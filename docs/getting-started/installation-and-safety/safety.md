@@ -1,3 +1,7 @@
+---
+description: "Precautions before installing, updating or rolling back custom firmware on a FlashForge Creator 5 or 5 Pro."
+---
+
 # Installation safety
 
 Read this page before installing, updating or rolling back. The installer's

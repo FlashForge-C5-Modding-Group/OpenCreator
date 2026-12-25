@@ -1,3 +1,8 @@
+---
+full_title: "Creator 5 printer features"
+description: "The Creator 5's tools, calibration, camera, sensors and network with OpenCreator, and the macros that control them."
+---
+
 # Printer features
 
 OpenCreator keeps the Creator 5's four-tool hardware, calibration fixtures,

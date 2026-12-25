@@ -1,3 +1,7 @@
+---
+description: "Slicer problems on an OpenCreator Creator 5: missing temperatures, wrong tools, failed uploads and how to fix them."
+---
+
 # Slicer troubleshooting
 
 Check the sliced file and profile against the

@@ -1,3 +1,7 @@
+---
+description: "What to do when the OpenCreator installer stops with an error or the Creator 5 doesn't start properly afterwards."
+---
+
 # Installation troubleshooting
 
 Start with the message shown by the installer or printer. The complete warning

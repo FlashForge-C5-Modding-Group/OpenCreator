@@ -1,3 +1,7 @@
+---
+description: "The ways to flash Kalico firmware onto the Creator 5's mainboard, eBoard, heaterboard and levelboard."
+---
+
 # Flashing MCU firmware
 
 Build and validate the images first as described in

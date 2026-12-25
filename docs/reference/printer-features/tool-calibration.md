@@ -1,3 +1,8 @@
+---
+full_title: "Creator 5 tool offsets and dock calibration"
+description: "Calibrating the nozzle offsets and dock positions of the Creator 5's four toolheads with OpenCreator."
+---
+
 # Tool offsets and docks
 
 Nozzle offset calibration and dock position calibration solve different

@@ -1,3 +1,7 @@
+---
+description: "Every warning and error the OpenCreator Installer can show on the Creator 5, what it means and how to fix it."
+---
+
 # Installer messages
 
 Warnings appear after the initial printer check. Errors stop the current

@@ -1,4 +1,5 @@
 ---
+full_title: "Turn OpenCreator features on and off"
 description: Using OpenCreator's persistent virtual switches from Fluidd, Mainsail, macros or the console.
 ---
 

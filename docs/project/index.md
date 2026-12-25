@@ -1,3 +1,7 @@
+---
+description: "How the OpenCreator project is organised, where it is heading, and how to contribute."
+---
+
 # Project
 
 OpenCreator is developed across repositories for the printer filesystem and

@@ -1,3 +1,7 @@
+---
+description: "What each OpenCreator repository holds, and how a change gets from GitHub to a Creator 5."
+---
+
 # Project layout
 
 OpenCreator spans several repositories. This page says what each one holds,

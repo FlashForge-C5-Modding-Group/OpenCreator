@@ -1,4 +1,5 @@
 ---
+full_title: "What's new in Beta 2: Creator 5 custom firmware"
 description: What's new in OpenCreator CFW Beta 2, everything since Beta 1, what to do after updating, and who contributed.
 ---
 

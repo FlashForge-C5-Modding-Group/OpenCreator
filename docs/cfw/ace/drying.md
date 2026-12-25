@@ -1,4 +1,5 @@
 ---
+full_title: "Drying filament with the ACE Pro"
 description: Using the ACE dryer, rotating spools, and reading ACE temperature and humidity in the web UI.
 ---
 

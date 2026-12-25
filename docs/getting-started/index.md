@@ -1,3 +1,8 @@
+---
+full_title: "Install custom firmware on the Creator 5 and 5 Pro"
+description: "How to install custom firmware on a FlashForge Creator 5 or 5 Pro: choose between OpenCreator CFW and Legacy, download it and follow the steps."
+---
+
 # Getting started
 
 OpenCreator has two paths. [Legacy](../legacy/index.md) keeps the mostly

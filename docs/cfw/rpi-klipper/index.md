@@ -1,4 +1,5 @@
 ---
+full_title: "Run the Creator 5 from a Raspberry Pi with Klipper"
 description: What OpenCreator's SBC tunnel mode is, which computers it supports, and its hardware requirements and caveats.
 ---
 

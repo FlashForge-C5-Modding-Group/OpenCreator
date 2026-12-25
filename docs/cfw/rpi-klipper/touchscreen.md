@@ -1,4 +1,5 @@
 ---
+full_title: "Touchscreen and plugins with a Raspberry Pi"
 description: Connecting HappyScreen, GrumpyScreen or HelixScreen to an SBC tunnel, switching touchscreen apps, and tunneled plugin behavior.
 ---
 

@@ -1,11 +1,24 @@
 {% extends "base.html" %}
 
+{#- full_title in a page's front matter is its name in the browser tab and link previews;
+    the menu and the page itself keep theirs. -#}
+{% block htmltitle %}
+  {%- set name = page.title if page and page.title is defined and page.title else "" -%}
+  {%- if page and page.meta is defined and page.meta and page.meta.full_title is defined and page.meta.full_title -%}
+    {%- set name = page.meta.full_title -%}
+  {%- endif %}
+  <title>{% if name %}{{ name }} - {% endif %}{{ config.site_name }}</title>
+{% endblock %}
+
 {% block extrahead %}
   {#- Link previews (Discord, Reddit, X, ...). Needs site_url in mkdocs.yml for the absolute URLs. -#}
   {#- Zensical errors on missing values, so test each one before reading it. -#}
   {%- set homepage = not page or (page.is_homepage is defined and page.is_homepage)
         or (page.url is defined and page.url in ["", "/", "./", "index.html"]) -%}
   {%- set title = config.site_name if homepage or not page.title else page.title ~ " - " ~ config.site_name -%}
+  {%- if page and page.meta is defined and page.meta and page.meta.full_title is defined and page.meta.full_title -%}
+    {%- set title = page.meta.full_title ~ " - " ~ config.site_name -%}
+  {%- endif -%}
   {%- set description = config.site_description -%}
   {%- if page and page.meta is defined and page.meta and page.meta.description is defined and page.meta.description -%}
     {%- set description = page.meta.description -%}
@@ -27,5 +40,32 @@
   <meta name="twitter:description" content="{{ description }}">
   <meta name="twitter:image" content="{{ image }}">
   <meta name="theme-color" content="#1a2130">
+  {%- if homepage %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "OpenCreator",
+        "alternateName": ["OpenCreator CFW", "OpenCreator Creator 5 Pro custom firmware"],
+        "url": "{{ config.site_url }}"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "OpenCreator",
+        "description": "{{ config.site_description }}",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "FlashForge Creator 5, FlashForge Creator 5 Pro",
+        "url": "{{ config.site_url }}",
+        "image": "{{ image }}",
+        "downloadUrl": "https://github.com/FlashForge-C5-Modding-Group/OpenCreator/releases/latest",
+        "isAccessibleForFree": true,
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+      }
+    ]
+  }
+  </script>
+  {%- endif %}
 {% endblock %}
 

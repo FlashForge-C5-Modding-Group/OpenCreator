@@ -1,3 +1,8 @@
+---
+full_title: "Creator 5 firmware installer"
+description: "The OpenCreator Installer runs on the Creator 5's touchscreen from a USB drive. It backs up the printer, installs the firmware and can undo it."
+---
+
 # OpenCreator Installer
 
 The OpenCreator Installer is a touchscreen app that runs on the Creator 5's own

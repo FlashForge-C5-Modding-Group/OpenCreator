@@ -1,7 +1,8 @@
 version: 2
 
 # Read the Docs has no built-in Zensical builder: build with it and copy the
-# site to where Read the Docs serves from.
+# site to where Read the Docs serves from. Pull requests get the whole site as a
+# preview; the rest only sends visitors to https://opencreatorcfw.github.io/.
 build:
   os: ubuntu-24.04
   tools:
@@ -13,5 +14,6 @@ build:
       html:
         - python -m zensical build --strict
     post_build:
+      - test "$READTHEDOCS_VERSION_TYPE" = external || python .github/scripts/redirect-pages.py site
       - mkdir -p "$READTHEDOCS_OUTPUT/html"
       - cp -r site/. "$READTHEDOCS_OUTPUT/html/"

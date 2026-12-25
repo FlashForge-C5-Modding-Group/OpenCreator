@@ -1,4 +1,5 @@
 ---
+full_title: "ACE Pro multiplexing on the Creator 5"
 description: Feeding several ACE slots into one Creator 5 toolhead and swapping filament on a tool change.
 ---
 

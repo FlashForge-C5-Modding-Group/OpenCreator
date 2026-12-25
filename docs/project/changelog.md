@@ -1,3 +1,7 @@
+---
+description: "Every OpenCreator release for the FlashForge Creator 5 and 5 Pro, with the changes in each."
+---
+
 # Release history
 
 OpenCreator's `opencreator-fs` repository creates numbered `0.1.x` releases

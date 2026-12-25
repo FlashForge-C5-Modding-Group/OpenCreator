@@ -1,3 +1,7 @@
+---
+description: "What Flow Calibration really does on the stock FlashForge Creator 5: a pressure advance test using the extruder motor's load."
+---
+
 # Flow calibration in the Creator 5 factory firmware
 
 The touchscreen calls this **Flow Calibration**, but the routine is intended

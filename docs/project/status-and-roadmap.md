@@ -1,3 +1,7 @@
+---
+description: "What works, what is still being tested and what is planned for OpenCreator on the Creator 5 and 5 Pro."
+---
+
 # Status and roadmap
 
 OpenCreator CFW is in public beta: see [what's new in Beta 2](../beta-2.md). The

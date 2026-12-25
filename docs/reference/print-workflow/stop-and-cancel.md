@@ -1,3 +1,7 @@
+---
+description: "What an OpenCreator Creator 5 does when a print ends, is cancelled or is paused, step by step."
+---
+
 # Stop, cancel and pause
 
 ## Ending, cancelling and pausing

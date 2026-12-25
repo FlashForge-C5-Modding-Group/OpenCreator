@@ -1,3 +1,8 @@
+---
+full_title: "Creator 5 troubleshooting"
+description: "Find the fix for a problem on a FlashForge Creator 5 or 5 Pro with OpenCreator by its symptom or exact error message."
+---
+
 # Troubleshooting
 
 Use the symptom or exact message to find the relevant guide. Installer problems

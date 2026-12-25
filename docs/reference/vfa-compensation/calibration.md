@@ -1,3 +1,7 @@
+---
+description: "How to run VFA calibration on a Creator 5 with OpenCreator to reduce vertical fine artifacts, and what each step does."
+---
+
 # OpenCreator VFA calibration
 
 Run **VFA** from the touchscreen or Fluidd's *Calibrations* group, or send

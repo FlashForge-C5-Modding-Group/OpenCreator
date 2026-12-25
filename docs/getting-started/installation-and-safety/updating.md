@@ -1,3 +1,8 @@
+---
+full_title: "Update Creator 5 custom firmware"
+description: "The two ways to update OpenCreator on a Creator 5 or 5 Pro: from Fluidd or Mainsail, or with a new installer from USB."
+---
+
 # Updating OpenCreator
 
 There are two ways to update. Smaller updates come through Fluidd or Mainsail;

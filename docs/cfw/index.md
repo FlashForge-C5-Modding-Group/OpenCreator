@@ -1,4 +1,5 @@
 ---
+full_title: "Klipper custom firmware for the Creator 5 and 5 Pro"
 description: The OpenCreator CFW software stack, its major components, and how updates keep firmware and configuration together.
 ---
 

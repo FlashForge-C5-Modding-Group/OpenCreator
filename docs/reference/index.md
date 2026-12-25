@@ -1,3 +1,7 @@
+---
+description: "How OpenCreator works on the Creator 5 and 5 Pro: architecture, printer features, calibration, plugins and MCU firmware."
+---
+
 # Technical reference
 
 This section explains how OpenCreator works on the Creator 5 and Creator 5

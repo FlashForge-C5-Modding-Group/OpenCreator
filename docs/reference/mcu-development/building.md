@@ -1,3 +1,7 @@
+---
+description: "Building, validating and packaging Kalico firmware for the four boards of the FlashForge Creator 5."
+---
+
 # Building and testing MCU firmware
 
 Start with [MCU development](index.md) for the board names, source paths and

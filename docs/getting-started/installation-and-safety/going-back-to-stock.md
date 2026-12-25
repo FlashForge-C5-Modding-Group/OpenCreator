@@ -1,3 +1,8 @@
+---
+full_title: "Creator 5: go back to stock firmware"
+description: "How to put a FlashForge Creator 5 or 5 Pro back on stock firmware from OpenCreator, with a quick or a full rollback."
+---
+
 # Going back to stock
 
 Launch the [OpenCreator Installer](../installer/index.md) from the USB drive

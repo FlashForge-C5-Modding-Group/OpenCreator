@@ -1,4 +1,5 @@
 ---
+full_title: "VFA calibration on the Creator 5"
 description: How VFA (vertical fine artifact) calibration works on the stock Creator 5 firmware and on OpenCreator.
 ---
 

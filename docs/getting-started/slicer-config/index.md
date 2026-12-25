@@ -1,3 +1,8 @@
+---
+full_title: "OrcaSlicer setup for the Creator 5"
+description: "Setting up OrcaSlicer or Flash Studio for a FlashForge Creator 5 or 5 Pro running OpenCreator."
+---
+
 # Slicer Configuration for Orca / Flash Studio
 
 OpenCreator uses OrcaSlicer's settings and embedded config to work out how a

@@ -7,7 +7,8 @@ If you're looking for the website and or more information about OpenCreator than
 
 OpenCreator (the repository) is the documentation home for the Creator 5 full custom firmware
 project. The website source is in [`docs/`](docs/index.md) and is built with
-[Zensical](https://zensical.org/) on Read the Docs and https://opencreatorcfw.github.io/
+[Zensical](https://zensical.org/) for https://opencreatorcfw.github.io/. Read the Docs only
+builds previews of pull requests and sends everyone else to the website.
 
 ## Preview locally
 

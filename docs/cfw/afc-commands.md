@@ -1,4 +1,5 @@
 ---
+full_title: "AFC commands for the Creator 5"
 description: AFC commands to clear or set a tool's loaded status, load, unload and eject filament, clear errors and fix tool mapping.
 ---
 

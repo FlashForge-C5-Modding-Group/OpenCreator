@@ -1,4 +1,5 @@
 ---
+full_title: "Creator 5 SSH commands and support"
 description: OpenCreator's printer-side SSH commands, support bundle contents, and common toolchanger and configuration messages.
 ---
 

@@ -1,4 +1,5 @@
 ---
+full_title: "Creator 5 Klipper config files"
 description: Where OpenCreator's Klipper configuration lives and what each shipped and generated file contains.
 ---
 

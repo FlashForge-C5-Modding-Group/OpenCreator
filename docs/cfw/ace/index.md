@@ -1,4 +1,5 @@
 ---
+full_title: "ACE Pro and ACE 2 Pro on the Creator 5"
 description: How to set up and control an Anycubic ACE Pro or ACE 2 Pro on an OpenCreator Creator 5.
 ---
 

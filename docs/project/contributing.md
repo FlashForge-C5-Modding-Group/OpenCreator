@@ -1,3 +1,7 @@
+---
+description: "How to contribute to OpenCreator: documentation, the printer configuration and scripts, and the installer."
+---
+
 # Contributing
 
 OpenCreator is spread over several repositories (see

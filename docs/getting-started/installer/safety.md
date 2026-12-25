@@ -1,3 +1,7 @@
+---
+description: "The checks the OpenCreator Installer makes on a Creator 5 before it changes anything, and what it does when a step fails."
+---
+
 # Installer safety features
 
 The installer checks the printer before changing it, keeps a bootable stock

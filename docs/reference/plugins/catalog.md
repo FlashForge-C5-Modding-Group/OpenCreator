@@ -1,3 +1,7 @@
+---
+description: "The official and community plugins you can install on a Creator 5 with OpenCreator, and where each one runs."
+---
+
 # Plugin catalog
 
 `oc-plugin search` lists the plugins in OpenCreator's catalog, split into official and unofficial ones, with

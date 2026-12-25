@@ -1,4 +1,5 @@
 ---
+full_title: "Creator 5 architecture"
 description: How OpenCreator is put together on the FlashForge Creator 5 and 5 Pro, from the Linux SoC and Kalico down to the four MCU boards and MCLib motor control.
 ---
 

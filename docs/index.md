@@ -1,6 +1,7 @@
 ---
 title: Home
-description: Open-source custom firmware for the FlashForge Creator 5 and 5 Pro. Klipper (Kalico), toolchanging, filament handling and more.
+full_title: "Creator 5 Pro Custom Firmware (Klipper)"
+description: "Free, open-source custom firmware for the FlashForge Creator 5 Pro and Creator 5: Klipper, faster tool changes, Fluidd or Mainsail and a new touchscreen."
 hide:
   - toc
 ---
@@ -11,9 +12,9 @@ hide:
 
 ![OpenCreator logo](assets/logo.svg){ .oc-landing-mark }
 
-# OpenCreator
+# OpenCreator <span class="oc-landing-what">Creator 5 and Creator 5 Pro custom firmware</span>
 
-Open-source custom firmware for the FlashForge Creator 5 and Creator 5 Pro.
+Open-source Klipper firmware for FlashForge's Creator 5 toolchangers.
 { .oc-lede }
 
 Kalico (Klipper) on the printer, a real toolchanger you control, AFC filament handling and

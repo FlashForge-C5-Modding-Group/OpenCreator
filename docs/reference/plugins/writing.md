@@ -1,3 +1,7 @@
+---
+description: "How to write an OpenCreator plugin for the Creator 5: the manifest, Klippy modules, macros and Moonraker components."
+---
+
 # Writing an OpenCreator plugin
 
 Copy the [example plugin](https://github.com/FlashForge-C5-Modding-Group/OpenCreator-Plugin-Example). Its
