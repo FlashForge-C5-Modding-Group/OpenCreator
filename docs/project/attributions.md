@@ -11,7 +11,8 @@ We've used some open source projects, here's the ones we've used, this isn't ful
 | Kalico | Same as Klipper | [GPLv3](https://github.com/KalicoCrew/kalico) |
 | AFC | Toolchanger and Filament Setting | [GPLv3](https://github.com/AFCProject/AFC-Klipper-Add-On?tab=GPL-3.0-1-ov-file) |
 | HappyScreen | Touchscreen, based on GrumpyScreen | [GPLv3](https://github.com/FlashForge-C5-Modding-Group/HappyScreen) |
-| GrumpyScreen | Touchscreen | [GPLv3](https://github.com/pellcorp/grumpyscreen) |
+| GrumpyScreen | Touchscreen, based on GuppyScreen | [GPLv3](https://github.com/pellcorp/grumpyscreen) |
+| GuppyScreen | The touchscreen GrumpyScreen and HappyScreen come from | [GPLv3](https://github.com/ballaswag/guppyscreen) |
 | Moonraker | API server for the web interfaces and slicers | [GPLv3](https://github.com/Arksine/moonraker) |
 | Fluidd | Web interface | [GPLv3](https://github.com/fluidd-core/fluidd) |
 | Mainsail | Web interface | [GPLv3](https://github.com/mainsail-crew/mainsail) |
@@ -54,6 +55,8 @@ Work we learned from without using its code:
 
 ## Special Thanks
 
+- **GuppyScreen** by ballaswag and **GrumpyScreen** by pellcorp --- a big thank you: without them there would be no
+  [HappyScreen](../happyscreen/index.md#thank-you-guppyscreen-and-grumpyscreen).
 - @pappicio0000 --- first outside tester, and the first to test OpenCreator on the Creator 5 (non-Pro).
 - @ChrisBBaken4536 --- another tester, and first to mess around on older firmwares, and sacrificed a nozzle (RIP).
 - @Null__f --- another tester which found some small bugs.

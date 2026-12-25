@@ -24,9 +24,10 @@ binary as executable again, which would otherwise start two screens.
 
 ## HappyScreen
 
-[HappyScreen](https://github.com/FlashForge-C5-Modding-Group/HappyScreen) is the recommended screen. It has a home
+[HappyScreen](../happyscreen/index.md) is the recommended screen. It has a home
 screen you can arrange, a filament page for every head and ACE lane, printing
-progress in the sidebar, dark and light mode, and 11 languages.
+progress in the sidebar, dark and light mode, and 12 languages.
+[Its own section](../happyscreen/index.md) shows what each page does.
 
 !!! warning "New"
     HappyScreen is a test release. It has been tested in a simulator, but

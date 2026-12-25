@@ -1,0 +1,47 @@
+---
+full_title: "HappyScreen settings: look, language, network, updates"
+description: "Dark and light mode, colours, languages, network, two printers and updates in HappyScreen."
+---
+
+# Settings
+
+## Look
+
+**Settings**, **Display** has dark and light mode, the accent colour, the tiles'
+colours, the animated background, the screen timeout and the screensaver.
+
+<div class="oc-shots" markdown>
+
+[![Display settings](../assets/images/happyscreen/display.png){  loading=lazy }](../assets/images/happyscreen/display.png)
+[![The home screen in light mode](../assets/images/happyscreen/home-light.png){  loading=lazy }](../assets/images/happyscreen/home-light.png)
+[![The control page in light mode](../assets/images/happyscreen/control-light.png){  loading=lazy }](../assets/images/happyscreen/control-light.png)
+
+</div>
+
+The background follows the season unless you pick one, and stands still while printing.
+Turn it off if the screen should use as little of the processor as possible.
+
+## Language and clock
+
+[![Language and clock settings](../assets/images/happyscreen/language.png){ .oc-shot loading=lazy }](../assets/images/happyscreen/language.png)
+
+HappyScreen speaks English (US and Canada), German, Spanish, French, Italian, Dutch,
+Polish, Romanian, Czech, Russian, Ukrainian and Japanese. On **Auto** it follows
+Fluidd or Mainsail.
+
+The clock follows the printer's time zone, or the one you choose.
+
+## Network and printers
+
+**Settings**, **Network** joins Wi-Fi and shows the address. **Change** next to the
+printer sets which Moonraker the screen connects to. It can keep two printers and
+switch between them.
+
+## Updates
+
+**Settings**, **Updates** lists what Moonraker can update, with what changed. HappyScreen
+notices when it was updated itself and starts the new version a few seconds later.
+
+[![The updates page](../assets/images/happyscreen/updates.png){ .oc-shot loading=lazy }](../assets/images/happyscreen/updates.png)
+
+Do updates when nothing is printing.

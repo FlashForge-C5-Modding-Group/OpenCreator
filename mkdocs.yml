@@ -159,6 +159,16 @@ nav:
       - Multiplexing: cfw/ace/multiplexing.md
       - Spool tags and firmware: cfw/ace/tags-and-firmware.md
       - Troubleshooting: cfw/ace/troubleshooting.md
+  - HappyScreen:
+    - happyscreen/index.md
+    - Home screen and printing: happyscreen/printing.md
+    - Filament: happyscreen/filament.md
+    - Control and calibration: happyscreen/control-and-calibration.md
+    - Settings: happyscreen/settings.md
+    - For developers:
+      - Use it on your own firmware: happyscreen/your-firmware.md
+      - Config file: happyscreen/config.md
+      - Building and translating: happyscreen/building.md
   - Extras:
     - Overview: extras/index.md
     - Printable Mods: extras/printable-mods.md
