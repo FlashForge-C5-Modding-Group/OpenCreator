@@ -48,6 +48,17 @@ each part in depth.
 | Updater | Keeps configs, startup files, Kalico and MCU firmware current | [Firmware, installer and updates](../reference/architecture/firmware-and-updates.md#the-updater) |
 | Plugins | Optional add-ons, installed with `oc-plugin` | [Plugins](../reference/plugins/index.md) |
 
+!!! warning "Some of these are heavily changed"
+    Our Kalico and several other parts are forks, changed to work on the
+    Creator 5. That includes the AFC modules and HappyScreen. Commands, settings
+    and behaviour can differ from the originals, and their guides may not fully
+    apply here. Use these docs first.
+
+    Don't replace our versions with the original ones: the Creator 5 parts are
+    missing there. If something breaks, [ask us](support.md#getting-help) and not
+    the original projects, unless you see the same problem on their own version.
+    Moonraker, Fluidd and Mainsail are not forked.
+
 How it's installed is in [OpenCreator Installer](../getting-started/installer/index.md). What the
 installer chose is recorded in `/usr/data/opencreator/install.json`: the
 installer version, printer model, install mode, web UI, touchscreen, backup and

@@ -32,6 +32,10 @@ Run them with `sh`, for example
 
 ## Getting help
 
+Our Kalico and some other parts are
+[heavily changed forks](index.md#whats-on-the-printer), so ask us first and not
+the original projects.
+
 Ask in the Discord (linked on the [home page](../index.md)) and attach a support
 zip. To make one, use the support zip command in GrumpyScreen's menu, or run
 over SSH:

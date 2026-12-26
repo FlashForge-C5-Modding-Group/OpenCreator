@@ -73,6 +73,8 @@ Kalico brings MPC heater control (`C5_MPC_CALIBRATE`), and the Creator 5
 support lives in it as ordinary Klipper modules: the toolchanger, motor
 control, the VDS dryer and power loss recovery. See
 [Kalico's Creator 5 modules](../../reference/architecture/interfaces.md#kalicos-creator-5-modules).
+It is changed a lot for this printer, so
+[it may not match the original](../index.md#whats-on-the-printer).
 
 ## Different hosts
 
