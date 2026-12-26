@@ -169,6 +169,7 @@ nav:
     - Filament: happyscreen/filament.md
     - Control and calibration: happyscreen/control-and-calibration.md
     - Settings: happyscreen/settings.md
+    - Anycubic Kobra (Rinkhals): happyscreen/rinkhals.md
     - For developers:
       - Use it on your own firmware: happyscreen/your-firmware.md
       - Config file: happyscreen/config.md

@@ -88,6 +88,7 @@ HappyScreen, give theirs a star too.
 | [Filament](filament.md) | Spools, lanes, loading, and drying |
 | [Control and calibration](control-and-calibration.md) | Moving, heating, fans, macros and the calibration page |
 | [Settings](settings.md) | Look, language, network and updates |
+| [Anycubic Kobra (Rinkhals)](rinkhals.md) | Installing it as a Rinkhals app, and going back to Anycubic's screen |
 | [Use it on your own firmware](your-firmware.md) | For developers: what it needs, starting it, and shipping it |
 | [Config file](config.md) | Everything in `happyscreen.cfg` |
 | [Building and translating](building.md) | Compiling, testing without a printer, and adding a language |
