@@ -16,6 +16,9 @@ model. Five variants are known:
 | 256 MB | 64 GB |
 | 256 MB | 7.65 GB (one unit so far) |
 
+A 256 MB unit doesn't have all of its 256 MB to use. Linux reports a total of
+228,128 kB, about 223 MB, and the rest is set aside before it starts.
+
 With Klipper,
 Moonraker, the web UI, the camera and the touchscreen running, a 256 MB unit
 has about 115 MB free when idle and under 90 MB during a paused print, with no
@@ -48,7 +51,7 @@ grep MemTotal /proc/meminfo
 
 | `MemTotal` | Printer |
 | --- | --- |
-| about 229,000 kB | 256 MB unit |
+| about 228,000 kB (223 MB) | 256 MB unit |
 | about 484,000 kB | 512 MB unit |
 
 OpenCreator treats anything under 384 MB as a 256 MB unit. The installer's
