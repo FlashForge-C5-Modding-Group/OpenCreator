@@ -120,7 +120,9 @@ Before the first start it:
 Then it starts Klippy with `printer.cfg`, logging to `printer.log` and
 listening on `/tmp/uds`, and starts it again 3 s after it exits. Before every
 start it runs `oc-plugin sync --only klipper`, so plugin files a Fluidd update
-added are linked in.
+added are linked in, then makes sure `printer.cfg` includes
+`custom/klipper/*.cfg` above the `SAVE_CONFIG` block, below the plugins' include
+(see [Your own overrides](../../cfw/configs-guide/overrides.md)).
 
 Klippy runs at `nice -20`, the highest normal priority, pinned to core 0 of
 the X2600's two cores, so toolchange step generation isn't preempted by the
@@ -148,8 +150,9 @@ Before Moonraker's first start it:
 Then it runs Moonraker from `/usr/prog/moonraker/moonraker` with
 `/usr/data/opencreator/klipper` as its data folder, and starts it again 3 s
 after it exits. Before every start it syncs plugins (`--only moonraker`),
-empties Moonraker's temporary folder and points the camera URLs in
-`moonraker.conf` at the printer's current address.
+makes sure `moonraker.conf` ends with `[include custom/moonraker/*.conf]` and
+that the folder has its `00-keep.conf`, empties Moonraker's temporary folder
+and points the camera URLs in `moonraker.conf` at the printer's current address.
 
 Moonraker runs with a writable `HOME` in `/usr/data/opencreator/home`, since
 the root is read-only and its update manager runs `pip`.

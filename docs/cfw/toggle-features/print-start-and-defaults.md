@@ -67,7 +67,7 @@ aren't in the shipped file; they default to False. The Pro chamber fan switch
 uses `full_speed_default` in `printer.pro.cfg`.
 
 You shouldn't need to change a default, since flicking the switch once does the
-same and lasts. If you do, put it in your own config file, see
-[Making the configs yours](../configs-guide/overrides.md#the-easy-way-your-own-config-file).
+same and lasts. If you do, put it in a file in `custom/klipper/`, see
+[Making the configs yours](../configs-guide/overrides.md#the-easy-way-the-custom-folder).
 The switch names and their normal controls are listed in
 [How to toggle features](index.md#switches).
