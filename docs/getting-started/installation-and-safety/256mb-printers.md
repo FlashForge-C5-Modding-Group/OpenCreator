@@ -6,7 +6,7 @@ description: Some Creator 5 units have 256 MB of RAM instead of 512 MB, and some
 # 256 MB printers, higher and lower eMMC values
 
 Not every Creator 5 or 5 Pro has the same hardware, whatever its age or
-model. Four variants are known:
+model. Five variants are known:
 
 | RAM | eMMC |
 | --- | --- |
@@ -14,6 +14,7 @@ model. Four variants are known:
 | 512 MB | 8 GB |
 | 512 MB | 64 GB |
 | 256 MB | 64 GB |
+| 256 MB | 7.65 GB (one unit so far) |
 
 With Klipper,
 Moonraker, the web UI, the camera and the touchscreen running, a 256 MB unit
@@ -29,8 +30,9 @@ memory, which freezes the printer for minutes and can shut down the MCUs
 
 ## Variants not seen yet
 
-RAM and eMMC are separate parts, so other combinations probably exist, such as
-a 256 MB unit with the 8 GB or the 7.65 GB eMMC. None has been reported so far.
+RAM and eMMC are separate parts, so other combinations probably exist. One 256 MB
+unit with the 7.65 GB eMMC, the smallest of both, has been reported. A 256 MB unit
+with the 8 GB eMMC hasn't been reported so far.
 OpenCreator handles them the same way: the RAM decides the touchscreen
 advice, the eMMC whether the installer offers to grow `/usr/data`. If you have
 one, tell us on Discord with the output of the two commands in
