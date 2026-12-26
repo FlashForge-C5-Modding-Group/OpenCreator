@@ -49,7 +49,8 @@ oc-tunneled
 ```
 
 It pulls the latest opencreator-fs and puts the new files in place. They're used from the
-next reboot. Klipper's config and the MCU firmware aren't touched. On a printer that hasn't
+next reboot. New firmware for the printer's boards is [flashed at the next
+power-on](#board-firmware). Klipper's config isn't touched. On a printer that hasn't
 rebooted since the update that added the command, run
 `sh /usr/data/opencreator/tunneled/oc-tunneled` instead.
 
@@ -65,9 +66,29 @@ What `oc-tunneled` does, in order:
    since nothing on the printer can tell whether the SBC is printing; reboot the printer to run
    the new one.
 4. Runs the OpenCreator updater for OpenCreator's own folders.
+5. Queues new firmware for the boards that need it.
 
-A new `oc-tunneled` arrives through that last step, so a change to the command itself only
-takes effect from the run after.
+A new `oc-tunneled` and updater arrive through step 4, so a change to them only takes effect
+from the run after. If your printer had `oc-tunneled` before it could update the board
+firmware, run it twice the first time.
+
+### Board firmware
+
+When `oc-tunneled` says firmware is staged:
+
+1. Update Klipper on the SBC too, so it matches the boards.
+2. When nothing is printing, **switch the printer off and on**. A reboot isn't enough, since
+   the boards keep running and can't be flashed then.
+3. Wait a few minutes. The printer flashes its boards first, then starts the tunnel.
+
+Only boards with new firmware are flashed. If one fails, the printer tries again at the next
+two power-ons, and running `oc-tunneled` again queues it again. The log is
+`/usr/data/logs/oc-mcu-flash-pending.log`. To leave the firmware alone, run
+`oc-tunneled --no-mcu`.
+
+If it doesn't work, or the printer has no network, use a USB drive instead: download
+`MCU-Update-Creator5-Tunneled.zip` or `MCU-Update-Creator5Pro-Tunneled.zip` for your model from the
+[latest release](https://github.com/FlashForge-C5-Modding-Group/OpenCreator/releases/latest).
 
 | Message | What to do |
 | --- | --- |
@@ -78,6 +99,10 @@ takes effect from the run after.
 | `this printer isn't in tunnel mode; its own updater already does this every minute` | a SoC install; nothing to do |
 | `the new c5_socat.py fails the Python 3.8 check; the bridge is left as it is` | the old bridge keeps running; try again after the next opencreator-tunnel update |
 | `identify_monitor didn't build; the old one is kept` | same as above |
+| `MCU firmware: ... still waiting to be flashed` | switch the printer off and on |
+| `MCU firmware: the last flash failed, ...; queueing it again` | switch the printer off and on; if it keeps failing, use the USB package |
+| `MCU firmware: the installer's is waiting for a power-on` | switch the printer off and on, then run `oc-tunneled` again |
+| `MCU firmware: ... doesn't match SHA256SUMS; not flashing` | a damaged download; run `oc-tunneled` again |
 
 ## Going back to SoC mode
 
