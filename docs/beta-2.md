@@ -6,14 +6,17 @@ description: What's new in OpenCreator CFW Beta 2, everything since Beta 1, what
 # What's new in Beta 2
 
 Beta 2 is the Christmas release. It covers everything since Beta 1: opencreator-fs releases `0.1.1` to
-`0.1.18`, `0.2.0` and `0.2.1`, Kalico and the board firmware, and the
-installer from `0.1.0` to **Public Beta 0.2.1**. Each opencreator-fs release
+`0.1.18` and `0.2.0` to `0.2.2`, Kalico and the board firmware, and the
+installer from `0.1.0` to **Public Beta 0.2.2**. Each opencreator-fs release
 still lists its own changes on
 [GitHub](https://github.com/FlashForge-C5-Modding-Group/opencreator-fs/releases).
 
 ## After updating
 
-- **Nothing to recalibrate.** Your settings and calibrations are kept.
+- **Your settings and calibrations are kept.** Only VFA may need calibrating: if the
+  X or Y motor has no VFA calibration for this firmware, every start shows a
+  **CALIBRATE VFA NOW** dialog until you run it (about 5 minutes, loud). See
+  [Ripple correction](reference/motor-noise/ripple-correction.md).
 - **Turn the printer off and on once** after updating GrumpyScreen, or the old
   version keeps running. After that it restarts by itself when it's updated.
 - **Cancelling a print now docks the tool** (**dock_on_cancel**, on by
@@ -40,6 +43,9 @@ still lists its own changes on
 - **Steadier nozzle probing.** The toolhead board waits longer before it zeroes its
   sensor again (500 samples instead of 200, like stock 2.0.2), so a slowly building
   contact is less likely to be missed (board firmware `f0665968f`, since 0.2.1).
+- **Softer stops after fast moves.** Above about 380 mm/s the X/Y motors can't get their
+  full current, and slowing down from there used to overshoot it. That gave a knock at the
+  end of the move (board firmware `3bc29d9b9`, since 0.2.2).
 - On stock kernels, board firmware updates wait for the next power-on instead
   of flashing live, and the eMMC runs at 100 MHz.
 
@@ -197,9 +203,10 @@ are still there, and your current screen stays until you change it.
   and many more).
 - **Tunneled (SBC) printers** get every config change: the tunnel configs are
   now generated from opencreator-fs and kept in step automatically, and
-  `oc-tunneled` updates the socat bridge from opencreator-tunnel.
+  `oc-tunneled` updates the socat bridge from opencreator-tunnel. Since 0.2.2 it also
+  updates the [board firmware](cfw/rpi-klipper/printer-setup.md#board-firmware), without a USB drive.
 
-## Installer 0.2.1
+## Installer 0.2.2
 
 - **Tools** on the start pages: System information (also saved to the USB
   drive), Serial number and Printer model, with warnings before changing the
@@ -220,7 +227,7 @@ are still there, and your current screen stays until you change it.
   is down, and always reinstall into a clean tree.
 - Fluidd and Mainsail are offered as equals, the web interface and touchscreen
   pages have a Back button, and the tunneled warning unlocks after 15 seconds.
-- `OpenCreator-Beta-0.2.1.zip` on the
+- `OpenCreator-Beta-0.2.2.zip` on the
   [release](https://github.com/FlashForge-C5-Modding-Group/OpenCreator/releases/latest);
   tunneled printers get the board firmware as `MCU-Update-Creator5-Tunneled.zip`
   or `MCU-Update-Creator5Pro-Tunneled.zip`.

@@ -39,9 +39,9 @@ stepper_x at 15 mm/s motor (nm): h2 fwd 2002.7 -> 63.0, rev 2063.6 -> 73.6; h4 f
 
 Run it again after changing motors or belts. Corrections saved before Beta 1
 (`ripple_<n>` in `printer.cfg`) are ignored, because they had the lag inside
-them; the new ones are saved as `vfa_<n>`. While a motor has only old ones,
-Klipper lists a warning, and every start shows a red console error and a
-**RECALIBRATE VFA NOW** dialog with a red **Calibrate now** button.
+them; the new ones are saved as `vfa_<n>`. While a motor has no new one, also if it
+was never calibrated, Klipper lists a warning, and every start shows a red console error and a
+**CALIBRATE VFA NOW** dialog with a red **Calibrate now** button.
 
 ## How it finds the correction
 
