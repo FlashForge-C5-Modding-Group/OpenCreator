@@ -142,6 +142,7 @@ nav:
       - Set up the SBC: cfw/rpi-klipper/sbc-setup.md
       - Set up and update the printer: cfw/rpi-klipper/printer-setup.md
       - Touchscreen and plugins: cfw/rpi-klipper/touchscreen.md
+      - Link the SBC and the printer: cfw/rpi-klipper/link.md
     - What makes us different:
       - Overview: cfw/different/index.md
       - Performance and motion: cfw/different/performance.md

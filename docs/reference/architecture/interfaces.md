@@ -100,7 +100,7 @@ host modules in `klippy/extras/`:
 | `c5_mcu_flash.py` | `[c5_mcu_flash]` | `C5_MCU_BOOTLOADER`, which puts the eBoard, heaterboard and levelboard into their boot stage for a live firmware update |
 | `c5_board_fans.py` | `[c5_board_fans]` | The mainboard and power supply fans, from the mainboard MCU's temperature and the printer's load (see [Mainboard and power supply fans](../printer-features/sensors-and-safety.md#mainboard-and-power-supply-fans)) |
 | `pa_adjust.py` | `[pa_adjust]` | The eBoard's pressure-advance measurement (`PA_GET`, `PA_ACTION`), used by flow calibration |
-| `creator5_beeper.py`, `creator5_remote_beeper.py` | `[creator5_beeper]`, `[creator5_remote_beeper]` | The buzzer, through the SoC's PWM (`cmd_pwm`). The remote version works on the SoC and from a tunnel SBC, where it forwards to the printer over the USB link |
+| `creator5_beeper.py`, `creator5_remote_beeper.py` | `[creator5_beeper]`, `[creator5_remote_beeper]` | The buzzer, through the SoC's PWM (`cmd_pwm`). The remote version works on the SoC and from a tunnel SBC, where it forwards to the printer over the USB link, or over the network once the two are [linked](../../cfw/rpi-klipper/link.md) |
 | `creator5_midi.py` | `[creator5_midi]` | Plays MIDI files from `config/midi` on the buzzer (`PLAY_MIDI`) |
 | `creator5_dryer.py` | `[creator5_dryer]` (`printer.dryer.cfg`) | The two-chamber VDS filament dryer on the SoC's `/dev/ttyS3` (see [Filament dryer](../printer-features/other-features.md#filament-dryer-vds)) |
 

@@ -168,6 +168,19 @@ the printer:
 - `klipper.service` and `moonraker.service` run `oc-plugin sync` before every start, and `oc-plugins.service`
   runs `oc-plugin boot` at boot, like the printer's own scripts.
 
+## Using both machines
+
+A plugin can have a half on the printer and a half on the SBC that talk to each other: install the same plugin on
+both, and give its web server's port as `link_port`:
+
+```json
+"link_port": 8790
+```
+
+Its other half is then at `$OC_PEER_URL/plugin/$OC_PLUGIN_ID/...`. `OC_HOST` (`printer` or `sbc`) says which half
+is running. The addresses, an example and the limits are in
+[Link the SBC and the printer](../../cfw/rpi-klipper/link.md#api-for-plugins).
+
 For the catalog entry needed to distribute a plugin, see
 [Plugin catalog](catalog.md). Installation errors and service logs are covered
 in [Using plugins](using.md#troubleshooting).

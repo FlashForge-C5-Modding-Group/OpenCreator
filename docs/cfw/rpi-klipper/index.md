@@ -30,6 +30,7 @@ flowchart LR
 | [Set up the SBC](sbc-setup.md) | Automatic and manual SBC installation, the OpenCreator Updater and the Fluidd theme |
 | [Set up and update the printer](printer-setup.md) | The installer's Tunneled option, `oc-tunneled`, and returning to SoC mode |
 | [Touchscreen and plugins](touchscreen.md) | Pointing the printer's screen at the SBC, changing screen apps, plugins and display limitations |
+| [Link the SBC and the printer](link.md) | Managing plugins on both from either one, and the API for plugins that use both |
 
 ## Why go SBC
 
@@ -127,8 +128,8 @@ running on a Raspberry Pi or similar microcomputer that has several times the po
     echo 4 | sudo tee /etc/c5-tunnel-ports
     ```
 
-    Pinned to 4 ports, `C5_BUZZER` can optionally fall back to sending the beep over the network
-    instead of going silent; see `network_host` in `[creator5_remote_beeper]`.
+    Pinned to 4 ports, the buzzer needs the network: [link the SBC and the printer](link.md) and it
+    works by itself.
 
 ### Known Working SBCs
 

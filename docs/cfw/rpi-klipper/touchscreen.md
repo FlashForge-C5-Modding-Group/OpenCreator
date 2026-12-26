@@ -58,6 +58,9 @@ Klipper and Moonraker when nothing is printing. If `oc-plugin` still isn't found
 sh ~/opencreator-tunnel/pi/plugin-manager/install.sh
 ```
 
+To manage the plugins on both machines from one of them, or to use a plugin that needs both,
+[link the SBC and the printer](link.md).
+
 Plugins on the printer start with it at boot; see
 [Tunneled printers](../../reference/plugins/writing.md#tunneled-printers).
 

@@ -19,6 +19,8 @@ Plugins are managed with `oc-plugin` over SSH. With an SBC, see
 | `oc-plugin logs <id> [item]` | The end of a plugin's logs, 50 lines by default. `-n 200` for more lines, `-f` to keep following (one item only). |
 | `oc-plugin start` / `stop` / `restart <id> [item]` | Start, stop or restart a plugin's background programs. |
 | `oc-plugin sync` | Redo the links and includes; see [How it works](writing.md#how-it-works). |
+| `oc-plugin link` | Tunneled printers: [link the printer and the SBC](../../cfw/rpi-klipper/link.md), or show the link. |
+| `oc-plugin --on printer\|sbc ...` | Run a command on the other one of the two, once they're linked. |
 | `oc-plugin moonraker [URL]` | Tunneled printers: show or set the SBC's Moonraker. `--find` looks for it, `--scan` lists every one and asks which. See [Tunneled printers](writing.md#tunneled-printers). |
 
 After a change, `oc-plugin` restarts Klipper and/or Moonraker itself, whichever the plugin needs. It never
