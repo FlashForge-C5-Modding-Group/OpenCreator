@@ -102,7 +102,7 @@ in `printer.pro.cfg`, which is only included on a Pro (see
 
 ## Spare temperature sensor plug
 
-The mainboard has a plug labelled `PTC_NTC` for one more temperature sensor. The
+The mainboard has a plug labelled `PTC-NTC` (J20) for one more temperature sensor. The
 stock config calls it `ptcTemp`, so it was probably meant for the chamber
 heater's heating element. Nothing was plugged into it on the one Creator 5 Pro
 we checked, and OpenCreator doesn't use it, so it's free for a sensor of your own.
@@ -125,6 +125,22 @@ plugged in, it reads around -80 to -110 °C.
     We haven't tested this with a sensor plugged in. Turn the printer off and unplug
     it before opening it, and only connect a bare thermistor, never a sensor that puts
     out its own voltage. This only shows a temperature: it doesn't turn a heater off.
+
+## Z stall detection
+
+The config has a Z endstop on `PJ11`, but there's no plug or switch for it on the
+mainboard. `PJ11` isn't a real pin: it reports when the Z motor stalls (see
+[MCLib and motor control](motor-control.md)). It looks like the support for homing Z
+without a switch, by running the bed to the bottom until the motor stalls, as on the
+AD5X and AD5M.
+
+The Creator 5 homes Z with the probe instead. `PJ11` is only watched during the 10 mm
+the bed moves down before homing, as in stock: if the bed is already at the bottom, it
+stops there instead of pushing on. The console then says
+`Z hop stopped by its endstop`, and homing carries on as normal.
+
+It's the `pin` option in `[safe_z_home]`. Keep `z_hop_speed` at 3 mm/s or more: the
+motor has to turn fast enough for a stall to be noticed.
 
 ## Temperature limits
 
