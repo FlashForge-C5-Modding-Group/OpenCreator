@@ -100,6 +100,32 @@ The Creator 5 Pro adds a chamber heater, chamber fans and an aux fan. They're
 in `printer.pro.cfg`, which is only included on a Pro (see
 [Printer-side layout](printer-layout.md#the-config-tree)).
 
+## Spare temperature sensor plug
+
+The mainboard has a plug labelled `PTC_NTC` for one more temperature sensor. The
+stock config calls it `ptcTemp`, so it was probably meant for the chamber
+heater's heating element. Nothing was plugged into it on the one Creator 5 Pro
+we checked, and OpenCreator doesn't use it, so it's free for a sensor of your own.
+
+Stock reads it on mainboard pin `PC0` as a 100k NTC 3950 thermistor, the common
+type for 3D printers. To use it, add this to
+[your own config file](../../cfw/configs-guide/overrides.md#the-easy-way-your-own-config-file):
+
+```ini
+[temperature_sensor spare_sensor]
+sensor_type: Generic 3950
+sensor_pin: PC0
+```
+
+Change the name and `sensor_type` to match your sensor, then restart Klipper. The
+temperature shows in Fluidd and Mainsail. No firmware flash is needed. With nothing
+plugged in, it reads around -80 to -110 °C.
+
+!!! warning
+    We haven't tested this with a sensor plugged in. Turn the printer off and unplug
+    it before opening it, and only connect a bare thermistor, never a sensor that puts
+    out its own voltage. This only shows a temperature: it doesn't turn a heater off.
+
 ## Temperature limits
 
 Other than the previously explained hardware for the MCU chips, the printer
