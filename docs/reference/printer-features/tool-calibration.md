@@ -134,10 +134,39 @@ with `Specify T=0..3, e.g. C5_CALIBRATE_TOOL_POSITION T=1`.
 If contact, sensor verification, measurement, or redocking fails, the
 routine does not save new dock coordinates.
 
+### Check the head and docks
+
+`C5_TOOL_STATUS` shows which head is attached and what all four docks read.
+It only reads the sensors, so nothing moves:
+
+```text
+attached=T1 dock=1011 grab=0100
+```
+
+The digits are T0, T1, T2 and T3 from left to right. In `dock`, `1` means the
+head is in its dock; in `grab`, `1` means the carriage holds it. Here T1 is on
+the carriage and the other three are docked. With every head docked it reads
+`attached=none dock=1111 grab=0000`.
+
+| `attached=` | Meaning |
+| --- | --- |
+| `none` | No head is on the carriage |
+| `T0` to `T3` | That head is on the carriage |
+| `conflict(T1)` | T1 reads as docked and grabbed at once, usually halfway in or out of its dock |
+| `multiple(T0,T2)` | More than one head reads as grabbed |
+
+A head with `0` in both `dock` and `grab` isn't seen by either sensor, even
+when `attached` says `none`. It's probably not seated in its dock. Right after
+a Klipper restart, wait a few minutes and check again first.
+
+`C5_MOUNT_COORDS` prints the saved X and Y position of each dock, also without
+moving anything.
+
 ### Dock and pickup errors
 
 Every tool move first reads all four dock sensors and grab sensors. These
-messages stop the move before anything happens:
+messages stop the move before anything happens. Run
+[`C5_TOOL_STATUS`](#check-the-head-and-docks) to see which head it is:
 
 | Message | Meaning |
 | --- | --- |

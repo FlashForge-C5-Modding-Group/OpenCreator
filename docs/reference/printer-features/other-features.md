@@ -85,6 +85,7 @@ positioning balls and rollers, and 1 to 5 months for the axes, depending on how 
 | `PLAY_MIDI FILE=<name>` | Play a MIDI file from the `midi` folder in the config folder on the buzzer: `SPEED` (1.0), `LEVEL` (60), `TRANSPOSE` (0), `CHANNEL` (0). Without `FILE` it lists the files |
 | `STOP_MIDI` | Stop the MIDI playback |
 | `C5_DOORS` | Shows whether the top and front doors are open |
+| `C5_TOOL_STATUS` | Shows the attached head and all four docks, without moving; see [Check the head and docks](tool-calibration.md#check-the-head-and-docks) |
 | `C5_PREPARE_MACHINE` | Homes X/Y and docks an attached head |
 
 For the dock sensor errors that can block `C5_PREPARE_MACHINE`, see
