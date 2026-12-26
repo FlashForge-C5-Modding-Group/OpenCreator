@@ -6,8 +6,8 @@ description: What's new in OpenCreator CFW Beta 2, everything since Beta 1, what
 # What's new in Beta 2
 
 Beta 2 is the Christmas release. It covers everything since Beta 1: opencreator-fs releases `0.1.1` to
-`0.1.18` and `0.2.0` to `0.2.2`, Kalico and the board firmware, and the
-installer from `0.1.0` to **Public Beta 0.2.2**. Each opencreator-fs release
+`0.1.18` and `0.2.0` to `0.2.3`, Kalico and the board firmware, and the
+installer from `0.1.0` to **Public Beta 0.2.3**. Each opencreator-fs release
 still lists its own changes on
 [GitHub](https://github.com/FlashForge-C5-Modding-Group/opencreator-fs/releases).
 
@@ -48,6 +48,25 @@ still lists its own changes on
   end of the move (board firmware `3bc29d9b9`, since 0.2.2).
 - On stock kernels, board firmware updates wait for the next power-on instead
   of flashing live, and the eMMC runs at 100 MHz.
+
+## Fan speeds
+
+Since 0.2.3, "The gift that keeps on giving". It needs the board firmware `dee45d6a3` that comes with it.
+
+- **Real RPM** for the part cooling fan and both board fans, and on a Pro for the chamber fan, the loop and
+  cooling fans and the chamber heater's fan. It shows in Fluidd and in HappyScreen 0.6.3 or later. The four
+  heatbreak fans have no speed signal at the board.
+- **A warning when one of these fans stops.** Each fan is only watched once its speed signal has worked on
+  your printer.
+    - **Chamber heater fan:** the chamber heater turns off too. A print that is still waiting for the chamber
+      to warm up stops; a print that is already running goes on without chamber heat.
+    - **Mainboard fan:** a print pauses if the mainboard reaches 80 °C.
+- **The Pro's chamber loop fan no longer gets stuck.** Below about 30% power it could stop, and then stay
+  stopped even at 60%.
+
+Type `C5_FAN_WATCH` in the console to see every fan's speed and state. After replacing a fan with one that has
+no speed wire, run `C5_FAN_WATCH FORGET=1`. `C5_FAN_WATCH ENABLE=0` turns the warnings and the chamber heater
+cutoff off until Klipper restarts.
 
 ## Print start and meshing
 
@@ -206,7 +225,7 @@ are still there, and your current screen stays until you change it.
   `oc-tunneled` updates the socat bridge from opencreator-tunnel. Since 0.2.2 it also
   updates the [board firmware](cfw/rpi-klipper/printer-setup.md#board-firmware), without a USB drive.
 
-## Installer 0.2.2
+## Installer 0.2.3
 
 - **Tools** on the start pages: System information (also saved to the USB
   drive), Serial number and Printer model, with warnings before changing the
@@ -227,7 +246,7 @@ are still there, and your current screen stays until you change it.
   is down, and always reinstall into a clean tree.
 - Fluidd and Mainsail are offered as equals, the web interface and touchscreen
   pages have a Back button, and the tunneled warning unlocks after 15 seconds.
-- `OpenCreator-Beta-0.2.2.zip` on the
+- `OpenCreator-Beta-0.2.3.zip` on the
   [release](https://github.com/FlashForge-C5-Modding-Group/OpenCreator/releases/latest);
   tunneled printers get the board firmware as `MCU-Update-Creator5-Tunneled.zip`
   or `MCU-Update-Creator5Pro-Tunneled.zip`.
