@@ -20,7 +20,7 @@ that control them.
 | [Camera and timelapse](camera-and-timelapse.md) | MJPEG streaming, experimental ustreamer, and Moonraker Timelapse |
 | [Sensors and safety](sensors-and-safety.md) | Clog detection, motion guard, MCU temperatures, and temperature- and load-controlled board fans |
 | [Wired Ethernet](network.md) | Supported USB network adapters, addressing, fallback to Wi-Fi, and kernel requirements |
-| [Other features](other-features.md) | The VDS filament dryer, screen timeout, maintenance macros, buzzer and MIDI playback |
+| [Other features](other-features.md) | The VDS filament dryer, screen timeout, maintenance reminder, buzzer and MIDI playback |
 
 For the automated sequence that uses these features at the beginning and end
 of a job, see [Print workflow](../print-workflow/index.md). For switches that

@@ -42,6 +42,37 @@ The change takes effect within a few seconds.
 It runs as its own small service beside the screen app, so it works with
 GrumpyScreen and HelixScreen alike.
 
+## Maintenance reminder
+
+Every 100 print hours a **Maintenance** dialog lists what to clean and
+lubricate. It comes up within a minute after a print ends, never during one,
+in Fluidd, Mainsail and on the touchscreen.
+
+| Part | What to do |
+| --- | --- |
+| X shaft and Z rods | Wipe them clean, then apply a little silicone lubricant |
+| Y rail and Z screws | Wipe them clean, then apply a thin film of grease |
+| Fans | Clear out the dust |
+| Positioning balls and rollers of the tools | Every 500 hours: clean and grease them |
+
+- **Done** starts the count again from 0.
+- **Later** asks again after 10 more print hours, or after the next print if
+  Klipper was restarted.
+- `C5_MAINTENANCE` opens the dialog and shows the hours at any time. It's under
+  **Misc** in Fluidd, and in **Settings**, **Calibration** on HappyScreen.
+
+The count starts at 0 when you update to a version with the reminder, and covers
+all four tools together. The hours per nozzle are counted separately, see
+`NOZZLE_HOURS` below.
+
+To change the hours, edit `variable_every: 100` under `[gcode_macro C5_MAINTENANCE]`
+in `printer.misc.cfg` and restart Klipper. `0` turns the reminder off.
+
+FlashForge has a guide with a video for each part in its
+[maintenance pages](https://wiki.flashforge.com/en/creator-series/creator-5-series/maintenance).
+The 100 hours are OpenCreator's own choice: FlashForge gives 500 hours for the
+positioning balls and rollers, and 1 to 5 months for the axes, depending on how much you print.
+
 ## Other macros
 
 | Macro | What it does |
@@ -49,6 +80,7 @@ GrumpyScreen and HelixScreen alike.
 | `C5_SCREWS_TILT` | Homes if needed and measures the four bed screws (X27/X250, Y15/Y245), then shows the turns for each (`CW-M4` threads) |
 | `NOZZLE_HOURS` | Print hours per nozzle, T0–T3. Counted per minute while printing and saved in `c5_misc_variables.cfg` |
 | `RESET_NOZZLE_HOURS T=2` | Zero one nozzle's hours after swapping it |
+| `C5_MAINTENANCE` | Print hours since the last maintenance, and what to do; see [Maintenance reminder](#maintenance-reminder) |
 | `BEEP` | Sound the buzzer: `DURATION` ms (5000), `FREQUENCY` Hz (2500), `LEVEL` 0–100 (100). Silent with **quiet_mode** on |
 | `PLAY_MIDI FILE=<name>` | Play a MIDI file from the `midi` folder in the config folder on the buzzer: `SPEED` (1.0), `LEVEL` (60), `TRANSPOSE` (0), `CHANNEL` (0). Without `FILE` it lists the files |
 | `STOP_MIDI` | Stop the MIDI playback |

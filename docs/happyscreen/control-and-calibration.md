@@ -46,7 +46,9 @@ in the same window.
 
 [![The calibration page](../assets/images/happyscreen/calibration.png){ .oc-shot loading=lazy }](../assets/images/happyscreen/calibration.png)
 
-- On OpenCreator it uses OpenCreator's own menus.
+- On OpenCreator it uses OpenCreator's own menus. **Maintenance** shows the print hours
+  since the last one and what to do; it also comes up by itself
+  [every 100 print hours](../reference/printer-features/other-features.md#maintenance-reminder).
 - On another Klipper printer it offers Klipper's calibrations that the printer is set
   up for: gantry level, Z tilt, bed screws, bed mesh, input shaper and the temperature
   tuning of nozzle and bed. It homes first when that is needed, and asks whether to save.
