@@ -80,6 +80,16 @@ the printer, `/tmp` is in RAM, so a log is moved aside to `.log.1` once it passe
 
 Leave `requires` out if the plugin runs everywhere.
 
+A plugin that needs the printer's own hardware, files or screen, and so runs on the printer even when Klipper is
+on an SBC, also sets this next to `requires` (not inside it):
+
+```json
+"install_on": "printer"
+```
+
+`oc-plugin` on the SBC then refuses it and says to install it on the printer. Put it in the
+[catalog entry](catalog.md) too.
+
 To try a plugin while writing it, install the folder straight from disk: `oc-plugin install /usr/data/my-plugin`.
 That's a copy, so install it again after each change, and it isn't offered in the update manager.
 
@@ -131,7 +141,8 @@ and refreshes the catalog for the marketplace dialog. Its output goes to `/tmp/o
 
 A tunneled printer counts as an SBC install, so it takes plugins made for `sbc`. `oc-plugin` runs on the
 printer as usual, and `tunneled.sh` starts the plugins' startup items at boot. Klipper and Moonraker are on the
-SBC, so a plugin's Klipper and Moonraker parts aren't linked on the printer, and nothing is restarted. Startup
+SBC, so a plugin's Klipper and Moonraker parts aren't linked on the printer, and nothing is restarted:
+`oc-plugin` says to install the plugin [on the SBC](#on-the-sbc) for those. Startup
 items and scripts get `OC_TUNNELED=1`.
 
 Plugins that talk to Moonraker get the SBC's as `OC_MOONRAKER_URL`. `oc-plugin moonraker --find` finds it: it
@@ -142,13 +153,20 @@ tunneled printers on one network it lists them all with their hostnames. Over SS
 printer's; run by a plugin it stops and says so. Pick one with `oc-plugin moonraker --scan`, or set it by hand
 with `oc-plugin moonraker http://<sbc>:7125`. The choice is saved in `plugins/.moonraker-url`.
 
-## Running oc-plugin on the SBC
+## On the SBC
 
-`oc-plugin` also works on a Raspberry Pi running Klipper. There, the default folders are
-`~/opencreator-plugins`, `~/klipper`, `~/printer_data/config` and `~/moonraker`. Nothing runs `sync` at each
-start there, so run `oc-plugin sync` after updating a plugin from the update manager. To use other folders,
-set `OC_PLUGINS_DIR`, `OC_KLIPPER_DIR`, `OC_CONFIG_DIR` and `OC_MOONRAKER_DIR`, plus `OC_MOONRAKER_URL` for the
-restarts.
+With OpenCreator for SBC, Klipper and Moonraker are on the SBC, so plugins with parts for them are installed
+there. [Plugins on the SBC](../../cfw/rpi-klipper/touchscreen.md#plugins) covers setting it up. What differs from
+the printer:
+
+- `oc-plugin` runs as your normal user, not root, and so do the plugin's scripts and startup items.
+- Plugins are in `~/opencreator-plugins/<id>`, Kalico in `~/klipper`, the config in `~/printer_data/config` and
+  Moonraker in `~/moonraker`. There is no `/usr/data` or `/opt/bin`: use `OC_PLUGIN_DIR`, `OC_PLUGIN_DATA`,
+  `OC_CONFIG_DIR` and `OC_KLIPPER_DIR` instead of fixed paths, and the plugin works in both places.
+- `OC_INSTALL_MODE` is `sbc` on the SBC and on a tunneled printer. `OC_TUNNELED` is `1` only on the printer.
+- Startup items log to `~/opencreator-plugins/.logs/`.
+- `klipper.service` and `moonraker.service` run `oc-plugin sync` before every start, and `oc-plugins.service`
+  runs `oc-plugin boot` at boot, like the printer's own scripts.
 
 For the catalog entry needed to distribute a plugin, see
 [Plugin catalog](catalog.md). Installation errors and service logs are covered

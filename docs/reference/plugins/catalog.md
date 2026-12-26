@@ -10,10 +10,10 @@ where each one runs (SoC, SBC or both). Install one by its id, for example `oc-p
 | Plugin | Id | Runs on | |
 | --- | --- | --- | --- |
 | [Hello OpenCreator](https://github.com/FlashForge-C5-Modding-Group/OpenCreator-Plugin-Example) | `hello` | SoC, SBC | Official. The example plugin: a Klippy module, a macro and a Moonraker endpoint. |
-| [Creator 5 AI](https://github.com/FlashForge-C5-Modding-Group/c5-ai) | `sep-ai` | SoC, SBC (tunneled) | Official. Print failure detection on the printer's own X2600 RISC-V core, with a web page on port 7180. On a tunneled printer it's installed on the printer and finds the SBC's Moonraker by itself. |
+| [Creator 5 AI](https://github.com/FlashForge-C5-Modding-Group/c5-ai) | `sep-ai` | SoC, SBC (on the printer) | Official. Print failure detection on the printer's own X2600 RISC-V core, with a web page on port 7180. On a tunneled printer it's installed on the printer and finds the SBC's Moonraker by itself. |
 | [Shake&Tune (numpy only)](https://github.com/FlashForge-C5-Modding-Group/numpy-shaketune) | `numpy-shaketune` | SoC | Official, experimental. Klippain Shake&Tune on the printer itself, with a numpy-only stand-in for matplotlib. Needs a lot of system resources: each graph keeps the CPU busy for about a minute and uses up to about 130 MB of memory. Needs git (`opkg install git`). Graphs go to `ShakeTune_results` next to `printer.cfg`. |
-| [eMMC expand](https://github.com/FlashForge-C5-Modding-Group/emmc-expand) | `emmc-expand` | SoC, SBC | Official. For a bigger eMMC than stock: grows `/usr/data` to use all of it, only when you run it. Installing it changes nothing: as root, `sh /usr/data/opencreator/plugins/emmc-expand/bin/emmc-expand.sh` checks, `--expand` grows it. |
-| [Screen Mirror](https://github.com/FlashForge-C5-Modding-Group/screen-mirror) | `screen-mirror` | SoC, SBC, 512 MB printers only | Official. See and touch the printer's screen from anywhere, through a link of your own. Needs a small relay first, free on Cloudflare. Whoever has the link can use the printer, so treat it like a password. |
+| [eMMC expand](https://github.com/FlashForge-C5-Modding-Group/emmc-expand) | `emmc-expand` | SoC, SBC (on the printer) | Official. For a bigger eMMC than stock: grows `/usr/data` to use all of it, only when you run it. Installing it changes nothing: as root, `sh /usr/data/opencreator/plugins/emmc-expand/bin/emmc-expand.sh` checks, `--expand` grows it. |
+| [Screen Mirror](https://github.com/FlashForge-C5-Modding-Group/screen-mirror) | `screen-mirror` | SoC, SBC (on the printer), 512 MB printers only | Official. See and touch the printer's screen from anywhere, through a link of your own. Needs a small relay first, free on Cloudflare. Whoever has the link can use the printer, so treat it like a password. |
 | [OctoEverywhere for OpenCreator](https://github.com/KidCe/opencreator-octoeverywhere) | `octoeverywhere` | SoC | Unofficial. OctoEverywhere remote access and cameras. After installing, run `sh /usr/data/opencreator/plugins/octoeverywhere/install.sh` and follow its README. |
 | [OpenCreator Display Manager](https://github.com/pappicio/display-manager) | `display-manager` | SoC, SBC | Unofficial. Switch between HelixScreen and GrumpyScreen with Klipper macros. Install Script Runner first. May slow the printer down; no support in SoC mode, including for slowdowns or MCU shutdowns. |
 | [OpenCreator Spoolman Integration](https://github.com/JayKuswahey/OpenCreator-Plugin-Spoolman) | `oc_spoolman_integration` | SoC, SBC | Unofficial. A Spoolman spool per tool through AFC, so each tool books filament on its own spool. After installing, put your Spoolman server's address in `oc-spoolman.conf` (next to `moonraker.conf`), uncomment its `[spoolman]` section, then restart Moonraker and run `FIRMWARE_RESTART`. |
@@ -56,7 +56,8 @@ the services to restart after an update. A plugin installed from a tag with `--r
 gets no entry; neither does one installed from a folder.
 
 Each catalog entry has an `id`, `name`, `author`, `description` and `url`, and optionally `requires` (as in a
-[manifest](writing.md#compatibility)), a `note` shown by `oc-plugin search`, and a `ref` to install by default.
+[manifest](writing.md#compatibility)), `install_on` for a plugin that belongs on the printer even with an SBC, a
+`note` shown by `oc-plugin search`, and a `ref` to install by default.
 Whether a plugin is official comes from its `official/` or `unofficial/` folder.
 
 To browse every plugin in the catalog, run `OC_PLUGIN_MARKET`, tap **Plugin Marketplace** in GrumpyScreen's

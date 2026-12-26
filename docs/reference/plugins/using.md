@@ -4,7 +4,8 @@ description: "Installing, updating, turning off and removing OpenCreator plugins
 
 # Using plugins
 
-Plugins are managed with `oc-plugin` over SSH:
+Plugins are managed with `oc-plugin` over SSH. With an SBC, see
+[which machine to install on](../../cfw/rpi-klipper/touchscreen.md#plugins) first.
 
 | Command | What it does |
 | --- | --- |
@@ -63,6 +64,8 @@ starts, so it stays current. Installing, updating and removing still happen over
 | `<id> isn't in the plugin catalog (oc-plugin search lists it)` | No catalog entry has that id. Check the spelling with `oc-plugin search`, or install from the git URL. |
 | `note: couldn't get the plugin catalog (...); using ...` | The printer couldn't download the catalog, so it uses the last download or the copy that came with OpenCreator. Newly listed plugins may be missing. |
 | `not installed: made for the Creator 5 Pro, not the Creator 5` (or `made for SoC installs, not SBC`) | The plugin's `requires` doesn't match this printer. `--force` installs it anyway. |
+| `not installed: it runs on the printer itself; ...` | You ran `oc-plugin` on the SBC, but this plugin belongs on the printer. SSH into the printer and install it there. |
+| `warning: Klipper and Moonraker run on the SBC, so this plugin's parts for them aren't used here. ...` | You installed it on a tunneled printer. Run the command it shows on the SBC. |
 | `warning: couldn't tell the printer model; made for the ...` | The model couldn't be read, so the model check is skipped. |
 | `git clone failed: ...` | git isn't installed, the URL is wrong, or there's no internet. git comes from Entware (`opkg install git`). |
 | `no opencreator-plugin.json ... in ...` | The repository has no manifest at its top level. |

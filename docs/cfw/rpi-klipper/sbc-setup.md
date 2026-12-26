@@ -22,7 +22,7 @@ OpenCreator's Tunneled mode [on the printer](printer-setup.md) first.
     ```
 
     This installs, in order: the tunnel repository, Fluidd, Moonraker, Kalico, the printer config,
-    the [OpenCreator Updater](#opencreator-updater) and the USB gadget service. An existing
+    the [OpenCreator Updater](#opencreator-updater), [plugins](touchscreen.md#plugins) and the USB gadget service. An existing
     `printer.cfg` is left alone. On a first install, reboot afterwards so the USB gadget comes up.
 
 === "Manual"
@@ -32,7 +32,8 @@ OpenCreator's Tunneled mode [on the printer](printer-setup.md) first.
     3. Run `sudo sh pi/setup-gadget.sh` to install the gadget service if on RPi 3B+, 4, 5 or Zero 2 W.
        On another SBC, set up a gadget tunnel based on that service.
     4. Copy the configs from `pi/config` into `~/printer_data/config` (plus `pi/kalico` if you use Kalico).
-    5. Reboot, then restart the firmware for Klipper. It should connect if you did the printer first.
+    5. For [plugins](touchscreen.md#plugins), run `sh pi/plugin-manager/install.sh` as your normal user.
+    6. Reboot, then restart the firmware for Klipper. It should connect if you did the printer first.
 
 ## OpenCreator Updater
 
