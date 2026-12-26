@@ -42,7 +42,8 @@ progress in the sidebar, dark and light mode, and 12 languages.
   them in Fluidd or Mainsail. GrumpyScreen keeps its own `grumpyscreen.cfg`, and
   changes in one don't carry over to the other.
 - **Updates** come through Moonraker's update manager, as **happyscreen**. After
-  `oc-switchscreen` installed it, the entry shows up once Moonraker restarts.
+  `oc-switchscreen` installed it, the entry shows up once Moonraker restarts. On a
+  tunneled printer, run `oc-tunneled` over SSH on the printer instead.
 - **Animated background**: it follows the season by default and pauses while
   printing. Turn it off in **Settings**, **Display** if you want the screen to
   use as little of the processor as possible.

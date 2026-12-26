@@ -67,10 +67,12 @@ What `oc-tunneled` does, in order:
    the new one.
 4. Runs the OpenCreator updater for OpenCreator's own folders.
 5. Queues new firmware for the boards that need it.
+6. Updates HappyScreen to its latest release, if it's installed. Your settings are kept, and the
+   screen restarts by itself. The update manager on your SBC can't do this.
 
 A new `oc-tunneled` and updater arrive through step 4, so a change to them only takes effect
 from the run after. If your printer had `oc-tunneled` before it could update the board
-firmware, run it twice the first time.
+firmware or HappyScreen, run it twice the first time.
 
 ### Board firmware
 
