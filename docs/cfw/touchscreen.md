@@ -41,6 +41,11 @@ progress in the sidebar, dark and light mode, and 12 languages.
 - **Its settings** are in `happyscreen.cfg` in the config folder, so you can edit
   them in Fluidd or Mainsail. GrumpyScreen keeps its own `grumpyscreen.cfg`, and
   changes in one don't carry over to the other.
+- **Speed**: from 0.6.7 on it draws with the printer's 2D graphics engine, which
+  makes scrolling smoother. OpenCreator loads
+  [the driver](https://github.com/FlashForge-C5-Modding-Group/c5-2d-module) for it at
+  startup. Without the driver the processor draws, as before. While printing it draws
+  at most 30 pictures a second, to leave the processor to Klipper.
 - **Updates** come through Moonraker's update manager, as **happyscreen**. After
   `oc-switchscreen` installed it, the entry shows up once Moonraker restarts. On a
   tunneled printer, run `oc-tunneled` over SSH on the printer instead.

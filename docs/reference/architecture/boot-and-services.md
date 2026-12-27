@@ -98,6 +98,7 @@ you with Wi-Fi and SSH.
 | `25-fluidd-macros.sh` | Once Moonraker answers, seeds Fluidd's macro categories in Moonraker's database the first time, and adds macros an update brings to their category later, without moving ones you placed. |
 | `26-fluidd-brand.sh` | Patches Fluidd 1.38 so AFC lane cards show a spool's brand from AFC, not only from Spoolman. Any other Fluidd version is left alone. |
 | `30-camera.sh` | Starts the camera streamer chosen in `camera.conf`: `mjpg_streamer`, or `ustreamer` (experimental, downloaded the first time it's chosen and checked against a pinned SHA-256). Falls back to `mjpg_streamer` when `ustreamer` keeps stopping. Sets white balance, saturation, contrast and hue. See [Camera streamer](../printer-features/camera-and-timelapse.md#camera-streamer-experimental-option). |
+| `35-2d-engine.sh` | Loads the driver for the printer's 2D graphics engine (`/dev/c5_2d`) into FlashForge's kernel, for programs that want to draw with it. The hardware watchdog is on meanwhile: if the printer hangs, it restarts and leaves that version of the driver alone. `echo off > /usr/data/opencreator/2d-engine.state` turns it off. The source is in [c5-2d-module](https://github.com/FlashForge-C5-Modding-Group/c5-2d-module). |
 | `40-grumpyscreen.sh` | Runs GrumpyScreen in a loop, if its binary is executable. It finds the touch panel's input device and uses `grumpyscreen.cfg` from the config folder, so you can edit it from the web UI. |
 | `41-helixscreen.sh` | Runs HelixScreen, if its binary is executable, on the framebuffer, turned for the portrait panel. |
 | `42-happyscreen.sh` | Runs HappyScreen in a loop, if its binary is executable, with `happyscreen.cfg` from the config folder. |
@@ -158,8 +159,8 @@ the root is read-only and its update manager runs `pip`.
 
 In tunnel mode `firmwareExe` runs `tunneled/tunneled.sh` instead of
 `startup.sh`. It runs only what the printer side needs, in order: a pending
-MCU flash, Entware, SFTP, USB (`07-usb.sh`), the eMMC clock, the clock, the
-camera, the touchscreen and plugins' startup items. It links `oc-tunneled`,
+MCU flash, Entware, SFTP, USB (`07-usb.sh`), the eMMC clock, the 2D engine's
+driver, the clock, the camera, the touchscreen and plugins' startup items. It links `oc-tunneled`,
 `oc-switchscreen` and `oc-plugin` into `/opt/bin`, then runs the socat bridge
 (`/usr/prog/c5-tunnel-socat/c5_socat.py`) in a loop. The bridge forwards the
 four boards to the SBC over USB and does the boot-stage wake that
