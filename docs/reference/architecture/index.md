@@ -21,6 +21,7 @@ read the page for the part you're working on.
 | [Firmware, installer and updates](firmware-and-updates.md) | How the MCU firmware is built and flashed, what the installer does, and how the updater keeps everything current |
 | [Interfaces](interfaces.md) | Klipper, Moonraker and the web UI, the touchscreen, Kalico's Creator 5 modules, AFC and plugins |
 | [Hardware](hardware.md) | The SoC, the four boards and how they connect, the toolheads, and temperature limits |
+| [2D graphics engine (GPU)](graphics.md) | The graphics chip in the SoC, the driver for it, checking it, turning it off, and drawing with it |
 
 ## What runs where
 

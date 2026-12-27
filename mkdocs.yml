@@ -188,6 +188,7 @@ nav:
       - Firmware, installer and updates: reference/architecture/firmware-and-updates.md
       - Interfaces: reference/architecture/interfaces.md
       - Hardware: reference/architecture/hardware.md
+      - 2D graphics engine (GPU): reference/architecture/graphics.md
     - Early boot and recovery stick: reference/early-boot.md
     - Printer Features:
       - reference/printer-features/index.md

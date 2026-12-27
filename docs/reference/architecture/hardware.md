@@ -15,10 +15,11 @@ are on [MCU development and verification](../mcu-development/pins.md).
 | --- | --- |
 | SoC | Ingenic X2600 (XBurst 2, MIPS32), two cores |
 | RAM | 512 MB or 256 MB, depending on the unit (`MemTotal` about 484,000 or 228,000 kB). See [256 MB printers](../../getting-started/installation-and-safety/256mb-printers.md) |
-| Storage | eMMC: 8 GB, or bigger on some units (64 GB on the 256 MB units seen so far; FlashForge's partition table only uses the first 8 GB, and the installer offers to grow `/usr/data`). FlashForge's kernels run it at 25 MHz in HS200 (8-bit, 1.8 V), capped by their device tree; OpenCreator raises it to 100 MHz at boot |
+| Storage | eMMC: 8 GB, or 64 GB on some units (FlashForge's partition table only uses the first 8 GB, and the installer offers to grow `/usr/data`). FlashForge's kernels run it at 25 MHz in HS200 (8-bit, 1.8 V), capped by their device tree; OpenCreator raises it to 100 MHz at boot |
 | Clock | No hardware clock: every boot starts at 1970 until the clock is set from the network |
 | Network | Wi-Fi only, from a USB adapter (`8821cu` module). A USB Ethernet adapter can be added (see [Wired Ethernet](../printer-features/network.md#wired-ethernet)) |
 | Screen | A portrait framebuffer (`/dev/fb0`) with a Goodix touch panel (`gt9xx_touch` module) |
+| Graphics | A 2D engine (Vivante GC200) that stock leaves unused. See [2D graphics engine](graphics.md) |
 | Buzzer | Driven by the SoC's PWM on PC12 through stock's `cmd_pwm` |
 | Camera | USB (Sunplus, `05a3:9230`), on `/dev/video0` |
 | Coprocessor | A coprocessor in the SoC, which stock loads with `/usr/prog/libmcu-bare.bin` (`soc_mcu` module) |
