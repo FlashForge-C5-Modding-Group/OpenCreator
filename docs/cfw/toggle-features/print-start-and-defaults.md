@@ -1,5 +1,5 @@
 ---
-description: Overriding OpenCreator's switches for one print, finding their saved state, and changing their defaults.
+description: Overriding OpenCreator's switches for one print, finding their saved state, and changing their defaults and the bed soak time.
 ---
 
 # Per-print overrides and defaults
@@ -71,3 +71,29 @@ same and lasts. If you do, put it in your own config file, see
 [Making the configs yours](../configs-guide/overrides.md#the-easy-way-your-own-config-file).
 The switch names and their normal controls are listed in
 [How to toggle features](index.md#switches).
+
+## Bed soak time
+
+The **bed_soak** switch only turns the soak on or off. How long it takes is set in
+the config, in `[creator5_toolchanger]`:
+
+| Option | Shipped value | What it does |
+| --- | --- | --- |
+| `bed_soak_minutes` | 2 | Minutes to wait once the bed is hot, 0 to 180. 0 means no wait |
+| `bed_soak_min_temp` | 45 (not in the shipped file) | Below this bed target, in °C, the soak is skipped |
+
+To change them, put them in
+[your own config file](../configs-guide/overrides.md#the-easy-way-your-own-config-file)
+and restart Klipper:
+
+```ini
+[creator5_toolchanger]
+bed_soak_minutes: 10
+```
+
+You can also edit `bed_soak_minutes` in `printer.creator5.cfg` itself. Updates keep
+your value.
+
+The time only counts while the switch is on: turn on **bed_soak** or run
+`C5_MISC_BED_SOAK_ON`. Every print then soaks, with bed leveling on or off. The console
+shows `Creator 5 bed soak: 10.0 minutes before mesh` when it starts.

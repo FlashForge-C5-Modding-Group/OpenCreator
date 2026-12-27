@@ -61,8 +61,9 @@ flowchart TD
   D -->|yes| E[For each used tool:<br/>pick up, nozzle Z, heat,<br/>flow / purge, dock]
   D -->|no| W
   E --> W[Wait for used tools<br/>to reach their preheat]
-  W --> F{Bed leveling on?}
-  F -->|yes| G[Bed soak if on,<br/>adaptive mesh]
+  W --> S[Bed soak if on,<br/>home Z again]
+  S --> F{Bed leveling on?}
+  F -->|yes| G[Adaptive mesh]
   F -->|no| H[Load saved mesh]
   G --> I[Pick up first tool, apply nozzle Z,<br/>park, other tools to idle temperature,<br/>wait for print temperature]
   H --> I
@@ -101,10 +102,11 @@ flowchart TD
    filament was put in by hand, without a load, is purged by the load amount
    (80 mm) even when both are off.
 7. Wait for every used tool to reach its preheat (re-applied, since docking
-   after priming may have left it cooler). Then clear the old mesh. When bed
-   leveling is enabled, soak the bed if **bed_soak** is on (2 minutes in the
-   supplied config, skipped below a 45 °C bed target) and create an adaptive
-   mesh. Otherwise, load the saved `default` mesh if one exists.
+   after priming may have left it cooler). Then clear the old mesh, soak the bed
+   if **bed_soak** is on (2 minutes in the supplied config, skipped below a 45 °C
+   bed target, see [Bed soak time](../../cfw/toggle-features/print-start-and-defaults.md#bed-soak-time))
+   and home Z again. When bed leveling is enabled, create an adaptive mesh.
+   Otherwise, load the saved `default` mesh if one exists.
 8. With **purge_line_all_tools** on, draw the other tools' purge lines
    (below).
 9. Select the job's initial tool. Apply its automatic nozzle Z, verify that a

@@ -12,10 +12,10 @@ installing OpenCreator, a dialog welcomes you and asks four questions:
 - **Purging:** purge each tool into the bucket at the start of every print.
 - **Clog Detection:** pause the print when a tool's filament wheel stops
   turning while filament is still loaded in it. Off by default.
-- **Bed heat soak:** before a fresh bed mesh, wait at bed temperature so the
-  plate finishes warping first: 2 minutes in the supplied config
-  (`bed_soak_minutes`), and skipped when the bed target is below 45 °C. Off
-  by default.
+- **Bed heat soak:** before Z is homed and the bed mesh, wait at bed temperature
+  so the plate finishes warping first: 2 minutes in the supplied config, which
+  [you can change](../../cfw/toggle-features/print-start-and-defaults.md#bed-soak-time),
+  and skipped when the bed target is below 45 °C. Off by default.
 
 Then it says where your tool offsets and dock positions come from and how to
 recalibrate them, and recommends recalibrating
