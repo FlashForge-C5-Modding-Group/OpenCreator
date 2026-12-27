@@ -83,7 +83,7 @@ and a web UI. It's in public beta, so it suits some people more than others.
     On stock, a broken startup script means opening the printer to recover it. CFW boots even then, and a
     recovery script on a USB stick fixes it from outside. See [Early boot and recovery stick](../reference/early-boot.md).
 
--   :material-experiment: **Want to try it out with no questions asked**
+-   :material-flask: **Want to try it out with no questions asked**
 
     ---
 
@@ -91,7 +91,7 @@ and a web UI. It's in public beta, so it suits some people more than others.
     firmware program, Klipper, boot logo and MCU firmware; *Restore backup* puts back the copies made before
     you installed. See [Uninstalling OpenCreator](installation-and-safety/going-back-to-stock.md).
 
--   :material-save: **Want a firmware that updates according to user suggestions**
+-   :material-content-save: **Want a firmware that updates according to user suggestions**
 
     ---
 

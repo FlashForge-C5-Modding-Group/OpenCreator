@@ -141,8 +141,10 @@
     sky.style.top = `${top}px`;
     ctx.clearRect(0, 0, width, skyHeight);
     barCtx.clearRect(0, 0, width, barHeight);
-    // white does not show on the light theme
-    barCtx.fillStyle = ctx.fillStyle = dark ? "#ffffff" : "#8fb3d1";
+    // white does not show on the light theme, except on the home page's banner
+    const colour = dark ? "#ffffff" : "#8fb3d1";
+    barCtx.fillStyle = colour;
+    const banner = document.querySelector(".oc-home > .oc-landing-hero")?.getBoundingClientRect();
 
     const text = document.querySelector(".md-content__inner")?.getBoundingClientRect();
     const calm = Math.exp(-seconds * 1.6); // of a flake, in the air
@@ -180,6 +182,8 @@
       const inWindow = f.y - scrollY;
       const reading = text && x > text.left && x < text.right && inWindow > text.top && inWindow < text.bottom;
       const opacity = f.opacity * Math.min((f.melts - f.y) / FADE, 1);
+      const onBanner = banner && inWindow > banner.top && inWindow < banner.bottom;
+      ctx.fillStyle = onBanner ? "#ffffff" : colour;
       dot(ctx, x, y, f.size, opacity * (reading ? 0.55 : 1));
       if (inWindow > -4 && inWindow < barHeight + 4) dot(barCtx, x, inWindow, f.size, opacity);
       return true;

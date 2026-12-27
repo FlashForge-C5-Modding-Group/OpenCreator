@@ -68,6 +68,7 @@ extra_css:
 
 extra_javascript:
   - javascripts/snow.js
+  - javascripts/race.js
 
 markdown_extensions:
   - admonition

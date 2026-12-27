@@ -1,89 +1,124 @@
 ---
 title: Home
 full_title: "Creator 5 Pro Custom Firmware (Klipper)"
-description: "Free, open-source custom firmware for the FlashForge Creator 5 Pro and Creator 5: Klipper, faster tool changes, Fluidd or Mainsail and a new touchscreen."
+description: "Modern, open-source custom firmware for the FlashForge Creator 5 Pro and Creator 5: Klipper, a new touchscreen, Fluidd or Mainsail, plugins and faster tool changes."
 hide:
+  - navigation
   - toc
 ---
 
-<div class="oc-landing" markdown>
+<div class="oc-landing oc-home" markdown>
 
 <div class="oc-landing-hero" markdown>
 
 ![OpenCreator logo](assets/logo.svg){ .oc-landing-mark }
 
-# OpenCreator <span class="oc-landing-what">Creator 5 and Creator 5 Pro custom firmware</span>
+[**Beta 2** is out: see what's new](beta-2.md){ .oc-pill }
 
-Open-source Klipper firmware for FlashForge's Creator 5 toolchangers.
+# Your <span class="oc-nowrap">Creator 5,</span> <span class="oc-nowrap">unlocked.</span>
+
+OpenCreator is modern, open-source Klipper firmware for the FlashForge Creator 5 and Creator 5 Pro.
 { .oc-lede }
 
-Kalico (Klipper) on the printer, a real toolchanger you control, AFC filament handling and
-Fluidd or Mainsail, all on the hardware you already own. Every part is open source
-and can be changed.
+A new touchscreen, full control from your browser, filament that syncs with your slicer,
+AI print monitoring and plugins, all on the hardware you already own.
 
 [Get started](getting-started/index.md){ .md-button .md-button--primary }
 [Latest release](https://github.com/FlashForge-C5-Modding-Group/OpenCreator/releases/latest){ .md-button }
 [Discord](https://discord.gg/RsdkqDtfww){ .md-button }
-[How we're different](cfw/different/index.md){ .md-button }
+
+[![HappyScreen on the printer's touchscreen during a print](assets/images/happyscreen/home-printing.png){ .oc-landing-screen width=800 height=480 }](happyscreen/index.md "HappyScreen, the touchscreen")
 
 </div>
 
-!!! tip "Beta 2"
-    OpenCreator CFW is in public beta. See [what's new in Beta 2](beta-2.md)
-    and what changes after updating.
+<div class="oc-facts">
+  <div><strong>4 of 4</strong><span>Boards on open firmware, built from source</span></div>
+  <div><strong>54&ndash;59%</strong><span>Less motor ripple, on the printer we tested</span></div>
+  <div><strong>0</strong><span>FlashForge apps or cloud services running</span></div>
+  <div><strong>12</strong><span>Languages on the touchscreen</span></div>
+</div>
 
-Running a Raspberry Pi or another SBC? [OpenCreator for SBC](cfw/rpi-klipper/index.md)
-runs the same stack there, with the printer's boards tunnelled over USB. Want to
-stay close to stock? [OpenCreator Legacy](legacy/index.md) works around
-FlashForge's software instead of replacing it.
+## A modern printer, without buying a new one
 
-## Why OpenCreator?
+The Creator 5 came out in 2026, and the hardware is there. FlashForge's software just leaves
+features out. OpenCreator adds them.
 
-<div class="grid cards" markdown>
+<div class="grid cards oc-three oc-tiles" markdown>
 
--   :material-printer-3d-nozzle:{ .lg .middle } **Kalico on the printer**
-
-    ---
-
-    A Klipper fork with MPC heater tuning, input shaper graphs drawn on the
-    printer, power loss recovery and timelapse.
-
--   :material-swap-horizontal-bold:{ .lg .middle } **A real Klipper toolchanger**
+-   :material-gesture-tap:{ .lg .middle } **A touchscreen that's nice to use**
 
     ---
 
-    Switch heads with `T0`–`T3` with no extra software, load several tools in one go, and calibrate
-    one nozzle without redoing all four.
-    [See how fast it changes](cfw/different/index.md)
+    [HappyScreen](happyscreen/index.md) has previews of your prints, light and dark mode,
+    smooth scrolling and a home page you arrange yourself.
+
+    ![HappyScreen's control page with coloured tiles](assets/images/happyscreen/control.png){ .oc-tile-shot loading=lazy }
+
+-   :material-monitor-dashboard:{ .lg .middle } **Everything from your browser**
+
+    ---
+
+    Fluidd or Mainsail on any phone or computer at home: camera, files, macros,
+    timelapses and every setting. No app and no account.
+
+-   :material-eye-check:{ .lg .middle } **AI that watches your print**
+
+    ---
+
+    [Creator 5 AI](reference/plugins/catalog.md) looks for failures and can pause the
+    print. It runs on the printer itself, not in a cloud. An optional plugin, in testing.
+
+-   :material-swap-horizontal-bold:{ .lg .middle } **Faster tool changes**
+
+    ---
+
+    As little as 3 seconds, where stock takes about 6. [Watch it](cfw/different/index.md#up-to-2x-faster-toolchanges)
+
+    <span class="oc-race"><span class="oc-race-lane oc-race-ours"><b>OpenCreator</b><strong>3 s</strong><span class="oc-race-track"><i></i></span></span><span class="oc-race-lane"><b>Stock</b><strong>6 s</strong><span class="oc-race-track"><i></i></span></span></span>
+
+-   :material-volume-low:{ .lg .middle } **Quieter, smoother motors**
+
+    ---
+
+    The mainboard cancels each motor's own ripple as it moves. The printer
+    [calibrates it by itself](reference/motor-noise/index.md) in about 5 minutes.
+
+-   :material-update:{ .lg .middle } **Updates that keep your settings**
+
+    ---
+
+    Update from the web page. New configs are merged into yours, and what you changed
+    [stays changed](cfw/configs-guide/updates.md), down to the firmware on every board.
 
 -   :material-printer-3d:{ .lg .middle } **Filament that knows itself**
 
     ---
 
-    AFC with toolchanger support, ACE Pro auto feed and load, and material and
-    colour synced into OrcaSlicer like an AMS.
+    Material and colour of every tool show up in OrcaSlicer, like with an AMS. AFC handles
+    the loading, and an [ACE Pro](cfw/ace/index.md) feeds each head on its own.
 
--   :material-monitor-dashboard:{ .lg .middle } **Fluidd, Mainsail and HappyScreen**
+    ![HappyScreen's filament page with four ACE lanes and three heads](assets/images/happyscreen/filament.png){ .oc-tile-shot loading=lazy }
 
-    ---
-
-    Full web control, so the touchscreen is optional. A faster camera stream,
-    SFTP, 3MF uploads and [wired Ethernet](reference/printer-features/network.md#wired-ethernet)
-    with a USB adapter come with it.
-
--   :material-code-braces:{ .lg .middle } **Open and editable**
+-   :material-chart-bell-curve:{ .lg .middle } **Tuned on the printer**
 
     ---
 
-    Plain Klipper configs, toggles for every behaviour and a plugin system.
-    [Every repository](reference/project-layout.md) is on GitHub.
+    Input shaper with its graphs, MPC heater tuning and offsets for a single nozzle,
+    [without a PC](reference/printer-features/calibration.md).
 
--   :material-account-group:{ .lg .middle } **Active community**
+-   :material-puzzle:{ .lg .middle } **Plugins**
 
     ---
 
-    Developers and Creator 5 owners in one place, for help, testing and what's
-    next. [Join the Discord](https://discord.gg/RsdkqDtfww)
+    Remote access, notifications, Spoolman and more from a
+    [catalog](reference/plugins/catalog.md), each with one command. Or write your own.
+
+-   :material-code-braces:{ .lg .middle } **Open, with people behind it**
+
+    ---
+
+    [Every repository](reference/project-layout.md) is on GitHub, and developers and
+    owners talk on [Discord](https://discord.gg/RsdkqDtfww).
 
 </div>
 
@@ -132,8 +167,8 @@ still in testing.
 <div class="oc-shots" markdown>
 
 [![OpenCreator boot logo on the Creator 5 screen](assets/images/oc-boot-logo.jpg){ loading=lazy }](assets/images/oc-boot-logo.jpg "Boot logo")
-[![HappyScreen home screen with nozzle, bed, filament, fan and light widgets](assets/images/happyscreen-home.png){ loading=lazy }](assets/images/happyscreen-home.png "HappyScreen home")
-[![HappyScreen filament page with four ACE lanes and three heads](assets/images/happyscreen-filament.png){ loading=lazy }](assets/images/happyscreen-filament.png "HappyScreen filament")
+[![HappyScreen's file list with a preview of each print](assets/images/happyscreen/files.png){ loading=lazy }](assets/images/happyscreen/files.png "HappyScreen files")
+[![HappyScreen during a print, with progress, temperatures and a pause button](assets/images/happyscreen/printing.png){ loading=lazy }](assets/images/happyscreen/printing.png "HappyScreen printing")
 
 </div>
 

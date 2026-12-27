@@ -106,7 +106,7 @@
   padding-bottom: 0.75rem;
   background: var(--oc-tools) left bottom / 4.8rem 0.28rem no-repeat;
 }
-[data-md-color-scheme="slate"] .md-typeset h1 {
+[data-md-color-scheme="slate"] .md-typeset :is(h1, h2, h3) {
   color: #e9ecf1;
 }
 .md-typeset h2 {
@@ -165,9 +165,11 @@
   display: none;
 }
 .md-typeset .oc-landing-hero {
+  position: relative;
+  overflow: hidden;
   margin: 0 0 2rem;
-  padding: 2.6rem 2.4rem 2.2rem;
-  border-radius: 0.6rem;
+  padding: 2.6rem 2.4rem 2.4rem;
+  border-radius: 0.8rem;
   background: var(--oc-graphite);
   color: #dfe3ea;
 }
@@ -195,8 +197,60 @@
   border-color: rgba(255, 255, 255, 0.7);
 }
 [data-md-color-scheme="slate"] .md-typeset .oc-landing-hero {
-  background: #1d2638;
+  background:
+    radial-gradient(circle at 88% 8%, rgba(255, 87, 34, 0.3), transparent 42%),
+    radial-gradient(circle at 4% 100%, rgba(108, 123, 255, 0.2), transparent 45%),
+    #1d2638;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+/* The four tools again, along its lower edge; one of them is light mode's orange */
+[data-md-color-scheme="slate"] .md-typeset .oc-landing-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 0.25rem;
+  background: var(--oc-tools);
+}
+/* The printer's screen: beside the text where there is room, else below it */
+.oc-landing {
+  container-type: inline-size;
+}
+.md-typeset .oc-landing-hero > p:has(.oc-landing-screen) {
+  max-width: 28rem;
+  margin: 1.8rem 0 0;
+}
+.md-typeset img.oc-landing-screen {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  border: 0.45rem solid #0b0e14;
+  border-radius: 0.8rem;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 1.2rem 2.4rem rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s;
+}
+.md-typeset a:hover > img.oc-landing-screen {
+  transform: translateY(-3px);
+}
+@container (min-width: 40rem) {
+  .md-typeset .oc-landing-hero:has(.oc-landing-screen) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 2rem;
+  }
+  .md-typeset .oc-landing-hero > p:has(.oc-landing-screen) {
+    grid-area: 1 / 2 / span 6;
+    align-self: center;
+    margin: 0;
+  }
+  /* margins in a grid add up */
+  .md-typeset .oc-landing-hero:has(.oc-landing-screen) p.oc-lede {
+    margin-bottom: 0;
+    font-size: 1rem;
+  }
+  .md-typeset .oc-landing-hero:has(.oc-landing-screen) > p:not(.oc-lede) {
+    margin-bottom: 0;
+  }
 }
 .md-typeset .oc-landing-hero > p {
   max-width: 34rem;
@@ -213,12 +267,6 @@
   line-height: 1;
   color: #fff;
   background: none;
-}
-.md-typeset .oc-landing-hero .oc-landing-what {
-  display: block;
-  margin-top: 0.4em;
-  font-size: 0.42em;
-  line-height: 1.2;
 }
 .md-typeset .oc-landing-hero .headerlink {
   display: none;
@@ -256,32 +304,34 @@
   margin-top: 2.4rem;
 }
 
-/* Feature cards: each topped with the next tool's colour, lifting on hover */
+/* Feature cards: top and icon in the next tool's colour, lifting on hover */
 .md-typeset .grid {
   grid-gap: 0.8rem;
 }
 .md-typeset .grid.cards > ul > li {
+  padding: 1rem 1.1rem;
   border: 1px solid var(--md-default-fg-color--lightest);
   border-top: 0.2rem solid var(--card, var(--oc-t0));
-  border-radius: 0.3rem;
-  background: var(--md-default-bg-color);
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.035); /* the snow shows through */
   box-shadow: none;
   transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
 }
 [data-md-color-scheme="default"] .md-typeset .grid.cards > ul > li {
-  background: #fff;
+  background: rgba(255, 255, 255, 0.75);
 }
 .md-typeset .grid.cards > ul > li:nth-child(4n + 2) { --card: var(--oc-t1); }
 .md-typeset .grid.cards > ul > li:nth-child(4n + 3) { --card: var(--oc-t2); }
 .md-typeset .grid.cards > ul > li:nth-child(4n + 4) { --card: var(--oc-t3); }
 .md-typeset .grid.cards > ul > li:hover {
-  border-color: var(--md-default-fg-color--lighter);
+  border-color: color-mix(in srgb, var(--card, var(--oc-t0)) 65%, transparent);
   border-top-color: var(--card, var(--oc-t0));
   box-shadow: var(--md-shadow-z2);
   transform: translateY(-2px);
 }
 @media (prefers-reduced-motion: reduce) {
-  .md-typeset .grid.cards > ul > li:hover { transform: none; }
+  .md-typeset .grid.cards > ul > li:hover,
+  .md-typeset a:hover > img.oc-landing-screen { transform: none; }
 }
 .md-typeset .grid.cards > ul > li > hr {
   display: none;
@@ -293,9 +343,15 @@
 .md-typeset .grid.cards > ul > li > p:first-child a {
   text-decoration: none;
 }
-.md-typeset .grid.cards .lg {
-  font-size: 1.5em;
+.md-typeset .grid.cards > ul > li > p:first-child .twemoji {
+  box-sizing: content-box;
+  vertical-align: middle;
+  margin-right: 0.3rem;
+  padding: 0.3rem;
+  border-radius: 0.4rem;
+  font-size: 1.3em;
   color: var(--card, var(--oc-t0));
+  background: color-mix(in srgb, var(--card, var(--oc-t0)) 16%, transparent);
 }
 @media screen and (min-width: 60em) {
   .md-typeset .grid.cards.oc-three {
@@ -305,9 +361,181 @@
 
 @media screen and (max-width: 44.9375em) {
   .md-typeset .oc-landing-hero { padding: 1.8rem 1.3rem 1.6rem; }
-  .md-typeset .oc-landing-hero h1 { font-size: 2rem; }
+  .md-typeset .oc-landing-hero h1 { font-size: min(2rem, 11cqi); }
   .md-typeset .oc-landing-hero p.oc-lede { font-size: 1rem; }
   .md-typeset .oc-landing-hero img.oc-landing-mark { width: 4.2rem; }
+}
+
+/* ---- Home page: hero from edge to edge, the facts and the tiles ---- */
+.oc-home {
+  --bleed: calc(50vw - 50%);
+  margin-top: -2.6rem; /* up to the header */
+}
+/* 50vw counts the scrollbar too */
+.md-main:has(.oc-home) {
+  overflow-x: clip;
+}
+.md-typeset .oc-home > .oc-landing-hero {
+  margin: 0 calc(-1 * var(--bleed)) 3rem;
+  padding: 3.4rem var(--bleed) 3.6rem;
+  border-radius: 0;
+  box-shadow: none;
+}
+/* Its background is behind the snow (z-index -1), so that it falls through here too */
+[data-md-color-scheme] .md-typeset .oc-home > .oc-landing-hero {
+  background: none;
+}
+.oc-home > .oc-landing-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(135deg, #ff5722 0%, #ff8a3d 100%);
+}
+[data-md-color-scheme="slate"] .oc-home > .oc-landing-hero::before {
+  background:
+    radial-gradient(ellipse at 82% 30%, rgba(255, 87, 34, 0.55), transparent 48%),
+    radial-gradient(ellipse at 0% 100%, rgba(108, 123, 255, 0.32), transparent 50%),
+    #161d2c;
+}
+.md-typeset .oc-home h1 {
+  margin: 1rem 0 1.2rem;
+  font-size: clamp(2.3rem, 7.4cqi, 4.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+.oc-nowrap {
+  white-space: nowrap;
+}
+.md-typeset .oc-home .oc-landing-hero .oc-landing-mark {
+  width: 4.2rem;
+}
+.md-typeset .oc-home .oc-pill {
+  display: inline-block;
+  padding: 0.2rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 2rem;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 0.72rem;
+  text-decoration: none;
+}
+.md-typeset .oc-home .oc-pill:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.md-typeset .oc-home .oc-landing-hero .md-button {
+  padding: 0.7em 1.8em;
+  font-size: 0.85rem;
+}
+.md-typeset .oc-home > h2 {
+  font-size: clamp(1.4rem, 3.6cqi, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Tiles: one with a picture is two wide */
+.md-typeset .oc-tiles img.oc-tile-shot {
+  display: block;
+  width: 100%;
+  border: 0.3rem solid #0b0e14;
+  border-radius: 0.6rem;
+}
+@container (min-width: 36rem) {
+  .md-typeset .oc-tiles {
+    grid-auto-flow: dense;
+  }
+  .md-typeset .oc-tiles > ul > li:has(.oc-tile-shot) {
+    display: grid;
+    grid-column: span 2;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 1.4rem;
+  }
+  .md-typeset .oc-tiles > ul > li > p:has(.oc-tile-shot) {
+    grid-area: 1 / 2 / span 2;
+    align-self: center;
+    margin: 0;
+  }
+}
+
+/* A lane is six seconds long, and both bars grow at the speed of a clock, once.
+   javascripts/race.js starts them; without it they are at the finish. */
+.oc-race {
+  display: block;
+}
+.oc-race-lane {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 1rem;
+  align-items: end;
+  margin-top: 0.6rem;
+}
+.oc-race-track {
+  grid-column: 1 / -1;
+  height: 0.8rem;
+  border-radius: 0.4rem;
+  background: var(--md-default-fg-color--lightest);
+  overflow: hidden;
+}
+.oc-race-track i {
+  display: block;
+  height: 100%;
+  border-radius: 0.4rem;
+  background: var(--oc-plan);
+  transform-origin: left;
+}
+.oc-race-ours .oc-race-track i {
+  width: 50%;
+  background: linear-gradient(90deg, #ff5722, #ff8a3d);
+}
+.oc-race.ready .oc-race-track i {
+  transform: scaleX(0);
+}
+.oc-race.go .oc-race-track i {
+  transform: none;
+  transition: transform 6s linear;
+}
+.oc-race.go .oc-race-ours .oc-race-track i {
+  transition-duration: 3s;
+}
+.oc-race-lane strong {
+  font-family: var(--oc-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.oc-race-ours strong {
+  color: var(--oc-orange);
+}
+
+.oc-facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.6rem;
+  margin: 2.6rem 0;
+}
+.oc-facts > div {
+  padding-top: 0.8rem;
+  border-top: 0.25rem solid var(--oc-t0);
+}
+.oc-facts > div:nth-child(2) { border-color: var(--oc-t1); }
+.oc-facts > div:nth-child(3) { border-color: var(--oc-t2); }
+.oc-facts > div:nth-child(4) { border-color: var(--oc-t3); }
+.oc-facts strong {
+  display: block;
+  font-family: var(--oc-display);
+  font-size: clamp(1.4rem, 4.3cqi, 2.3rem);
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+  letter-spacing: -0.03em;
+}
+[data-md-color-scheme="slate"] :is(.oc-facts, .oc-race-lane:not(.oc-race-ours)) strong {
+  color: #e9ecf1;
+}
+@container (max-width: 40rem) {
+  .oc-facts { grid-template-columns: 1fr 1fr; }
+  .oc-facts strong { font-size: clamp(1.4rem, 7.4cqi, 2.3rem); }
 }
 
 /* ---- Tables ---- */
@@ -402,6 +630,11 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0.8rem;
+}
+.md-typeset .oc-shots img {
+  width: 100%;
+  aspect-ratio: 5 / 3;
+  object-fit: cover;
 }
 .md-typeset .oc-shots img,
 .md-typeset img.oc-side-shot {
@@ -510,7 +743,7 @@
   .md-content { max-width: none; }
 }
 
-/* javascripts/snow.js: behind text, photos and cards */
+/* javascripts/snow.js: behind text and photos */
 .snow,
 .snow-bar {
   position: absolute;
