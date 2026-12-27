@@ -70,19 +70,26 @@ flowchart TD
 
 ## Boot progress screen
 
-When `driver.sh` starts OpenCreator, it also starts `bootlogo.sh`. Stock has already shown the boot logo (`/usr/prog/logo.jpeg`). The script draws the same logo with a status line and a bar, and moves on as each stage is reached. It never goes back a stage.
+When `driver.sh` starts OpenCreator, it also starts `bootlogo.sh`. Stock has already shown the boot logo (`/usr/prog/logo.jpeg`). The script follows the start, and a small program, `bootscreen`, draws the logo with a text and a moving bar.
 
-| Stage | Status on screen | Reached when |
-| --- | --- | --- |
-| 0 | Starting up | `driver.sh` starts OpenCreator |
-| 1 | Preparing the system | `/etc` is mounted |
-| 2 | Starting OpenCreator | `firmwareExe` took the boot lock |
-| 3 | Starting services | `startup.sh` is launching the startup scripts |
-| 4 | Starting the touchscreen | `40-grumpyscreen.sh`, `41-helixscreen.sh` or `42-happyscreen.sh` was launched |
+| Text | Shown when |
+| --- | --- |
+| Starting up | `driver.sh` starts OpenCreator |
+| Preparing the system | `/etc` is mounted |
+| Starting OpenCreator | `firmwareExe` took the boot lock |
+| Updating board firmware, don't switch the printer off | firmware left for this power-on is being flashed |
+| Starting services | `startup.sh` (or `tunneled.sh`) is launching the scripts |
+| Starting the touchscreen | the touchscreen's program is about to start |
 
-It stops when HappyScreen, GrumpyScreen, HelixScreen or the boot video runs, when tunneled mode takes the boot, or after 3 minutes. A boot that `app_startup.sh` takes over shows no progress. If the screen stays on one stage, that's roughly where the boot stopped: check the [logs](#logs). On a custom kernel the script also turns off the boot messages it would otherwise print over the frames.
+The bar keeps moving until the touchscreen's program draws. A start that `app_startup.sh` takes over shows no progress.
 
-The frames are made with `tools/gen-bootlogo.py` in opencreator-fs.
+**If it stays on one text**, that's roughly where the start stopped:
+
+- **Updating board firmware** takes up to a minute for all four boards, and longer when one doesn't answer. Don't switch the printer off. A board that didn't take it is tried again at the next 2 power-ons.
+- **Starting the touchscreen** and the bar stops moving: the touchscreen's program didn't start. The rest of the printer still works, also over the network. Check `/tmp/happyscreen.log`, or the log of the screen you use.
+- **Anything else:** check the [logs](#logs).
+
+On a custom kernel the script also turns off the boot messages, which would show through. The program's source is in `tools/bootscreen` in opencreator-fs.
 
 ## Writable root folders and swap (OpenCreator kernel)
 
@@ -150,7 +157,7 @@ If the printer has no network at all, a recovery stick with the log script above
 | `/usr/prog/module/driver.sh` | the early boot hook stock runs at S11 | the installer, then the updater from `opencreator-fs` `firmware/driver.sh`; removed again by a rollback to stock |
 | `/usr/prog/PROGRAM/software/firmwareExe` | OpenCreator's launcher (Wi-Fi, then the startup scripts) | the installer and the updater |
 | `/usr/data/opencreator/firmware/` | the copies of both they install from | the installer and the updater |
-| `/usr/data/opencreator/firmware/bootlogo.sh` and `bootlogo/` | the boot progress screen and its frames | the updater |
+| `/usr/data/opencreator/firmware/bootlogo.sh` and `bootscreen` | the boot progress screen: what it says, and the program that draws it | the updater |
 
 ## Logs
 

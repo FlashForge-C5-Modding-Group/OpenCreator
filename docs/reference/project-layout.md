@@ -62,7 +62,7 @@ Details: [Firmware, installer and updates](architecture/firmware-and-updates.md)
 | `kalico/` | Extra Kalico config (`printer.kalico_mpc.cfg`) |
 | `config-docs/` | Technical notes per feature (`CREATOR5_*.md`, `UPDATER.md`, `MOONRAKER_REPO.md`) |
 | `tests/` | Python `unittest` tests for the macros, the updater, the plugin manager, the MCU flasher and the Moonraker components |
-| `tools/gen-bootlogo.py` | Renders the boot progress frames (needs Pillow) |
+| `tools/bootscreen/` | The program that draws the boot progress screen, and its build |
 | `.github/` | The release workflow ([below](#releases)) |
 
 Where each file ends up on the printer is on

@@ -86,8 +86,10 @@ and the stock tools into `/usr/data/opencreator/mcu-flash-pending/` with a
 At the next power-on, `startup.sh` (or `tunneled.sh`) runs it before
 anything talks to the boards. It checks the files against `SHA256SUMS`,
 tries each board up to 3 times, and removes the folder once all boards
-flashed. It gives up after 3 boots, so a board that never takes it can't
-stall every start. Log: `/usr/data/logs/oc-mcu-flash-pending.log`.
+flashed. Boards that took it aren't flashed again at the next start. A
+flasher that takes longer than 60 s is stopped, and it gives up after 3
+boots, so a board that never takes it can't stall every start. The screen
+says "Updating board firmware, don't switch the printer off" meanwhile. Log: `/usr/data/logs/oc-mcu-flash-pending.log`.
 
 While a flash is queued, the updater doesn't flash live: the queued flash
 owns the boards.

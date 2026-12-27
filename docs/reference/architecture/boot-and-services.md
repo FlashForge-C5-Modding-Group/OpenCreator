@@ -70,7 +70,8 @@ you with Wi-Fi and SSH.
 
 1. If the updater or installer left an MCU flash for this power-on
    (`/usr/data/opencreator/mcu-flash-pending/flash.sh`), it runs it first,
-   while the boards still sit in their boot stage. See
+   while the boards still sit in their boot stage. The screen says so, and a
+   flasher that gets stuck is stopped after 60 s. See
    [Firmware, installer and updates](firmware-and-updates.md#flashing-at-power-on).
 2. Starts every `startup/scripts/*.sh` in name order, each in the background
    with its output in `/tmp/<script>.log`. The scripts run side by side, so
