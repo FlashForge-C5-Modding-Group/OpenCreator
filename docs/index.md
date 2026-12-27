@@ -20,7 +20,7 @@ hide:
 OpenCreator is modern, open-source Klipper firmware for the FlashForge Creator 5 and Creator 5 Pro.
 { .oc-lede }
 
-A new touchscreen, full control from your browser, filament that syncs with your slicer,
+A new touchscreen, full control from your browser, filament that syncs with OrcaSlicer,
 AI print monitoring and plugins, all on the hardware you already own.
 
 [Get started](getting-started/index.md){ .md-button .md-button--primary }
@@ -90,12 +90,13 @@ features out. OpenCreator adds them.
     Update from the web page. New configs are merged into yours, and what you changed
     [stays changed](cfw/configs-guide/updates.md), down to the firmware on every board.
 
--   :material-printer-3d:{ .lg .middle } **Your slicer knows what's loaded**
+-   :material-printer-3d:{ .lg .middle } **OrcaSlicer knows what's loaded**
 
     ---
 
-    Set each tool's material and colour on the touchscreen, and they show up in
-    OrcaSlicer, like with an AMS. If you have an [ACE Pro](cfw/ace/index.md), it works too.
+    Stock only syncs filament with Flash Studio, and without brands. Here you set each tool's
+    material, colour and brand, any brand, and they sync to OrcaSlicer like with an AMS.
+    If you have an [ACE Pro](cfw/ace/index.md), it works too.
 
     ![HappyScreen's filament page with a spool for each of the four heads](assets/images/happyscreen/filament-heads.png){ .oc-tile-shot loading=lazy }
 
