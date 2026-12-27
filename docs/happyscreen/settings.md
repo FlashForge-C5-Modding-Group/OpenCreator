@@ -26,8 +26,8 @@ Turn it off if the screen should use as little of the processor as possible.
 [![Language and clock settings](../assets/images/happyscreen/language.png){ .oc-shot loading=lazy }](../assets/images/happyscreen/language.png)
 
 HappyScreen speaks English (US and Canada), German, Spanish, French, Italian, Dutch,
-Polish, Romanian, Czech, Russian, Ukrainian and Japanese. On **Auto** it follows
-Fluidd or Mainsail.
+Polish, Romanian, Czech, Russian, Ukrainian, Japanese and Indonesian. On **Auto** it
+follows Fluidd or Mainsail.
 
 The clock follows the printer's time zone, or the one you choose.
 

@@ -26,7 +26,7 @@ binary as executable again, which would otherwise start two screens.
 
 [HappyScreen](../happyscreen/index.md) is the recommended screen. It has a home
 screen you can arrange, a filament page for every head and ACE lane, printing
-progress in the sidebar, dark and light mode, and 12 languages.
+progress in the sidebar, dark and light mode, and 13 languages.
 [Its own section](../happyscreen/index.md) shows what each page does.
 
 !!! warning "New"

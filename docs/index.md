@@ -35,7 +35,7 @@ AI print monitoring and plugins, all on the hardware you already own.
   <div><strong>4 of 4</strong><span>Boards on open firmware, built from source</span></div>
   <div><strong>54&ndash;59%</strong><span>Less motor ripple, on the printer we tested</span></div>
   <div><strong>0</strong><span>FlashForge apps or cloud services running</span></div>
-  <div><strong>12</strong><span>Languages on the touchscreen</span></div>
+  <div><strong>13</strong><span>Languages on the touchscreen</span></div>
 </div>
 
 ## A modern printer, without buying a new one

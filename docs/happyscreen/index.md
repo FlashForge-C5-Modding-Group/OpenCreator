@@ -33,7 +33,7 @@ Klipper printers.
   on what it is for.
 - **Your look:** a home screen you arrange yourself, dark and light mode, your own
   colours, animated backgrounds and a screensaver.
-- **12 languages.**
+- **13 languages.**
 - **Any screen size:** the same program fits a small 480x272 screen, an 800x480
   one and a screen that hangs upright.
 
