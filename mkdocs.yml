@@ -130,7 +130,6 @@ nav:
       - Slicer troubleshooting: getting-started/slicer-config/troubleshooting.md
     - Troubleshooting: getting-started/troubleshooting.md
     - Frequently asked questions: getting-started/faq.md
-  - OpenCreator Legacy: legacy/index.md
   - OpenCreator CFW:
     - Overview: cfw/index.md
     - Feature status: cfw/status.md
@@ -164,6 +163,7 @@ nav:
       - Multiplexing: cfw/ace/multiplexing.md
       - Spool tags and firmware: cfw/ace/tags-and-firmware.md
       - Troubleshooting: cfw/ace/troubleshooting.md
+    - OpenCreator Legacy: legacy/index.md
   - HappyScreen:
     - happyscreen/index.md
     - Home screen and printing: happyscreen/printing.md
