@@ -59,7 +59,7 @@ a name and an icon made from its own name.
 | --- | --- |
 | `[ui]` | Everything about the screen itself: language, timeouts, home pages, sidebar, clock, presets |
 | `[theme]` | `mode: dark` or `light`, `primary_colour` and the other colours |
-| `[moonraker]` | `host` and `port`, and `host_2` and `port_2` for a second printer |
+| `[moonraker]` | `host` and `port`, then `host_2` and `port_2`, `host_3` and `port_3` and so on for more printers. `use` is the number of the one it shows |
 | `[default_macros]` | What the cooldown, extrude, retract, load and unload buttons run |
 | `[commands]` | Shell commands for restarting the screen, factory reset, the support ZIP and Wi-Fi. Without one, its button is hidden |
 | `[mmu]` | The materials and brands offered for a spool |

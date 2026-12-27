@@ -14,7 +14,7 @@ The page below Print in the sidebar has everything for working on the printer.
 | Move | Homes and moves the head and the bed. A map of the bed lets you tap where the head should go |
 | Extruder | Heats a tool and pushes or pulls filament |
 | Preheat | Heats the nozzle, the bed or both for a material |
-| Fans | Shows each fan you can control with its speed, and sets them |
+| Fans | The tile shows each fan you can control with its speed. The page sets them, and also lists the ones that run by themselves |
 | Fine Tune | Speed, flow, Z offset and pressure advance |
 | Macros | Your macro buttons. Hold one that has a small gear for its settings |
 | Console | What Klipper says, and a line to send G-code |

@@ -1,6 +1,6 @@
 ---
 full_title: "HappyScreen settings: look, language, network, updates"
-description: "Dark and light mode, colours, languages, network, two printers and updates in HappyScreen."
+description: "Dark and light mode, colours, languages, network, several printers and updates in HappyScreen."
 ---
 
 # Settings
@@ -34,8 +34,8 @@ The clock follows the printer's time zone, or the one you choose.
 ## Network and printers
 
 **Settings**, **Network** joins Wi-Fi and shows the address. **Change** next to the
-printer sets which Moonraker the screen connects to. It can keep two printers and
-switch between them.
+printer sets which Moonraker the screen connects to. It keeps as many printers as you
+add and switches between them.
 
 ## Updates
 
