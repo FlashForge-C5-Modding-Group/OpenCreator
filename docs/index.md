@@ -90,14 +90,14 @@ features out. OpenCreator adds them.
     Update from the web page. New configs are merged into yours, and what you changed
     [stays changed](cfw/configs-guide/updates.md), down to the firmware on every board.
 
--   :material-printer-3d:{ .lg .middle } **Filament that knows itself**
+-   :material-printer-3d:{ .lg .middle } **Your slicer knows what's loaded**
 
     ---
 
-    Material and colour of every tool show up in OrcaSlicer, like with an AMS. AFC handles
-    the loading, and an [ACE Pro](cfw/ace/index.md) feeds each head on its own.
+    Set each tool's material and colour on the touchscreen, and they show up in
+    OrcaSlicer, like with an AMS. If you have an [ACE Pro](cfw/ace/index.md), it works too.
 
-    ![HappyScreen's filament page with four ACE lanes and three heads](assets/images/happyscreen/filament.png){ .oc-tile-shot loading=lazy }
+    ![HappyScreen's filament page with a spool for each of the four heads](assets/images/happyscreen/filament-heads.png){ .oc-tile-shot loading=lazy }
 
 -   :material-chart-bell-curve:{ .lg .middle } **Tuned on the printer**
 
