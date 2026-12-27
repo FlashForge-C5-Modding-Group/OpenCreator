@@ -32,6 +32,7 @@ OpenCreator adds three Moonraker components, kept in
 
 | Component | What it does |
 | --- | --- |
+| `opencreator_usb` | Mounts a USB drive as the `usb` folder of the G-code files, and copies a file to the printer before printing it. See [USB drive](../printer-features/usb-drive.md) |
 | `opencreator_3mf` | Accepts sliced 3MF uploads (OrcaSlicer or Bambu Studio `gcode.3mf`) in the G-code folder by repacking them as UFP, which Moonraker already unpacks |
 | `opencreator_machine` | A machine provider for the printer. Moonraker would take FlashForge's busybox init for a container and block reboot and shutdown, and couldn't restart Klipper or itself. This one reboots and powers off with busybox's commands, restarts Klipper by stopping Klippy so `10-klipper.sh` starts it again, and lets Moonraker restart itself. |
 | `opencreator_cancel` | Cancels during print start. A cancel normally waits for the running command, and print start is one long command; this sends an interrupt as soon as Moonraker announces the cancel, and print start stops at its next step. |

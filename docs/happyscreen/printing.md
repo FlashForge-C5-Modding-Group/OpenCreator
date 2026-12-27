@@ -36,7 +36,8 @@ a way back to the original home screen.
 ## Files
 
 Files show their picture, material, print time and weight, and how the last print of
-each one went. Sort them by date or name, or search. A USB drive gets its own tab.
+each one went. Sort them by date or name, or search. A [USB drive](../reference/printer-features/usb-drive.md)
+gets its own tab.
 
 <div class="oc-shots" markdown>
 

@@ -201,6 +201,7 @@ nav:
       - Camera and timelapse: reference/printer-features/camera-and-timelapse.md
       - Sensors and safety: reference/printer-features/sensors-and-safety.md
       - Wired Ethernet: reference/printer-features/network.md
+      - USB drive: reference/printer-features/usb-drive.md
       - Other features: reference/printer-features/other-features.md
     - Print workflow:
       - reference/print-workflow/index.md
