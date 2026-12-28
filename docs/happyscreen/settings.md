@@ -21,6 +21,10 @@ colours, the animated background, the screen timeout and the screensaver.
 The background follows the season unless you pick one, and stands still while printing.
 Turn it off if the screen should use as little of the processor as possible.
 
+The Android app has two more switches there. **Keep the screen on** stops the phone from
+turning its screen off while HappyScreen is open. **Draw with the GPU** makes scrolling
+smoother and takes more memory; turn it off if something looks wrong. Both are on by default.
+
 ## Language and clock
 
 [![Language and clock settings](../assets/images/happyscreen/language.png){ .oc-shot loading=lazy }](../assets/images/happyscreen/language.png)
