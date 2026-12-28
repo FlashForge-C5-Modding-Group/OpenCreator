@@ -75,6 +75,6 @@ All of these are in `[ui]`:
 | `display_sleep_sec` | Seconds until the screen turns off, `-1` for never |
 | `display_sleep_backlight` | `true` turns the backlight off too |
 | `chamber_temp_sensor` | The sensor shown as the chamber on the print page |
-| `preheat_presets` | `PLA 220/60, PETG 240/75` and so on |
+| `preheat_presets` | `PLA 220/60, ABS 250/100/65` and so on: nozzle, bed and, on a printer with a chamber heater, the chamber. Without the third number it's 60 for ABS, ASA, PC and PA and off for the rest |
 | `extruder_select_tool_change` | `true` picks a tool up with its `T` macro, `false` only activates its extruder |
 | `log_level` | `info`, `debug` or `trace` |

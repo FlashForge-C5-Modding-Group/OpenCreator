@@ -13,7 +13,7 @@ The page below Print in the sidebar has everything for working on the printer.
 | --- | --- |
 | Move | Homes and moves the head and the bed. A map of the bed lets you tap where the head should go |
 | Extruder | Heats a tool and pushes or pulls filament |
-| Preheat | Heats the nozzle, the bed or both for a material |
+| Preheat | Heats the nozzles, the bed and the chamber for a material, see [Preheat](#preheat) |
 | Fans | The tile shows each fan you can control with its speed. The page sets them, and also lists the ones that run by themselves |
 | Fine Tune | Speed, flow, Z offset and pressure advance |
 | Macros | Your macro buttons. Hold one that has a small gear for its settings |
@@ -39,6 +39,24 @@ The page below Print in the sidebar has everything for working on the printer.
 in the same window.
 
 [![Choosing a tile's colour](../assets/images/happyscreen/tile-colours.png){ .oc-shot loading=lazy }](../assets/images/happyscreen/tile-colours.png)
+
+## Preheat
+
+The cards at the top show the heaters. The framed ones are heated when you tap a
+material: tap a card to include it or leave it out. At first that is the tool in use,
+the bed and the chamber.
+
+- **Nozzle T0 to T3** are the printer's real toolheads, and any of them can be heated
+  together. They stay in their docks. A printer with one nozzle shows a single
+  **Nozzle**, however many filaments an ACE or another MMU feeds it.
+- **Chamber** shows up on a printer with a chamber heater, such as the Creator 5 Pro.
+  ABS and ASA warm it to 60 °C. A material without a chamber temperature turns it off.
+- **Infinite preheat** keeps the heaters on until you turn them off. Without it, Klipper
+  turns them off after its idle time, 10 minutes on OpenCreator. The motors stay on as
+  well. It lasts until you switch it off or Klipper restarts; pausing and resuming a
+  print also ends it on OpenCreator. Don't leave the printer alone with it.
+
+**Settings**, **Prints**, **Preheat temperatures** changes the temperatures.
 
 ## Calibration
 
