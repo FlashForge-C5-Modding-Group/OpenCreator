@@ -50,8 +50,8 @@ Raspberry Pi with an ARM one, or your PC while you write it.
     went on [Discord](https://discord.gg/RsdkqDtfww).
 
 !!! warning "Only install plugins you trust"
-    The limits protect against mistakes, not against bad intentions. A plugin can send G-code, so it can heat
-    and move the printer, also during a print.
+    The limits protect against mistakes, not against bad intentions. A plugin that you allow to send G-code can heat
+    and move the printer, also during a print. Python and native apps aren't scanned, and can do anything on it.
 
 ## Use a plugin
 
@@ -70,11 +70,33 @@ plugins/
     main.lua
 ```
 
+- **To turn it on,** go to **Settings**, **HappyPlugins**, and flip its switch. A plugin in the folder never runs by
+  itself. First you see [what it can do](#what-a-plugin-may-do).
 - **To put its tile on a home page,** edit the page and add it like any other widget.
 - **To open, turn off or check a plugin,** go to **Settings**, **HappyPlugins**. It shows what each one uses and
   why one was stopped. The section is there once a plugin is.
 
 [![The list of plugins in Settings, with a switch for each](../assets/images/happyscreen/plugins.png){ .oc-shot loading=lazy }](../assets/images/happyscreen/plugins.png)
+
+### What a plugin may do
+
+Before a plugin is turned on, HappyScreen looks through its Lua code and tells you what it uses:
+
+| It uses | What that can do |
+| --- | --- |
+| Only its own tiles and pages | Nothing risky |
+| G-code | Heat and move the printer. The commands in its code are listed |
+| Moonraker | Start prints, delete files, switch the printer off. The methods in its code are listed |
+| A Python or native app | Anything. HappyScreen doesn't scan these, and tells you so |
+
+[![The question before Paint is turned on: it runs a Python program that was not scanned](../assets/images/happyscreen/plugin-question.png){ .oc-shot loading=lazy }](../assets/images/happyscreen/plugin-question.png)
+
+- **It can't do more than you allowed.** If Lua code tries something you weren't asked about, it's stopped before it
+  happens, and the plugin asks. So does an update that uses more than before.
+- **Turning it off forgets your answer,** and so does removing the plugin.
+- **The list shows kinds, not limits.** A plugin that may send G-code can send any command, not only the listed ones.
+
+HappyScreen 0.8.0 doesn't ask yet, and runs every plugin in the folder.
 
 ## Write one
 
@@ -229,6 +251,23 @@ end)
 - `require("name")` loads `name.lua` from the plugin's folder.
 - Lua's `string`, `table`, `math` and `bit` are there, and `os` for the time. There are no files, programs or
   network: that's what `printer.call` and apps are for.
+
+### Which Lua
+
+It's [LuaJIT](https://luajit.org) 2.1, which compiles your code while it runs. It speaks Lua 5.1, with a good part of
+the newer ones:
+
+- **From 5.2:** `goto`, `__pairs`, `__ipairs` and `__len` on tables, `table.pack` and `table.unpack`, `rawlen`, `\z` and
+  `\x41` in strings, and `bit32` next to LuaJIT's own `bit`. Not `_ENV`, and no `__gc` on tables.
+- **From 5.3:** `table.move`, `coroutine.isyieldable` and `\u{20AC}` in strings. Not `//`, `&` and the other new
+  operators, whole numbers as a type of their own, or the `utf8` library.
+
+**There is no FFI.** LuaJIT's `ffi` library, which calls C code from Lua, is left out on purpose: one mistake with it
+takes the plugin down. If you need C code, make a [native app](#native). It can draw, gets the touches and talks to
+your Lua code.
+
+HappyScreen 0.8.0 has only part of 5.2, and on MIPS printers such as the Creator 5 it gets `math.floor`, `%` and some
+other sums wrong. Newer versions are right.
 
 ## Games and animations
 
