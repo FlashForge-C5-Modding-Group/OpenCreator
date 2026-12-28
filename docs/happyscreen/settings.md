@@ -33,7 +33,8 @@ HappyScreen speaks English (US and Canada), German, Spanish, French, Italian, Du
 Polish, Romanian, Czech, Russian, Ukrainian, Japanese and Indonesian. On **Auto** it
 follows Fluidd or Mainsail.
 
-The clock follows the printer's time zone, or the one you choose.
+The clock follows the printer's time zone, or the one you choose. The console shows the time of each line, unless you
+turn off **Show the time in the console**. Without a time zone that's in UTC.
 
 ## Network and printers
 

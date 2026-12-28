@@ -17,7 +17,7 @@ The page below Print in the sidebar has everything for working on the printer.
 | Fans | The tile shows each fan you can control with its speed. The page sets them, and also lists the ones that run by themselves |
 | Fine Tune | Speed, flow, Z offset and pressure advance |
 | Macros | Your macro buttons. Hold one that has a small gear for its settings |
-| Console | What Klipper says, and a line to send G-code |
+| Console | What Klipper says and when, and a line to send G-code |
 | LED | A tap switches the light, holding it opens brightness and colour |
 
 <div class="oc-shots" markdown>
