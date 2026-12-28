@@ -9,7 +9,7 @@ A HappyPlugin adds its own tiles, pages, games and apps to HappyScreen. **You wr
 runs on every printer and board that HappyScreen plugins run on.** There's nothing to compile, and no SDK.
 
 Need more speed? [Native apps](#native) in C, C++ or any other compiled language run **inside** of HappyScreen too:
-they draw on its pages and get your touches there, at 50 frames per second on a Creator 5.
+they draw on its pages and get your touches there, fast enough for games and smooth animations.
 
 <div class="oc-shots" markdown>
 [![A plugin's page with a graph, a bar and buttons](../assets/images/happyscreen/plugin-chamber.png){ loading=lazy }](../assets/images/happyscreen/plugin-chamber.png)

@@ -26,8 +26,8 @@ workshop: if you can write it, it can be on your printer.
 [the other devices plugins run on](plugins.md#write-once-run-everywhere), without compiling anything.
 
 - **Easy to start:** a tile and a page are a few lines of Lua, and `import happyapp` gives a Python app the screen.
-- **Native apps for full speed:** C and C++ apps draw on the same pages and get the touches there. On a Creator 5
-  one drew 50 frames per second.
+- **Native apps for full speed:** C and C++ apps draw on the same pages and get the touches there, fast
+  enough for games and smooth animations.
 - **Safe for the print:** each plugin and app is a program of its own, below Klipper. One that crashes or hangs is
   stopped, and the screen and the print go on.
 - **Free if you don't use it:** without a plugin, none of it runs.
