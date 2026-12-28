@@ -35,8 +35,11 @@ We're also currently the only custom firmware that has this.
 
 We also actively take in suggestions.
 
-We also have Power Loss Recovery, which **isn't a given** as most CFWs made do not have fully implemented PLR.
-On power loss, it will prompt you to restart your print, and will keep the bed warmed, so even if you aren't there, your print can be saved.
+We also have [power loss recovery](../../reference/printer-features/power-loss-recovery.md). When the power is back, the printer keeps the bed hot and asks whether
+to go on, so your print can be saved even if you aren't there.
+
+And the touchscreen runs your own [plugins and apps](../../happyscreen/plugins.md). You write them once, in Lua and
+Python, and the same files run on every device that HappyScreen plugins run on. Native apps can draw on its pages too.
 
 ## Up to 2x faster toolchanges
 

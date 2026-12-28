@@ -25,6 +25,7 @@ Moonraker. It finds nozzles, the bed, fans, lights, AFC and Happy Hare by asking
 | Moonraker | Everything about the printer. It can be on another machine |
 | `languages/` next to the program | Languages. Without it the screen is in English |
 | `wpa_supplicant` | Only for joining Wi-Fi from the screen |
+| Python 3 | Only for [plugins](plugins.md) with a Python app. Lua ones need nothing |
 
 HappyScreen sends no API key. When it runs on another machine than Moonraker, that
 machine has to be in Moonraker's `trusted_clients`:

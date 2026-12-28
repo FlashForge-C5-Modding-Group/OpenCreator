@@ -33,6 +33,18 @@ to resize it, tap the cross to remove it, and tap an empty spot to add one.
 **Settings**, **Home** has the same, with the order of the sidebar's buttons and
 a way back to the original home screen.
 
+## Notifications
+
+The bell at the top right of the home screen has an **orange dot** when something is
+new. Tap it for the list:
+
+- **Klipper's and Kalico's own warnings**, such as an old option in the config or a board
+  that needs new firmware. They stay until they are fixed.
+- **The last errors and warnings**, with a plain explanation where there is one. The bin
+  clears these.
+
+[![The notifications with two warnings of Kalico](../assets/images/happyscreen/notifications.png){ .oc-shot loading=lazy }](../assets/images/happyscreen/notifications.png)
+
 ## Files
 
 Files show their picture, material, print time and weight, and how the last print of

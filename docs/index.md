@@ -20,8 +20,8 @@ hide:
 OpenCreator is modern, open-source Klipper firmware for the FlashForge Creator 5 and Creator 5 Pro.
 { .oc-lede }
 
-A new touchscreen, full control from your browser, filament that syncs with OrcaSlicer,
-AI print monitoring and plugins, all on the hardware you already own.
+A touchscreen that runs its own apps, prints that survive a power cut, full control from your
+browser and AI print monitoring, all on the hardware you already own.
 
 [Get started](getting-started/index.md){ .md-button .md-button--primary }
 [Latest release](https://github.com/FlashForge-C5-Modding-Group/OpenCreator/releases/latest){ .md-button }
@@ -120,6 +120,24 @@ features out. OpenCreator adds them.
 
     [Every repository](reference/project-layout.md) is on GitHub, and developers and
     owners talk on [Discord](https://discord.gg/RsdkqDtfww).
+
+-   :material-application-brackets:{ .lg .middle } **Your own apps on the touchscreen**
+
+    ---
+
+    Games, tools, whatever you can write: HappyScreen runs it on its own pages. Write it once in
+    [Lua or Python](happyscreen/plugins.md#write-once-run-everywhere), and the same files run on a
+    Creator 5, a Raspberry Pi and more. For full speed there are
+    [native C and C++ apps](happyscreen/plugins.md#native), on the same pages.
+
+    ![A Benchy in front of a sunset, painted in a Python app on the touchscreen](assets/images/happyscreen/plugin-paint.png){ .oc-tile-shot loading=lazy }
+
+-   :material-power-plug-off:{ .lg .middle } **Prints survive a power cut**
+
+    ---
+
+    When the power is back, the bed is kept hot and the printer asks whether to
+    [go on with the print](reference/printer-features/power-loss-recovery.md).
 
 </div>
 

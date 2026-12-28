@@ -27,11 +27,10 @@ binary as executable again, which would otherwise start two screens.
 [HappyScreen](../happyscreen/index.md) is the recommended screen. It has a home
 screen you can arrange, a filament page for every head and ACE lane, printing
 progress in the sidebar, dark and light mode, and 13 languages.
+It also runs [your own plugins and apps](../happyscreen/plugins.md): Lua, Python and native ones.
 [Its own section](../happyscreen/index.md) shows what each page does.
 
-!!! warning "New"
-    HappyScreen is a test release. It has been tested in a simulator, but
-    not yet on many printers. You can switch back at any time.
+You can [switch](#switching-screens) to another screen and back at any time.
 
 - **To get it on a printer that already runs OpenCreator**, update
   **opencreator** in Fluidd or Mainsail, wait a minute for it to finish, then run
@@ -44,7 +43,7 @@ progress in the sidebar, dark and light mode, and 13 languages.
 - **Speed**: from 0.6.7 on it draws with the printer's
   [2D graphics engine](../reference/architecture/graphics.md), which makes scrolling
   smoother. OpenCreator loads the driver for it at startup. Without the driver the
-  processor draws, as before. While printing it draws at most 30 pictures a second,
+  processor draws, as before. While printing it draws at most 30 frames per second,
   to leave the processor to Klipper.
 - **Updates** come through Moonraker's update manager, as **happyscreen**. After
   `oc-switchscreen` installed it, the entry shows up once Moonraker restarts. On a

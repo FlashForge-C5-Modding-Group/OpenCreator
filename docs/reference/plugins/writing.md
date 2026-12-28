@@ -24,6 +24,7 @@ README lists every manifest key. In short:
 - **`klipper_config`:** one Klipper config file, with your module's section and macros. It's included after
   the rest of `printer.cfg`, so it can add to OpenCreator's sections.
 - **`moonraker_components`** and **`moonraker_config`:** the same, for Moonraker.
+- **`happyscreen`:** a folder with a [HappyPlugin](../../happyscreen/plugins.md): tiles and pages for HappyScreen.
 - **`restart`:** optional, `["klipper"]`, `["moonraker"]` or both, for a plugin that needs a restart without
   having those parts itself, for example one whose install script changes a config file.
 
@@ -103,6 +104,7 @@ Kalico or Moonraker. `oc-plugin sync` links it in:
 | `klippy_extras` | Symlinked into Kalico's `klippy/plugins/` (Klipper without that folder: `klippy/extras/`) |
 | `klipper_config` | Symlinked as `plugins/<id>.cfg` next to `printer.cfg`, which includes `[include plugins/*.cfg]` |
 | `moonraker_components` | Symlinked into Moonraker's `moonraker/components/` |
+| `happyscreen` | Symlinked as `plugins/<id>` next to the `happyscreen` program, which starts it by itself |
 | `moonraker_config` | Copied, with the plugin's `[update_manager]` section, to `plugins/moonraker/<id>.conf`, included by `moonraker.conf` with `[include plugins/moonraker/*.conf]` |
 
 The generated Moonraker file starts with a comment saying it's written by `oc-plugin`: edit the plugin's own
@@ -143,7 +145,7 @@ A tunneled printer counts as an SBC install, so it takes plugins made for `sbc`.
 printer as usual, and `tunneled.sh` starts the plugins' startup items at boot. Klipper and Moonraker are on the
 SBC, so a plugin's Klipper and Moonraker parts aren't linked on the printer, and nothing is restarted:
 `oc-plugin` says to install the plugin [on the SBC](#on-the-sbc) for those. Startup
-items and scripts get `OC_TUNNELED=1`.
+items and scripts get `OC_TUNNELED=1`. The touchscreen is on the printer, so a HappyScreen part is linked there.
 
 Plugins that talk to Moonraker get the SBC's as `OC_MOONRAKER_URL`. `oc-plugin moonraker --find` finds it: it
 keeps the saved address if it still answers, and otherwise tries port 7125 on every address in the printer's

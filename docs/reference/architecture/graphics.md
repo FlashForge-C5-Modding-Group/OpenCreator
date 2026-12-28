@@ -22,14 +22,14 @@ decode video, so it doesn't help with the camera or with 3D games.
 Scrolling in [HappyScreen](../../happyscreen/index.md) 0.6.7 or later is
 smoother. Measured on a Creator 5 Pro, dragging the file list:
 
-| | Pictures a second | One of the two processor cores |
+| | Frames per second | One of the two processor cores |
 | --- | --- | --- |
 | HappyScreen 0.6.6 | 22 | 91% busy |
 | 0.6.7 without the driver | 31 | 77% busy |
 | 0.6.7 with the driver | 54 | 75% busy |
 | 0.6.7 with the driver, limited as while printing | 30 | 41% busy |
 
-While printing, HappyScreen draws at most 30 pictures a second, to leave the
+While printing, HappyScreen draws at most 30 frames per second, to leave the
 processor to Klipper. GrumpyScreen, HelixScreen and plugins don't use the
 engine. A program has to be written for it, and one that isn't works as before.
 

@@ -5,7 +5,7 @@ description: "Compiling HappyScreen, running it on a PC against a fake printer, 
 
 # Building and translating
 
-The source is on [GitHub](https://github.com/FlashForge-C5-Modding-Group/HappyScreen). It is written in C++ with [LVGL](https://lvgl.io) 8.3.
+The source is on [GitHub](https://github.com/FlashForge-C5-Modding-Group/HappyScreen). It is written in C++ with [LVGL](https://lvgl.io) 9.6.
 
 ```sh
 git clone --recursive https://github.com/FlashForge-C5-Modding-Group/HappyScreen

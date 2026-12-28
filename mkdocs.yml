@@ -170,6 +170,7 @@ nav:
     - Filament: happyscreen/filament.md
     - Control and calibration: happyscreen/control-and-calibration.md
     - Settings: happyscreen/settings.md
+    - HappyPlugins: happyscreen/plugins.md
     - Anycubic Kobra (Rinkhals): happyscreen/rinkhals.md
     - For developers:
       - Use it on your own firmware: happyscreen/your-firmware.md
@@ -201,6 +202,7 @@ nav:
       - Camera and timelapse: reference/printer-features/camera-and-timelapse.md
       - Sensors and safety: reference/printer-features/sensors-and-safety.md
       - Wired Ethernet: reference/printer-features/network.md
+      - Power loss recovery: reference/printer-features/power-loss-recovery.md
       - USB drive: reference/printer-features/usb-drive.md
       - Other features: reference/printer-features/other-features.md
     - Print workflow:

@@ -1,6 +1,6 @@
 ---
 full_title: "HappyScreen: a touchscreen for Klipper printers"
-description: "What HappyScreen is, what it can do, and how to get it on a Creator 5 or on your own Klipper printer."
+description: "A touchscreen for Klipper printers that runs your own Lua and Python plugins, written once for every device. What it can do, and how to get it."
 ---
 
 # HappyScreen
@@ -16,10 +16,29 @@ Klipper printers.
 
 [![HappyScreen's home screen: the last print, temperatures, filament, fans and light](../assets/images/happyscreen/home.png){ .oc-shot loading=lazy }](../assets/images/happyscreen/home.png)
 
-!!! warning "Still being tested"
-    HappyScreen is a test release. Most of it has been tested in a simulator and
-    on a few printers. On OpenCreator you can
-    [switch back](../cfw/touchscreen.md#switching-screens) at any time.
+## Runs your own apps
+
+HappyScreen isn't only a menu for your printer. With [HappyPlugins](plugins.md), Python and native apps run
+**inside** of it: they draw on its pages and get your touches there. A game, a camera viewer, a tool for your
+workshop: if you can write it, it can be on your printer.
+
+**Write it once, and it runs everywhere:** the same Lua and Python files work on a Creator 5, a Raspberry Pi and
+[the other devices plugins run on](plugins.md#write-once-run-everywhere), without compiling anything.
+
+- **Easy to start:** a tile and a page are a few lines of Lua, and `import happyapp` gives a Python app the screen.
+- **Native apps for full speed:** C and C++ apps draw on the same pages and get the touches there. On a Creator 5
+  one drew 50 frames per second.
+- **Safe for the print:** each plugin and app is a program of its own, below Klipper. One that crashes or hangs is
+  stopped, and the screen and the print go on.
+- **Free if you don't use it:** without a plugin, none of it runs.
+
+<div class="oc-shots" markdown>
+
+[![A Benchy in front of a sunset, painted in a Python app](../assets/images/happyscreen/plugin-paint.png){ loading=lazy }](../assets/images/happyscreen/plugin-paint.png)
+[![A game made as a plugin](../assets/images/happyscreen/plugin-bricks.png){ loading=lazy }](../assets/images/happyscreen/plugin-bricks.png)
+[![A plugin's page with a live graph and buttons](../assets/images/happyscreen/plugin-chamber.png){ loading=lazy }](../assets/images/happyscreen/plugin-chamber.png)
+
+</div>
 
 ## What it does
 
@@ -88,6 +107,7 @@ HappyScreen, give theirs a star too.
 | [Filament](filament.md) | Spools, lanes, loading, and drying |
 | [Control and calibration](control-and-calibration.md) | Moving, heating, fans, macros and the calibration page |
 | [Settings](settings.md) | Look, language, network and updates |
+| [HappyPlugins](plugins.md) | Installing plugins, and writing your own plugins and apps |
 | [Anycubic Kobra (Rinkhals)](rinkhals.md) | Installing it as a Rinkhals app, and going back to Anycubic's screen |
 | [Use it on your own firmware](your-firmware.md) | For developers: what it needs, starting it, and shipping it |
 | [Config file](config.md) | Everything in `happyscreen.cfg` |

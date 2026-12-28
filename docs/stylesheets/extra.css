@@ -458,6 +458,13 @@
   }
 }
 
+/* In two columns the last tile would be alone in its row */
+@media screen and (max-width: 59.99em) {
+  .md-typeset .oc-tiles > ul > li:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
 /* A lane is six seconds long, and both bars grow at the speed of a clock, once.
    javascripts/race.js starts them; without it they are at the finish. */
 .oc-race {
