@@ -346,6 +346,9 @@ in Python.
 
 ## Share it
 
+The [example plugin](https://github.com/FlashForge-C5-Modding-Group/OpenCreator-Plugin-Example) is ready to copy. It
+has a page in Lua, together with a Klipper and a Moonraker part that the page uses.
+
 To make it installable with `oc-plugin`, put the folder into a Git repository with an
 [`opencreator-plugin.json`](../reference/plugins/writing.md) that points to it:
 

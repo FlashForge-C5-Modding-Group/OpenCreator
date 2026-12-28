@@ -15,7 +15,8 @@ README lists every manifest key. In short:
   "klippy_extras": ["klippy/oc_hello.py"],
   "klipper_config": "config/hello.cfg",
   "moonraker_components": ["moonraker/oc_hello.py"],
-  "moonraker_config": "moonraker/hello.conf"
+  "moonraker_config": "moonraker/hello.conf",
+  "happyscreen": "happyscreen"
 }
 ```
 
@@ -25,6 +26,7 @@ README lists every manifest key. In short:
   the rest of `printer.cfg`, so it can add to OpenCreator's sections.
 - **`moonraker_components`** and **`moonraker_config`:** the same, for Moonraker.
 - **`happyscreen`:** a folder with a [HappyPlugin](../../happyscreen/plugins.md): tiles and pages for HappyScreen.
+  The example's page shows a value from its Klippy module, runs its command and asks its Moonraker endpoint.
 - **`restart`:** optional, `["klipper"]`, `["moonraker"]` or both, for a plugin that needs a restart without
   having those parts itself, for example one whose install script changes a config file.
 
