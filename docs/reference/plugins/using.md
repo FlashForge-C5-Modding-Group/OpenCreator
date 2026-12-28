@@ -54,8 +54,8 @@ it anyway. The [SSH login banner](../../getting-started/installer/root-login.md#
 To see what's installed without SSH, run the `OC_PLUGINS` macro, or tap **Plugins** in GrumpyScreen's
 macros. It opens a dialog listing every plugin with its version, greyed out if it's disabled and red if its
 manifest is broken. Tap one for its description, author, what it adds to Klipper and Moonraker, and where it
-came from. `oc-plugin sync` rebuilds the list (as `config/plugins/_oc-plugins.cfg`) every time Klipper
-starts, so it stays current. Installing, updating and removing still happen over SSH.
+came from. `oc-plugin sync` rebuilds the list (`plugins/.menu.json`) every time Klipper starts, so it stays
+current. Installing, updating and removing still happen over SSH.
 
 ## Troubleshooting
 

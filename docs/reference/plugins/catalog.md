@@ -64,8 +64,8 @@ To browse every plugin in the catalog, run `OC_PLUGIN_MARKET`, tap **Plugin Mark
 macros, or tap **Marketplace** at the bottom of the `OC_PLUGINS` dialog. Official plugins are blue, unofficial
 ones yellow, installed ones grey and ones that don't run on this printer red. Tap one for its description,
 author, notes, link and the `oc-plugin install` command for it. The list comes from the catalog the printer last
-fetched: it's refreshed at every boot and whenever `oc-plugin search`, `install` or `update` runs, and Klipper
-shows the new list from its next start.
+fetched: it's refreshed at every boot and whenever `oc-plugin search`, `install` or `update` runs, and
+the dialog shows the new list right away.
 
 See [Using plugins](using.md) for installation and the installed-plugin dialog,
 and [Writing a plugin](writing.md) for the manifest format.

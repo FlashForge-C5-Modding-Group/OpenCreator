@@ -29,7 +29,7 @@ With `fallback_without_ace: False` a missing ACE is an error instead.
 
 | You see | What it means and what to do |
 | --- | --- |
-| `ACE_1: no ACE found, running without it` | The ACE was not on USB at startup. Check the cable and power, then restart Klipper. With an explicit `serial_port`, check that the path exists. |
+| `ACE_1: no ACE found, running without it` | The ACE was not on USB at startup. Check the cable and power, then restart Klipper. `printer.log` lists what was on USB instead (`On USB now:`). An ACE 2 Pro is `1a86:55d3 USB Single Serial (ttyACM0)`: if it's missing there, the printer doesn't see it at all, and if it's there without the `ttyACM0`, its driver isn't loaded. With an explicit `serial_port`, check that the path exists. |
 | `ACE not connected` from an `AFC_ACE_*` command | Klipper has no connection to the unit right now, for example while it runs without the ACE, or during `AFC_ACE_FLASH`. |
 | `Missing dock confirmation for T0,...; motion blocked` | The toolchanger does not see every head docked or attached, so it blocks motion. Right after a Klipper restart this can last a few minutes. Wait, check that every head sits in its dock, then home again. A load or autoload stops here too, because it picks a head up. |
 | A home prompt when you press load | X and Y are not homed. Home, then load again. |
