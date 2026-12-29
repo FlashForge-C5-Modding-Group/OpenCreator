@@ -7,8 +7,8 @@ description: "Dark and light mode, colours, languages, network, several printers
 
 ## Look
 
-**Settings**, **Display** has dark and light mode, the accent colour, the tiles'
-colours, the animated background, the screen timeout and the screensaver.
+**Settings**, **Display** has dark and light mode, the accent colour, the second
+colour, the tiles' colours, the animated background, the screen timeout and the screensaver.
 
 <div class="oc-shots" markdown>
 

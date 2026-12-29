@@ -22,6 +22,20 @@ what Klipper has and picks the right page by itself:
 
 </div>
 
+## Direct feed and multiplex
+
+On a printer with several heads the page is a drawing of how the filament gets there:
+
+- **Direct feed:** the head has a spool of its own.
+- **Multiplex:** several slots of an ACE share the head. A line goes from each slot to the
+  head, and the one that is loaded is lit up in its colour.
+
+Every head keeps its own filament loaded. With more than four ACE slots each head becomes a
+column with its slots above it, so four ACEs fit on one page. `4-2` is slot 2 of the fourth ACE. A head with more than two
+ACEs has a page to itself with all of them on it, and the other heads are on the next page.
+
+[![Four ACEs feeding four heads, all of them loaded](../assets/images/happyscreen/filament-aces.png){ .oc-shot loading=lazy }](../assets/images/happyscreen/filament-aces.png)
+
 ## Set what is loaded
 
 Tap a spool, then **Edit**. It asks for the material, the brand, the colour and how much
@@ -43,5 +57,6 @@ Tap a spool for its buttons:
 
 With an ACE or a VDS there is a tab for drying. It shows the temperature, the humidity
 and the time left, and warns when the heat could soften a spool that is loaded.
+With several ACEs each has its own card, and they can dry at the same time.
 
 [![The ACE tab with humidity, temperature and Dry](../assets/images/happyscreen/dryer.png){ .oc-shot loading=lazy }](../assets/images/happyscreen/dryer.png)

@@ -98,6 +98,26 @@ Before a plugin is turned on, HappyScreen looks through its Lua code and tells y
 
 HappyScreen 0.8.0 doesn't ask yet, and runs every plugin in the folder.
 
+### DOOM
+
+<div class="oc-shots" markdown>
+
+[![DOOM's launcher with Continue and New game](../assets/images/happyscreen/plugin-doom.png){ loading=lazy }](../assets/images/happyscreen/plugin-doom.png)
+
+[![DOOM on the whole screen with its touch controls](../assets/images/happyscreen/plugin-doom-game.png){ loading=lazy }](../assets/images/happyscreen/plugin-doom-game.png)
+
+</div>
+
+Our own example of what a plugin can be. It needs HappyScreen 0.9.0 or newer:
+
+```sh
+oc-plugin install doom
+```
+
+It comes with the free game [Freedoom](https://freedoom.github.io/), downloads 25 MB for it, and plays on the
+Creator 5's buzzer. **Continue** goes on where you left. A `.wad` of your own, such as `doom1.wad`, goes into the
+plugin's folder. It doesn't run during a print, and closes when one starts.
+
 ## Write one
 
 A plugin is a folder with two files. `plugin.json` says what it is:
@@ -152,7 +172,7 @@ There are bigger ones in
 | Key | What it is |
 | --- | --- |
 | `name`, `version`, `description` | Shown in the settings |
-| `api` | `1`. A HappyScreen that's too old for a plugin says so instead of starting it |
+| `api` | `2`, or `1` when it uses nothing marked (2) here. A HappyScreen that's too old for a plugin says so instead of starting it |
 | `main` | The Lua file, `main.lua` without it |
 
 The folder's name is the plugin's id: lowercase letters, digits, `-` and `_`.
@@ -191,7 +211,7 @@ with `printer.call`.
 | Thing | Properties | Events |
 | --- | --- | --- |
 | `ui.tile` | `id`, `title`, `icon`, `colour`, `page` it opens, `value`, `progress` (0 to 1), `lines` (`{{"Name", "5%"}, ...}`), `cols` and `rows` (1 or 2) | `on_tap` |
-| `ui.page` | `title` | `on_open`, `on_close` |
+| `ui.page` | `title`, `full`: [the whole screen](#the-whole-screen) (2) | `on_open`, `on_close` |
 | `text` | `text`, `size`, `align`, `colour` | |
 | `button` | `text`, `colour`, `disabled` | `on_tap` |
 | `switch` | `text`, `detail`, `value` | `on_change(self, on)` |
@@ -201,6 +221,7 @@ with `printer.call`.
 | `list` | `items` | `on_tap(self, row)` |
 | `image` | `file` (a PNG in the plugin's folder), `height` | |
 | `row` | Puts what's on it side by side: `row:button {...}` | |
+| `column` | Puts it one below the other, for a column in a row (2) | |
 | `stage` | See [Games and animations](#games-and-animations) | |
 | `app` | See [Python and native apps](#python-and-native-apps) | |
 
@@ -211,6 +232,16 @@ with `printer.call`.
   `refresh`, `egg`, `infinity`, `load`, `unload`, `power`, `sd`.
 - `ui.width`, `ui.height` and `ui.tall` describe the screen. Pages scroll and fit any size by themselves.
 - `ui.notify("text")` puts a message under the bell, `ui.notify("text", true)` an error.
+
+### The whole screen
+
+```lua
+local page = ui.page {title = "Game", full = true}
+```
+
+A page with `full` has no header and no margins. All that's left of HappyScreen is a small × in the top left corner,
+which closes it, so keep your own buttons away from there. It's meant for a [stage](#games-and-animations) or an
+[app](#python-and-native-apps), which then get all of the screen. HappyScreen has had this since API 2.
 
 ### Bind a value
 
@@ -297,7 +328,8 @@ stage:circle {x = 20, y = 90, r = 5, vx = 80, vy = -60, group = "ball", edge = "
 - **`hits`** lists the groups that are checked against each other. With `"bounce"` the first bounces off the second.
 - **`thing:animate({x = 10, opacity = 0}, 0.3)`** moves it there in that many seconds. `x`, `y`, `w`, `h` and `opacity`
   can be animated.
-- **Events:** `on_hit(self, a, b)`, `on_edge(self, thing, side)`, `on_touch(self, x, y, down)`,
+- **`fingers = 5`** follows that many fingers at once, up to 10, on a screen that can tell them apart (2).
+- **Events:** `on_hit(self, a, b)`, `on_edge(self, thing, side)`, `on_touch(self, x, y, down, finger)`,
   `on_swipe(self, direction)` and `on_frame(self, seconds)`. In them, a thing's `x` and `y` are where it is now.
 
 A stage runs at 30 frames per second, 15 during a print, and only while its page is open.
@@ -319,7 +351,8 @@ paint:send {colour = "#e8590c"}
 | Property | What it is |
 | --- | --- |
 | `run` | A file in the plugin's folder: a `.py`, or an executable one |
-| `args` | A list of arguments |
+| `args` | A list of arguments. `paint:set("args", {...})` changes them for its next start (2) |
+| `fingers` | How many fingers it wants to follow at once, 1 to 10. Each touch says which `finger` it is, from 0 (2) |
 | `width`, `height` | The picture's size in pixels, scaled to the page. Without them it's as large as the page and nothing is scaled |
 | `share` | How much of the page's height it may take, 0.1 to 1 |
 | `fps` | Frames per second at most, 1 to 60, 30 without it. 15 during a print |
@@ -381,7 +414,8 @@ page:app {run = "game-" .. ui.arch}
 
 [plasma](https://github.com/FlashForge-C5-Modding-Group/HappyScreen/tree/main/examples/plugins/plasma) is a native
 example, and [paint](https://github.com/FlashForge-C5-Modding-Group/HappyScreen/tree/main/examples/plugins/paint) one
-in Python.
+in Python. [DOOM](https://github.com/FlashForge-C5-Modding-Group/DOOM-C5) is a whole game: a launcher in Lua, and
+the game itself as a native app on the whole screen.
 
 ## Share it
 
