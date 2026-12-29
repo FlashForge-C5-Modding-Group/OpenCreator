@@ -17,6 +17,32 @@ It only does 2D. It can fill areas, copy, turn and resize pictures, and lay
 see-through pictures, letters and icons over others. It can also turn a camera's raw
 video into colours for the screen. It has no 3D and doesn't decode compressed video.
 
+## See it in action
+
+<video class="oc-video" controls preload="none" playsinline muted poster="https://opencreatorcfw.github.io/assets/images/gpu-demo.jpg">
+  <source src="https://opencreatorcfw.github.io/assets/videos/gpu-demo.mp4" type="video/mp4">
+  <a href="https://opencreatorcfw.github.io/assets/videos/gpu-demo.mp4">Watch the graphics chip at work</a>
+</video>
+
+Eight scenes, recorded on a Creator 5 Pro while they ran: rectangles, see-through pictures,
+zooming, turning, coloured shapes, camera video and trails, then all of it together. The chip
+draws them at about 60 frames per second (the video has 30). At the end the processor draws the
+last scene by itself, and gets to 23.
+
+To run it on your own printer, while nothing is printing, over SSH:
+
+```sh
+mkdir -p /usr/data/gpu-demo && cd /usr/data/gpu-demo
+curl -L https://github.com/FlashForge-C5-Modding-Group/c5-2d-module/releases/latest/download/gpu-demo.tar | tar x
+./gpu_demo.sh
+```
+
+Tap for the next scene, the top right corner to let the processor draw, and the **x** to go back
+to the normal screen. It needs an up-to-date **opencreator**, and a restart of the printer after
+that update. It's one
+[plain C file](https://github.com/FlashForge-C5-Modding-Group/c5-2d-module/blob/main/demo/gpu_demo.c)
+with a short function for each scene, to copy from.
+
 ## What you notice
 
 Scrolling in [HappyScreen](../../happyscreen/index.md) 0.6.7 or later is
