@@ -85,6 +85,7 @@ you with Wi-Fi and SSH.
 
 | Script | What it does |
 | --- | --- |
+| `00-memory.sh` | Keeps the kernel from holding 64 MB of RAM back. When memory gets fragmented, Linux raises its reserve by one block of pages (`vm.watermark_boost_factor`), which on FlashForge's kernels is 64 MB. On 512 MB printers it could stay raised, and Fluidd and Mainsail showed about 14 to 20% more RAM in use without any program using it. The script turns that off and gives back a block already held. 256 MB printers are too small for it to happen. |
 | `01-fixnan.sh` | Turns on legacy NaN mode, which Entware's programs need, by writing one byte of the running FlashForge kernel with `devmem`. The address differs per kernel package, so `kernel-package.sh` recognises the running kernel by its build banner in `/proc/version` (after a FlashForge update the kernel folder can hold the old package too, and the old address would flip the wrong byte). An unknown kernel stops it with an error. OpenCreator's own kernel has this built in (`ieee754=relaxed`) and is skipped, recognised by `/proc/config.gz`. |
 | `02-fixtime.sh` | The printer has no hardware clock, so every boot starts at 1970. Restores the last saved time at once, then sets the clock from the network as soon as one answers: all NTP and `rdate` time servers at once, and if none answers within 8 s, the `Date` header of plain HTTP requests to several web servers at once. Retries every 10 s, resyncs hourly and saves the time every 5 minutes. |
 | `03-login.sh` | Links the login banner and prompt into `/etc/profile.d` (see [Login banner](../../getting-started/installer/root-login.md#login-banner)). |
@@ -160,8 +161,9 @@ the root is read-only and its update manager runs `pip`.
 
 In tunnel mode `firmwareExe` runs `tunneled/tunneled.sh` instead of
 `startup.sh`. It runs only what the printer side needs, in order: a pending
-MCU flash, Entware, SFTP, USB (`07-usb.sh`), the eMMC clock, the 2D engine's
-driver, the clock, the camera, the touchscreen and plugins' startup items. It links `oc-tunneled`,
+MCU flash, the memory setting (`00-memory.sh`), Entware, SFTP, USB
+(`07-usb.sh`), the eMMC clock, the 2D engine's driver, the clock, the camera,
+the touchscreen and plugins' startup items. It links `oc-tunneled`,
 `oc-switchscreen` and `oc-plugin` into `/opt/bin`, then runs the socat bridge
 (`/usr/prog/c5-tunnel-socat/c5_socat.py`) in a loop. The bridge forwards the
 four boards to the SBC over USB and does the boot-stage wake that
