@@ -56,6 +56,11 @@ a file that would otherwise conflict:
 
 Copy any of your own changes back from `<file>.mine`, then restart Klipper.
 
+If the file was `printer.cfg`, reboot the printer instead. The include lines for
+your plugins and your [custom folder](overrides.md#the-easy-way-the-custom-folder)
+are added back when Klipper's program starts, which **Save & Restart** doesn't do.
+On an SBC, copy the custom folder's line back yourself.
+
 ## Other files the updater leaves
 
 | File | Meaning |
@@ -89,22 +94,23 @@ updates don't wait for it. The updater's log is
    restart Klipper.
 
 The updater tries again when the file changes or the next update comes in.
-The next update merges from there. Moving your changes to
-[your own file](overrides.md#the-easy-way-your-own-config-file) stops them
+The next update merges from there. Moving your changes to the
+[custom folder](overrides.md#the-easy-way-the-custom-folder) stops them
 from conflicting again.
 
 ## Going back
 
-- **One option:** delete it from your own file, or put the shipped value back.
+- **One option:** delete it from your file in `custom/`, or put the shipped value back.
 - **A whole file:** the last template the updater applied is kept in
   `.opencreator-updater/base/<file>`. Copy it over your file to get the shipped
   version back. Deleting the file works too: the next update installs the
-  template again.
+  template again. Don't do either with `printer.cfg`: you'd lose your calibration
+  (its `SAVE_CONFIG` block), so only put back the lines you changed.
 - **A switch:** switches aren't in the config files; flick them back, see
   [How to toggle features](../toggle-features/index.md).
 - **Everything:** *Restore backup* in the [OpenCreator Installer](../../getting-started/installer/index.md),
   if you made a backup when you installed.
 
-Keep a copy of `my-printer.cfg` somewhere safe. It's all you need to set a fresh
-install up the way you like it. A USB reinstall keeps your existing configs, and
+Keep a copy of the `custom` folder somewhere safe. It's all you need to set a
+fresh install up the way you like it. A USB reinstall keeps your existing configs, and
 the updater merges them from there.

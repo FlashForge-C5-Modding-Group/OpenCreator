@@ -72,7 +72,9 @@ configured at `/usr/data/gcodes` (`[virtual_sdcard]` in `printer.base.cfg`).
 `printer.cfg` is the file Klipper reads. It includes `printer.override.cfg`,
 `printer.base.cfg`, `printer.macro.cfg`, `printer.motor.cfg`, `mainsail.cfg`,
 the KAMP_LiTE files, `printer.power_loss_recovery.cfg`, the MPC files and,
-when you turn one on, an ACE config from `ace/`. `printer.base.cfg` holds the
+when you turn one on, an ACE config from `ace/`. Last, above the `SAVE_CONFIG`
+block, come the plugins (`plugins/*.cfg`) and your own files
+(`custom/klipper/*.cfg`, see [Your own overrides](../../cfw/configs-guide/overrides.md)). `printer.base.cfg` holds the
 machine itself (the four MCUs, the `[mclib stepper_*]` motor sections, fans,
 the motion guard) and includes the filament, probe, mesh, vibration,
 Creator 5 toolchanger, Misc and AFC files. What each file holds is listed in
