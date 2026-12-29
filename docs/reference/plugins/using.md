@@ -42,6 +42,8 @@ Removing a plugin whose manifest can't be read restarts both.
   isn't made for this printer, it resets to the old commit and says `not updated ... kept <commit>`. Otherwise it
   stops the startup items, runs the `update` script, and starts them again (unless the plugin is disabled). A
   plugin installed from a folder isn't a git checkout: `update` says so, and you install it again instead.
+- **Renamed repositories:** when a plugin's GitHub repository was renamed or moved, its new address is saved by
+  `update` and shortly after every boot, so it also works for plugins you only update from Fluidd or Mainsail.
 - **`remove`** stops the startup items, runs the `uninstall` script, deletes the plugin folder and, without
   `--keep-data`, its data folder.
 - **`disable`** keeps the plugin folder but removes its links and stops its startup items. **`enable`** links it
