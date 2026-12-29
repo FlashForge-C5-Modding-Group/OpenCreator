@@ -354,6 +354,7 @@ paint:send {colour = "#e8590c"}
 | `args` | A list of arguments. `paint:set("args", {...})` changes them for its next start (2) |
 | `fingers` | How many fingers it wants to follow at once, 1 to 10. Each touch says which `finger` it is, from 0 (2) |
 | `width`, `height` | The picture's size in pixels, scaled to the page. Without them it's as large as the page and nothing is scaled |
+| `smooth` | `true` mixes the pixels when the Creator 5's graphics chip enlarges the picture, instead of repeating them (HappyScreen 0.9.1) |
 | `share` | How much of the page's height it may take, 0.1 to 1 |
 | `fps` | Frames per second at most, 1 to 60, 30 without it. 15 during a print |
 | `background` | `true` starts it with the plugin and keeps it. Otherwise it runs while its page is open |

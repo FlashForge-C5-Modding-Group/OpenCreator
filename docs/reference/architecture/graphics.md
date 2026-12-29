@@ -96,8 +96,8 @@ picture has to be turned, and the processor can draw the next part meanwhile. A
 whole screen costs it about 0.1 ms, and up to 0.9 ms for camera video. Tiny pieces
 aren't worth handing over.
 
-Resizing and video came with a later version of the driver. Nothing in OpenCreator uses
-them yet.
+Resizing and video came with a later version of the driver. HappyScreen 0.9.1 resizes
+the pictures of plugin apps with it. Nothing in OpenCreator uses the video part yet.
 
 ## Drawing with it
 
