@@ -13,9 +13,9 @@ OpenCreator's own driver,
 puts it to work. FlashForge's kernel stays as it is: the driver is a module
 that is loaded into it at startup.
 
-It only does 2D. It can fill areas, copy and turn pictures, and lay see-through
-pictures, letters and icons over others. It has no 3D and doesn't
-decode video, so it doesn't help with the camera or with 3D games.
+It only does 2D. It can fill areas, copy, turn and resize pictures, and lay
+see-through pictures, letters and icons over others. It can also turn a camera's raw
+video into colours for the screen. It has no 3D and doesn't decode compressed video.
 
 ## What you notice
 
@@ -87,10 +87,17 @@ HappyScreen's own code, which already uses its vector instructions:
 | Turning the picture by 90° | 2.0 ms | 2.6 ms |
 | Copying | not measured | 2.4 ms |
 | Filling with a colour | not measured | 2.0 ms |
+| Enlarging 320x200 to it | not measured | 1.7 ms |
+| Enlarging 320x200 smoothly | not measured | 6.0 ms |
+| Camera video of 1280x720 (YUYV), resized to it | not measured | 13.2 ms |
 
 Turning is no faster, but it still helps: the panel is mounted sideways, so every
 picture has to be turned, and the processor can draw the next part meanwhile. A
-whole screen costs it about 0.1 ms. Tiny pieces aren't worth handing over.
+whole screen costs it about 0.1 ms, and up to 0.9 ms for camera video. Tiny pieces
+aren't worth handing over.
+
+Resizing and video came with a later version of the driver. Nothing in OpenCreator uses
+them yet.
 
 ## Drawing with it
 
@@ -105,6 +112,11 @@ have the details. In short:
    framebuffer is a buffer too.
 3. Submit jobs. Each names the part of a buffer to read and the part to write.
 4. Wait for them before touching those parts again.
+
+To resize a picture, submit it with `C5_2D_IOC_SCALE` instead. The quick way takes the
+nearest pixel, and can also turn the picture or lay it over another. The smooth way mixes
+pixels and takes about three times as long. It's also the way to show raw video, in the
+formats YUYV and UYVY. An older driver answers `ENOTTY`.
 
 Rows have to be a multiple of 16 bytes long, and a picture has to start at a
 multiple of 64 bytes in its buffer.
