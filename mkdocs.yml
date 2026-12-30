@@ -157,6 +157,8 @@ nav:
       - Your own overrides: cfw/configs-guide/overrides.md
     - ACE Pro and ACE 2 Pro:
       - Overview: cfw/ace/index.md
+      - ACE 2 Pro on the USB port: cfw/ace/usb-port.md
+      - ACE 2 Pro on the VDS port: cfw/ace/vds-port.md
       - Unit, lanes and hubs: cfw/ace/configuration.md
       - Commands: cfw/ace/commands.md
       - Drying: cfw/ace/drying.md

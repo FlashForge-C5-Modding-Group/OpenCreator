@@ -1,0 +1,127 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Use xlink:href for SVG fragments so instant navigation skips them when rewriting page links. -->
+  <defs>
+    <!-- Mating faces, latch up. Mirror the keyed chambers for the socket. -->
+    <g stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round" id="ace-cord">
+      <path fill="var(--shell)" stroke="none" d="M169 145V85Q169 27 227 27H261V49H227Q191 49 191 85V145Z M276 27H360V49H276Z"/>
+      <path d="M169 145V85Q169 27 227 27H261 M191 145V85Q191 49 227 49H261 M276 27H360 M276 49H360"/>
+      <path d="M261 19c-11 13 11 25 0 38 M276 19c-11 13 11 25 0 38"/>
+      <path d="M164 141V95H196V141Z M164 102H196 M164 109H196 M164 116H196 M164 123H196 M164 130H196" fill="var(--shell)"/>
+    </g>
+    <g stroke="currentColor" stroke-width="2" fill="var(--paper)" stroke-linejoin="round" id="ace-cell">
+      <path d="M-25 -25H25V11L11 25H-25Z" fill="var(--shell)" stroke="none" transform="translate(3 4)"/>
+      <path d="M-25 -25H25V11L11 25H-25Z"/>
+      <path d="M-15 -16H15V10L9 16H-9L-15 10Z" fill="var(--recess)"/>
+      <path d="M-15 -11H-18V10H-15 M15 -11H18V10H15" fill="none"/>
+    </g>
+    <g stroke="currentColor" stroke-width="2" fill="var(--paper)" stroke-linejoin="round" id="ace-sleeve">
+      <use xlink:href="#ace-cell"/>
+      <path d="M-12 -13H12V9L8 13H-8L-12 9Z" fill="var(--shell)" stroke-width="1.5"/>
+      <path d="M-9 -9H9V7L6 10H-6L-9 7Z" fill="var(--recess)" stroke-width="1"/>
+    </g>
+    <g stroke="currentColor" stroke-width="2" fill="var(--paper)" stroke-linejoin="round" id="ace-post">
+      <path d="M-28 -28H28V13L13 28H-28Z" fill="var(--recess)"/>
+      <path d="M-27 27L-20 20H10L21 10V-20L27 -27V13L13 27Z" fill="var(--shell)" stroke="none"/>
+      <path d="M-9 -9H9V9H-9Z" fill="var(--shell)"/>
+      <path d="M-9 -9L-6 -6H6L9 -9M6 -6V6L9 9M6 6H-6L-9 9M-6 6V-6" fill="none" stroke-width="1"/>
+    </g>
+    <g stroke="currentColor" stroke-width="2" fill="var(--paper)" stroke-linejoin="round" id="ace-four">
+      <path d="M-84 -70H84V79Q84 86 77 86H-77Q-84 86 -84 79Z" fill="var(--shell)"/>
+      <path d="M-71 -70H71V70H-71Z"/>
+    </g>
+    <g stroke="currentColor" stroke-width="2" fill="var(--paper)" stroke-linejoin="round" id="ace-socket">
+      <path d="M-32 -66V-93H32V-66Z M-32 -83H32 M-79 -33H-88V33H-79 M79 -33H88V33H79" fill="var(--shell)"/>
+      <rect x="-78" y="-75" width="156" height="150" rx="4"/>
+      <rect x="-65" y="-65" width="130" height="130" fill="var(--shell)"/>
+      <use xlink:href="#ace-post" transform="translate(-31 -31) scale(-1 1)"/><use xlink:href="#ace-post" x="31" y="-31"/>
+      <use xlink:href="#ace-post" x="-31" y="31"/><use xlink:href="#ace-post" transform="translate(31 31) scale(-1 1)"/>
+    </g>
+    <g stroke="currentColor" stroke-width="2" fill="var(--paper)" stroke-linejoin="round" id="ace-six-base">
+      <path d="M-102 -70V-83H-55V-70 M55 -70V-83H102V-70" fill="var(--shell)"/>
+      <rect x="-102" y="-70" width="204" height="156" rx="3"/>
+      <path d="M-101 70H101V85H-101Z" fill="var(--shell)"/>
+    </g>
+    <!-- Mirror the socket and six-pin assembly at placement. Pin text stays upright. -->
+    <g id="ace-angle-plug" stroke="currentColor" stroke-width="1.6" fill="var(--paper)" stroke-linejoin="round">
+      <path fill="var(--paper)" d="M-55.64 -99.64 -20.39 -136.14 141.89 -124.88 106.64 -88.39Z"/>
+      <path fill="var(--shell)" d="M106.64 -88.39 141.89 -124.88 141.89 25.80 106.64 62.30Z"/>
+      <use xlink:href="#ace-four" transform="translate(25.50 -26.40) matrix(0.96593 0.06699 0 .96593 0 0)"/>
+      <path fill="var(--paper)" d="M-54.09 2.04 -28.59 -24.36 19.70 -21.01 -5.80 5.39Z"/>
+      <path fill="var(--shell)" d="M-5.80 5.39 19.70 -21.01 19.70 27.29 -5.80 53.69Z"/>
+      <use xlink:href="#ace-sleeve" transform="translate(-29.94 27.87) matrix(-0.96593 -0.06699 0 .96593 0 0)"/>
+      <path fill="var(--paper)" d="M-54.09 -57.84 -28.59 -84.24 19.70 -80.89 -5.80 -54.49Z"/>
+      <path fill="var(--shell)" d="M-5.80 -54.49 19.70 -80.89 19.70 -46.12 -5.80 -19.72Z"/>
+      <path fill="var(--shell)" d="M-5.80 -19.72 19.70 -46.12 6.18 -33.54 -19.32 -7.14Z"/>
+      <use xlink:href="#ace-sleeve" transform="translate(-29.94 -32.02) matrix(0.96593 0.06699 0 .96593 0 0)"/>
+      <path fill="var(--paper)" d="M5.80 6.20 31.30 -20.20 79.59 -16.85 54.09 9.55Z"/>
+      <path fill="var(--shell)" d="M54.09 9.55 79.59 -16.85 79.59 17.92 54.09 44.32Z"/>
+      <path fill="var(--shell)" d="M54.09 44.32 79.59 17.92 66.07 30.51 40.57 56.91Z"/>
+      <use xlink:href="#ace-sleeve" transform="translate(29.94 32.02) matrix(0.96593 0.06699 0 .96593 0 0)"/>
+      <path fill="var(--paper)" d="M5.80 -53.69 31.30 -80.09 79.59 -76.74 54.09 -50.34Z"/>
+      <path fill="var(--shell)" d="M54.09 -50.34 79.59 -76.74 79.59 -28.44 54.09 -2.04Z"/>
+      <use xlink:href="#ace-sleeve" transform="translate(29.94 -27.87) matrix(-0.96593 -0.06699 0 .96593 0 0)"/>
+      <path fill="var(--paper)" d="M1.52 -127.28 12.02 -138.15 69.98 -134.13 59.48 -123.26Z"/>
+      <path fill="var(--shell)" d="M59.48 -123.26 69.98 -134.13 69.98 -108.05 59.48 -97.18Z"/>
+      <path fill="var(--paper)" d="M1.52 -127.28 59.48 -123.26 59.48 -97.18 1.52 -101.20Z"/>
+      <path fill="var(--paper)" d="M-27.71 -115.22 13.79 -158.18 87.21 -153.09 45.71 -110.13Z"/>
+      <path fill="var(--shell)" d="M45.71 -110.13 87.21 -153.09 87.21 -142.47 45.71 -99.50Z"/>
+      <path fill="var(--paper)" d="M-27.71 -115.22 45.71 -110.13 45.71 -99.50 -27.71 -104.59Z"/>
+      <path fill="var(--paper)" d="M4.79 -159.49 9.79 -164.67 83.21 -159.57 78.21 -154.40Z"/>
+      <path fill="var(--shell)" d="M78.21 -154.40 83.21 -159.57 83.21 -148.95 78.21 -143.77Z"/>
+      <path fill="var(--paper)" d="M4.79 -159.49 78.21 -154.40 78.21 -143.77 4.79 -148.86Z"/>
+      <path fill="var(--paper)" d="M-34.59 -120.82 -14.59 -141.53 -4.93 -140.86 -24.93 -120.15Z"/>
+      <path fill="var(--shell)" d="M-24.93 -120.15 -4.93 -140.86 -4.93 -135.06 -24.93 -114.36Z"/>
+      <path fill="var(--paper)" d="M-34.59 -120.82 -24.93 -120.15 -24.93 -114.36 -34.59 -115.03Z"/>
+      <path fill="var(--paper)" d="M106.43 -111.04 126.43 -131.75 136.09 -131.08 116.09 -110.37Z"/>
+      <path fill="var(--shell)" d="M116.09 -110.37 136.09 -131.08 136.09 -125.28 116.09 -104.58Z"/>
+      <path fill="var(--paper)" d="M106.43 -111.04 116.09 -110.37 116.09 -104.58 106.43 -105.25Z"/>
+    </g>
+    <g id="ace-angle-socket" stroke="currentColor" stroke-width="1.6" fill="var(--paper)" stroke-linejoin="round">
+      <path fill="var(--paper)" d="M-75.34 -77.67 -14.59 -140.56 136.09 -130.11 75.34 -67.22Z"/>
+      <path fill="var(--shell)" d="M75.34 -67.22 136.09 -130.11 136.09 14.78 75.34 77.67Z"/>
+      <path fill="var(--paper)" d="M-24.66 -97.48 -18.16 -104.21 43.66 -99.92 37.16 -93.19Z"/>
+      <path fill="var(--shell)" d="M37.16 -93.19 43.66 -99.92 43.66 -83.50 37.16 -76.77Z"/>
+      <path fill="var(--paper)" d="M-24.66 -97.48 37.16 -93.19 37.16 -76.77 -24.66 -81.06Z"/>
+      <use xlink:href="#ace-socket" transform="translate(0.00 0.00) matrix(-0.96593 -0.06699 0 .96593 0 0)"/>
+    </g>
+    <g id="ace-angle-six" stroke="currentColor" stroke-width="1.6" fill="var(--paper)" stroke-linejoin="round">
+      <path fill="var(--paper)" d="M-73.02 -100.85 -37.77 -137.34 159.27 -123.68 124.02 -87.18Z"/>
+      <path fill="var(--shell)" d="M124.02 -87.18 159.27 -123.68 159.27 27.01 124.02 63.50Z"/>
+      <use xlink:href="#ace-six-base" transform="translate(25.50 -26.40) matrix(0.96593 0.06699 0 .96593 0 0)"/>
+      <path fill="var(--paper)" d="M-84.04 -0.03 -58.54 -26.43 -10.24 -23.08 -35.74 3.32Z"/>
+      <path fill="var(--shell)" d="M-35.74 3.32 -10.24 -23.08 -10.24 25.21 -35.74 51.61Z"/>
+      <use xlink:href="#ace-cell" transform="translate(-59.89 25.79) matrix(-0.96593 -0.06699 0 .96593 0 0)"/>
+      <path fill="var(--paper)" d="M-84.04 -59.92 -58.54 -86.32 -10.24 -82.97 -35.74 -56.57Z"/>
+      <path fill="var(--shell)" d="M-35.74 -56.57 -10.24 -82.97 -10.24 -34.67 -35.74 -8.27Z"/>
+      <use xlink:href="#ace-cell" transform="translate(-59.89 -34.10) matrix(-0.96593 -0.06699 0 .96593 0 0)"/>
+      <path fill="var(--paper)" d="M-24.15 4.12 1.35 -22.28 49.65 -18.93 24.15 7.47Z"/>
+      <path fill="var(--shell)" d="M24.15 7.47 49.65 -18.93 49.65 29.37 24.15 55.77Z"/>
+      <use xlink:href="#ace-sleeve" transform="translate(0.00 29.94) matrix(-0.96593 -0.06699 0 .96593 0 0)"/>
+      <path fill="var(--paper)" d="M-24.15 -55.77 1.35 -82.17 49.65 -78.82 24.15 -52.42Z"/>
+      <path fill="var(--shell)" d="M24.15 -52.42 49.65 -78.82 49.65 -30.52 24.15 -4.12Z"/>
+      <use xlink:href="#ace-sleeve" transform="translate(0.00 -29.94) matrix(-0.96593 -0.06699 0 .96593 0 0)"/>
+      <path fill="var(--paper)" d="M35.74 8.27 61.24 -18.13 109.54 -14.78 84.04 11.62Z"/>
+      <path fill="var(--shell)" d="M84.04 11.62 109.54 -14.78 109.54 33.52 84.04 59.92Z"/>
+      <use xlink:href="#ace-sleeve" transform="translate(59.89 34.10) matrix(-0.96593 -0.06699 0 .96593 0 0)"/>
+      <path fill="var(--paper)" d="M35.74 -51.61 61.24 -78.01 109.54 -74.66 84.04 -48.26Z"/>
+      <path fill="var(--shell)" d="M84.04 -48.26 109.54 -74.66 109.54 -39.89 84.04 -13.49Z"/>
+      <path fill="var(--shell)" d="M84.04 -13.49 109.54 -39.89 96.01 -27.30 70.51 -0.91Z"/>
+      <use xlink:href="#ace-sleeve" transform="translate(59.89 -25.79) matrix(0.96593 0.06699 0 .96593 0 0)"/>
+      <path fill="var(--paper)" d="M1.52 -127.28 12.02 -138.15 69.98 -134.13 59.48 -123.26Z"/>
+      <path fill="var(--shell)" d="M59.48 -123.26 69.98 -134.13 69.98 -108.05 59.48 -97.18Z"/>
+      <path fill="var(--paper)" d="M1.52 -127.28 59.48 -123.26 59.48 -97.18 1.52 -101.20Z"/>
+      <path fill="var(--paper)" d="M-27.71 -115.22 13.79 -158.18 87.21 -153.09 45.71 -110.13Z"/>
+      <path fill="var(--shell)" d="M45.71 -110.13 87.21 -153.09 87.21 -142.47 45.71 -99.50Z"/>
+      <path fill="var(--paper)" d="M-27.71 -115.22 45.71 -110.13 45.71 -99.50 -27.71 -104.59Z"/>
+      <path fill="var(--paper)" d="M4.79 -159.49 9.79 -164.67 83.21 -159.57 78.21 -154.40Z"/>
+      <path fill="var(--shell)" d="M78.21 -154.40 83.21 -159.57 83.21 -148.95 78.21 -143.77Z"/>
+      <path fill="var(--paper)" d="M4.79 -159.49 78.21 -154.40 78.21 -143.77 4.79 -148.86Z"/>
+      <path fill="var(--paper)" d="M-51.98 -122.03 -31.98 -142.73 -22.32 -142.07 -42.32 -121.36Z"/>
+      <path fill="var(--shell)" d="M-42.32 -121.36 -22.32 -142.07 -22.32 -136.27 -42.32 -115.56Z"/>
+      <path fill="var(--paper)" d="M-51.98 -122.03 -42.32 -121.36 -42.32 -115.56 -51.98 -116.23Z"/>
+      <path fill="var(--paper)" d="M123.82 -109.84 143.82 -130.54 153.48 -129.87 133.48 -109.17Z"/>
+      <path fill="var(--shell)" d="M133.48 -109.17 153.48 -129.87 153.48 -124.08 133.48 -103.37Z"/>
+      <path fill="var(--paper)" d="M123.82 -109.84 133.48 -109.17 133.48 -103.37 123.82 -104.04Z"/>
+    </g>
+  </defs>
+</svg>

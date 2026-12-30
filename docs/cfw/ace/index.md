@@ -13,6 +13,8 @@ stops.
 
 | Page | What it covers |
 | --- | --- |
+| [ACE 2 Pro on the USB port](usb-port.md) | Use a ready-made multiACE adapter or wire a Waveshare adapter for the left USB port |
+| [ACE 2 Pro on the VDS port](vds-port.md) | Right-hand socket pinout, passive crossover and serial setup for the Creator 5 Pro |
 | [Unit, lanes and hubs](configuration.md) | Every option of the ACE unit, and the lane, hub and head sections that set the filament path |
 | [Commands](commands.md) | The `AFC_ACE_*` commands and the AFC commands that work with an ACE |
 | [Drying](drying.md) | The dryer, spool rotation, and the ACE's temperature and humidity on the dashboard |

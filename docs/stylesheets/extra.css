@@ -784,3 +784,137 @@
     display: none;
   }
 }
+
+/* ACE connector drawings share their geometry and follow the page theme. */
+.ace-wiring {
+  --paper: var(--md-default-bg-color, white);
+  --recess: #9faab5;
+  --shell: #e4e8ec;
+  --adapter: #d0e9dc;
+  --anycubic: #f9e1c9;
+
+  container-type: inline-size;
+  margin: 1.5em auto;
+  max-width: 40rem;
+  text-align: center;
+  break-inside: avoid;
+}
+.ace-view {
+  font-size: .9em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.ace-wiring svg {
+  display: block;
+  width: 100%;
+  fill: currentColor;
+  text-anchor: middle;
+  font: 600 27px var(--md-text-font-family, sans-serif);
+}
+.ace-wiring g:not(.ace-outline) path, .ace-wiring circle, .ace-wiring g text {
+  stroke: var(--paper);
+  paint-order: stroke fill;
+  stroke-linejoin: round;
+  stroke-width: 5px;
+  fill: currentColor;
+}
+.ace-wiring g:not(.ace-outline) path {
+  stroke: currentColor;
+  stroke-width: 3px;
+}
+.ace-wiring g text {
+  stroke-width: 13px;
+  font-weight: 700;
+}
+.ace-wiring .ground { color: #00604d; }
+.ace-wiring .plus { color: #114f9f; }
+.ace-wiring .minus { color: #a03d12; }
+.ace-wiring .unused { color: #526170; }
+[data-md-color-scheme="slate"] .ace-wiring {
+  --shell: #434f62;
+  --adapter: #2c463f;
+  --anycubic: #533f32;
+  --recess: #080d15;
+}
+[data-md-color-scheme="slate"] .ace-wiring .ground { color: #70dbc5; }
+[data-md-color-scheme="slate"] .ace-wiring .plus { color: #89beff; }
+[data-md-color-scheme="slate"] .ace-wiring .minus { color: #ffac87; }
+[data-md-color-scheme="slate"] .ace-wiring .unused { color: #bac5d2; }
+
+.ace-wiring .ace-adapter {
+  --shell: var(--adapter);
+  --paper: color-mix(in srgb, var(--adapter) 30%, var(--md-default-bg-color, white));
+}
+.ace-wiring .ace-anycubic {
+  --shell: var(--anycubic);
+  --paper: color-mix(in srgb, var(--anycubic) 30%, var(--md-default-bg-color, white));
+}
+.ace-wiring .ace-outline {
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  fill: none;
+}
+.ace-photos {
+  display: grid;
+  grid-template-columns: 6fr 16fr 9fr;
+  gap: .5rem;
+  align-items: center;
+}
+.ace-photos > p { margin: 0; }
+.ace-photos img { width: 100%; }
+.ace-overview {
+  position: relative;
+  align-self: stretch;
+  overflow: hidden;
+}
+/* Centre the cable within the white margins of the square product photo. */
+.ace-overview img {
+  position: absolute;
+  height: 100%;
+  object-fit: cover;
+  object-position: 48% center;
+  transform: scale(1.55);
+}
+
+.ace-wide {
+  overflow-x: auto;
+  padding-bottom: .25rem;
+}
+.ace-wide svg {
+  min-width: 580px;
+  font-size: 30px;
+}
+.ace-wide.ace-usb svg { min-width: 680px; }
+.ace-wide g:not(.ace-outline) path {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.ace-pins text {
+  font-size: 30px;
+  font-weight: 700;
+  fill: currentColor;
+  stroke: var(--paper);
+  stroke-width: 8px;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+}
+
+.ace-wiring .supply, .ace-extension .pair1 { color: #854099; }
+.ace-extension .pair2 { color: #00604d; }
+.ace-extension .pair3 { color: #114f9f; }
+.ace-extension .pair4 { color: #a03d12; }
+[data-md-color-scheme="slate"] .ace-wiring .supply,
+[data-md-color-scheme="slate"] .ace-extension .pair1 { color: #dfabf6; }
+[data-md-color-scheme="slate"] .ace-extension .pair2 { color: #70dbc5; }
+[data-md-color-scheme="slate"] .ace-extension .pair3 { color: #89beff; }
+[data-md-color-scheme="slate"] .ace-extension .pair4 { color: #ffac87; }
+.ace-extension text { font-size: 32px; font-weight: 700; }
+.ace-extension .pin, .ace-wiring .ace-pins text {
+  font-size: 28px;
+  paint-order: stroke fill;
+  stroke: var(--paper);
+  stroke-width: 7px;
+  stroke-linejoin: round;
+}

@@ -51,6 +51,8 @@ The mainboard chip, its timers and its ADCs are described on
 
 The FlashForge VDS filament dryer, when fitted, talks to the SoC directly on
 `/dev/ttyS3`.
+On the Creator 5 Pro, see [ACE 2 Pro on the VDS port](../../cfw/ace/vds-port.md)
+for the socket pinout and an alternative use of this port.
 
 ## Motors
 
