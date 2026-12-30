@@ -108,7 +108,7 @@ Signal names are inferred from the ACE 2 Pro socket. VCC is unconfirmed.
 ### Choosing the extension
 
 Use a **4-pin Micro-Fit 3.0 extension** with a 2×2 plug and socket.
-Tested with the [QWORK WD46465](https://www.amazon.de/dp/B0GQGMVTY5)
+Tested with the QWORK WD46465
 (1 m, ACE Pro / Kobra 3).
 
 ![Four-pin extension with the plug and ferrite bead on the left and the socket on the right.](../../assets/images/ace/four-pin-extension.png){ width="540" }

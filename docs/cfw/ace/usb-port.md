@@ -1,6 +1,6 @@
 ---
 full_title: "ACE 2 Pro on the Creator 5 Pro USB port"
-description: Wire a Waveshare USB TO RS485 (B) adapter for the passive Anycubic ACE 2 Pro cable and check the connections.
+description: Connect an ACE 2 Pro using a ready-made multiACE USB adapter or a DIY Waveshare adapter.
 ---
 
 # ACE 2 Pro on the USB port
@@ -9,18 +9,29 @@ Use the **left USB-A port** on the Creator 5 Pro and the **upper six-pin
 socket** on the ACE 2 Pro. The ACE uses its own power supply. This setup
 leaves the right-hand [VDS port](vds-port.md) free.
 
+Choose the adapter that matches your Anycubic cable:
+
+- **K3 USB-to-RS485 cable** — use the [ready-made multiACE adapter](#ready-made-multiace-adapter). No wiring required.
+- **Passive 4-to-6-pin cable** — build the [DIY Waveshare adapter](#diy-waveshare-adapter). This is the setup tested on the Creator 5 Pro.
+
+## Ready-made multiACE adapter
+
 <div class="ace-wiring">
-  <svg class="ace-route" viewBox="0 0 720 286" aria-label="The Waveshare adapter plugs into the left USB-A port. Its cable loops below the printer to the passive Anycubic cable and the upper ACE 2 Pro socket.">
-    <text x="260" y="30">Creator 5 Pro</text>
-    <text x="106" y="30">USB to</text>
-    <text x="106" y="60">RS-485</text>
-    <text x="460" y="135">Anycubic</text>
+  <svg class="ace-route" role="img" viewBox="0 0 720 286" aria-label="The multiACE USB adapter plugs into the left USB-A port. Its cable loops below the printer to the Anycubic K3 cable and the upper ACE 2 Pro socket.">
+    <text x="288" y="30">Creator 5 Pro</text>
+    <text x="94" y="30">multiACE</text>
+    <text x="94" y="60">USB</text>
+    <text x="460" y="135">Anycubic K3</text>
     <text x="460" y="165">cable</text>
     <text x="636" y="123">ACE 2 Pro</text>
-    <g class="ace-outline">
+    <g id="ace-usb-printer" class="ace-outline">
       <path transform="translate(177 -4)" d="M37 53H131V144H37Z M46 65H122V134H46Z M47 76H121 M56 76V91H69V76 M79 76V91H92V76 M102 76V91H115V76 M52 121H116 M60 122V133M108 122V133"/>
       <path d="M190 102H214V120H190Z M202 128V149"/>
-      <path fill="var(--adapter)" d="M96 90H190V132H96Z M76 96H96V126H76Z M76 106H96 M76 116H96 M110 102H121 M128 102H139 M146 102H157"/>
+    </g>
+    <g class="ace-outline">
+      <path fill="var(--adapter)" d="M168 99H190V123H168Z M102 93H168V129H102Z M76 102H102V120H76Z M83 102V120 M90 102V120 M97 102V120 M119 106H148 M119 116H148"/>
+    </g>
+    <g id="ace-usb-route" class="ace-outline">
       <path fill="var(--adapter)" d="M76 106H60Q20 106 20 146V180Q20 220 60 220H154V210H60Q30 210 30 180V146Q30 116 60 116H76Z M168 210H315V220H168Z"/>
       <path d="M154 202c-12 9 12 17 0 26 M168 202c-12 9 12 17 0 26"/>
       <path fill="var(--adapter)" d="M315 200H333V194H356V230H315Z"/>
@@ -34,7 +45,60 @@ leaves the right-hand [VDS port](vds-port.md) free.
   </svg>
 </div>
 
-## Parts
+
+The [multiACE USB adapter](https://postapocalyptic-diy.com/shop/) connects
+USB-A to a Molex Micro-Fit 3.0 (2×2) connector. The
+[Anycubic ACE 2 Pro USB-to-RS485 signal cable](https://store.anycubic.com/products/usb-to-rs485-signal-cable)
+(K3) provides the conversion and is sold separately.
+
+The [multiACE cable guide](https://postapocalyptic-diy.com/ace-pro-1-2-cable-guide/)
+specifies ACE 2 Pro firmware 1.1.31 or later.
+
+With both devices off, plug the **four-pin end of the K3 cable** into the
+multiACE adapter. Align the latch with the catch as shown below.
+
+--8<-- "docs/_includes/ace-connectors.html"
+
+<div class="ace-wiring">
+  <div class="ace-view">Micro-Fit 3.0 · Contact sides · Latches up</div>
+  <svg viewBox="0 0 720 266" role="img" aria-label="The multiACE socket on the left accepts the K3 plug on the right. The centre shows the joined connectors from the side.">
+    <use xlink:href="#ace-angle-socket" class="ace-adapter" transform="translate(145 150) scale(-0.94 0.94)"/>
+    <use xlink:href="#ace-angle-plug" class="ace-anycubic" transform="translate(565 150) scale(0.94)"/>
+    <g class="ace-outline">
+      <path fill="var(--adapter)" d="M239 124H279V114H298V98H327V89H351V98H360V158H298V142H279V132H239Z M289 114V142 M298 114V142"/>
+      <path fill="var(--anycubic)" d="M360 98H422V114H441V124H481V132H441V142H422V158H360Z M422 114V142 M431 114V142 M327 89V79H407V98H388V89Z"/>
+      <path d="M360 159V180"/>
+    </g>
+    <text x="360" y="209">Joined</text>
+    <text x="132" y="252">multiACE socket</text>
+    <text x="598" y="252">K3 plug</text>
+  </svg>
+</div>
+
+Continue with [Connecting the ACE](#connecting-the-ace).
+
+## DIY Waveshare adapter
+
+<div class="ace-wiring">
+  <svg class="ace-route" viewBox="0 0 720 286" aria-label="The Waveshare adapter plugs into the left USB-A port. Its cable loops below the printer to the passive Anycubic cable and the upper ACE 2 Pro socket.">
+    <text x="260" y="30">Creator 5 Pro</text>
+    <text x="106" y="30">USB to</text>
+    <text x="106" y="60">RS-485</text>
+    <text x="460" y="135">Anycubic</text>
+    <text x="460" y="165">cable</text>
+    <text x="636" y="123">ACE 2 Pro</text>
+    <use class="ace-outline" xlink:href="#ace-usb-printer"/>
+    <g class="ace-outline">
+      <path fill="var(--adapter)" d="M96 90H190V132H96Z M76 96H96V126H76Z M76 106H96 M76 116H96 M110 102H121 M128 102H139 M146 102H157"/>
+    </g>
+    <use class="ace-outline" xlink:href="#ace-usb-route"/>
+    <text x="202" y="179">USB-A</text>
+    <text x="356" y="278">4-pin joint</text>
+    <text x="578" y="278">6-pin host</text>
+  </svg>
+</div>
+
+### Parts
 
 - [Waveshare USB TO RS485 (B)](https://www.waveshare.com/usb-to-rs485-b.htm) (CH343G)
 - A [four-wire extension](#four-wire-extension) with a 2×2 plug and socket
@@ -42,12 +106,10 @@ leaves the right-hand [VDS port](vds-port.md) free.
 
 ![Waveshare USB TO RS485 (B) with the USB plug on the left and GND, A+ and B− terminals on the right.](../../assets/images/ace/waveshare-b.png){ width="465" }
 
-## Four-wire extension
-
---8<-- "docs/_includes/ace-connectors.html"
+### Four-wire extension
 
 Use a **four-wire Micro-Fit 3.0 extension** with a 2×2 plug and socket.
-Tested with the [QWORK WD46465](https://www.amazon.de/dp/B0GQGMVTY5)
+Tested with the QWORK WD46465
 (1 m, ACE Pro / Kobra 3).
 
 ![Four-pin extension with the plug and ferrite bead on the left and the socket on the right.](../../assets/images/ace/four-pin-extension.png){ width="540" }
@@ -56,7 +118,7 @@ The extension should be wired straight through, pin for pin.
 
 --8<-- "docs/_includes/ace-extension.html"
 
-## Cutting the extension
+### Cutting the extension
 
 Disconnect both devices from power and unplug the converter. Cut **only
 the extension**, clear of the ferrite bead. Keep the **socket half** that
@@ -80,7 +142,7 @@ accepts the Anycubic plug.
 
 ![The QWORK extension cut into two halves with four wires exposed on each side.](../../assets/images/ace/cut-extension.jpg){ width="540" }
 
-## Wiring the adapter
+### Wiring the adapter
 
 Strip a short section of the socket cable’s outer jacket. Use a multimeter
 in continuity mode to label each wire by socket pin number. **Wire colours vary.**
@@ -150,7 +212,7 @@ without the VDS crossover adapter.
 
 ![Waveshare screw terminals with three wires attached. The fourth wire still needs insulation.](../../assets/images/ace/waveshare-terminals.jpg){ width="540" }
 
-## Checking the complete cable
+### Checking the complete cable
 
 Unplug the green terminal block from the converter. Check continuity from each screw
 to the loose six-pin plug. Only **GND → 2**, **A+ → 4** and **B− → 5**
@@ -202,11 +264,13 @@ should conduct. Pin 1 must be isolated. Positions 3 and 6 are empty.
   </div>
 </div>
 
+After the continuity check, refit the Waveshare terminal block.
+
 ## Connecting the ACE
 
-Refit the terminal block. Plug the converter into the printer’s left USB
-port and the six-pin plug into the **upper** ACE socket with its latch
-on the **left**. Power on both devices.
+With both devices off, plug the USB-A end of your adapter into the
+printer’s **left USB port**. Insert the six-pin plug into the **upper**
+ACE socket with its latch on the **left**. Power on both devices.
 
 ![Six-pin plug viewed from the contact side with its latch up.](../../assets/images/ace/anycubic-six-pin.jpg){ width="302" }
 ![ACE 2 Pro host socket, contact side, latch recess on the left.](../../assets/images/ace/ace-socket.svg){ width="330" }
@@ -221,7 +285,7 @@ serial_port: auto
 baud_rate: 230400
 ```
 
-If several CH34x devices are connected, set [`serial_port`](configuration.md#the-unit)
+If automatic detection fails or several CH34x devices are connected, set [`serial_port`](configuration.md#the-unit)
 to the converter’s device path. Restart Klipper and run
 [`AFC_ACE_STATUS UNIT=ACE_1`](commands.md) to check the four slots.
 
