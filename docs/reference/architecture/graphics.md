@@ -33,7 +33,7 @@ To run it on your own printer, while nothing is printing, over SSH:
 
 ```sh
 mkdir -p /usr/data/gpu-demo && cd /usr/data/gpu-demo
-curl -L https://github.com/FlashForge-C5-Modding-Group/c5-2d-module/releases/latest/download/gpu-demo.tar | tar x
+/opt/bin/curl -L https://github.com/FlashForge-C5-Modding-Group/c5-2d-module/releases/latest/download/gpu-demo.tar | tar x
 ./gpu_demo.sh
 ```
 
