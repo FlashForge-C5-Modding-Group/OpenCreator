@@ -355,6 +355,7 @@ paint:send {colour = "#e8590c"}
 | `fingers` | How many fingers it wants to follow at once, 1 to 10. Each touch says which `finger` it is, from 0 (2) |
 | `width`, `height` | The picture's size in pixels, scaled to the page. Without them it's as large as the page and nothing is scaled |
 | `smooth` | `true` mixes the pixels when the Creator 5's graphics chip enlarges the picture, instead of repeating them (HappyScreen 0.9.1) |
+| `palette` | `true` for a picture of 256 colours, one byte for each pixel (HappyScreen 0.9.3) |
 | `share` | How much of the page's height it may take, 0.1 to 1 |
 | `fps` | Frames per second at most, 1 to 60, 30 without it. 15 during a print |
 | `background` | `true` starts it with the plugin and keeps it. Otherwise it runs while its page is open |
@@ -389,6 +390,9 @@ for event in app:
 
 - **`app.pixels`** is the picture: 4 bytes for each pixel, which are blue, green, red and an unused one. Numpy and
   Pillow can use it, if the printer has them. It stays as it was, so an app only has to draw what changes.
+- **With `palette = true`** each pixel is one byte, the number of a colour in `app.palette`: 256 of them, each
+  `0xRRGGBB`. It's less to draw, and on a Creator 5 the graphics chip looks the colours up. HappyScreen before 0.9.3
+  leaves it out: then `getattr(app, "palette", None)` is `None` and the pixels are as above.
 - **`app.show()`** puts it on the screen, `app.show((x, y, w, h))` only that part.
 - **`app.next(timeout)`** waits at most that many seconds and returns the next event or `None`, for an app that has
   something else to do.
@@ -398,7 +402,7 @@ for event in app:
 ### Native
 
 C and C++ apps need one file, [happyapp.h](https://github.com/FlashForge-C5-Modding-Group/HappyScreen/blob/main/adapters/happyapp.h).
-It has the same functions, with an example at its top. Other languages can speak the
+It has the same functions, with an example at its top. With `palette = true` use `app.numbers` and `app.palette`. Other languages can speak the
 [few lines of JSON](https://github.com/FlashForge-C5-Modding-Group/HappyScreen/blob/main/docs/plugins.md) themselves.
 
 A native app has to be built for each kind of printer, statically linked. `ui.arch` says which one is needed:

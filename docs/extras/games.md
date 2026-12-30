@@ -22,19 +22,30 @@ controls (D-pad, action buttons, and the status bar).
 
 ![DOOM running on the Creator 5 with on-screen touch controls](../assets/images/doom.jpg){ .oc-shot }
 
-DOOM is driven by the open **WAD** asset files, so you can also load custom
-levels and total conversions.
+On [HappyScreen](../happyscreen/plugins.md#doom) 0.9.0 or newer it's a plugin. Over SSH:
+
+```sh
+oc-plugin install doom
+```
+
+Then turn it on under **Settings**, **HappyPlugins**. It comes with the free game
+[Freedoom](https://freedoom.github.io/), so there's nothing else to get. The printer's
+[graphics chip](../reference/architecture/graphics.md) puts its picture on the screen.
+
+With GrumpyScreen or HelixScreen, the
+[DOOM-C5](https://github.com/FlashForge-C5-Modding-Group/DOOM-C5#by-itself) page says how to
+build and run it by itself.
 
 ### DOOM WADs
 
-DOOM's game data lives in `.wad` files. The engine is free; you supply a WAD:
+DOOM's game data lives in `.wad` files, and you can use others than Freedoom:
 
 - **Registered `DOOM.WAD` / `DOOM2.WAD`** - from a retail copy you own.
-- **Community WADs** - free fan-made levels and total conversions (many are
-  standalone and need no retail files, includes FreeDOOM).
+- **Community WADs** - free fan-made games that are complete by themselves. Add-ons that need
+  a retail WAD next to them don't work in the plugin.
 
-Drop the WAD onto the printer and point the port at it. Touch controls work the
-same as the stock episode.
+Put the file into the plugin's folder, next to `freedoom1.wad`, and choose it with
+**Change game**. Each has its own saves and settings, and the touch controls are the same.
 
 ## Sonic Mania
 
@@ -45,7 +56,8 @@ during 3D sections to get emeralds. Fully completable from start to finish. Usin
 
 ## Installing
 
-Games are installed as git repositories. Some may not be available, and need to be asked for.
+DOOM is in the [plugin catalog](../reference/plugins/using.md). Other games are installed as git
+repositories. Some may not be available, and need to be asked for.
 
 ## Notes
 
