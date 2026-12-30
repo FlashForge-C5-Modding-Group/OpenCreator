@@ -21,6 +21,5 @@ shows each part and is the place to start when making one.
     printer as they have. Only install plugins you trust. An attacker could gain access to your network
     via a malicious plugin.
 
-Plugins are managed over SSH with `oc-plugin`; installed plugins can also be
-inspected from the `OC_PLUGINS` macro or GrumpyScreen. Start with
-[Using plugins](using.md) for the commands.
+Plugins are installed and managed on the touchscreen, from Fluidd and Mainsail, or
+over SSH with `oc-plugin`. Start with [Using plugins](using.md).

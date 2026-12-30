@@ -15,7 +15,7 @@ table shows each area and how well it has been tested on a printer. The
 | Toolchanging and AFC | T0 to T3 pickup and docking with dock and grab checks, filament mapping, runout handling and safety interlocks. | Finished. |
 | Print start and stop | Four-tool preparation, optional flow calibration and purging, bed mesh, nozzle Z checks and the normal end of print. | Finished. |
 | Flow calibration | The eBoard's pressure advance test at print start. | Finished. |
-| VFA and quieter motors | Each X/Y motor's own ripple, calibrated with the accelerometer and corrected at every speed. | Testing: new in Beta 1, on one printer so far. |
+| VFA and quieter motors | Each X/Y motor's own ripple, calibrated with the accelerometer and corrected at every speed. | Finished. |
 | Touchscreen and web UI | Fluidd and Mainsail with full control. On the touchscreen, HappyScreen (recommended), GrumpyScreen or HelixScreen. Switch between them with `oc-switchscreen`. | HappyScreen is new and hasn't run on many printers yet. GrumpyScreen can't extrude yet; its macros are in development. HelixScreen isn't the recommended option and full support for it may not be possible: it uses a lot of the printer's CPU and memory, so Klipper can stop a print with "Timer too close". |
 | FlashForge's software removed | The stock touchscreen app, camera and print upload no longer run at all. | Finished. |
 | Installer | Touchscreen installer from a USB drive, with an optional backup first and a restore: Entware, LoopScript, Kalico, Moonraker, Mainsail and Fluidd (the one you choose is served on port 80), GrumpyScreen or HelixScreen, the root login and MCU firmware. Recovery and config updates once installed. | Finished: tested from a fully stock printer. |

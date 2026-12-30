@@ -5,7 +5,8 @@ description: "The official and community plugins you can install on a Creator 5 
 # Plugin catalog
 
 `oc-plugin search` lists the plugins in OpenCreator's catalog, split into official and unofficial ones, with
-where each one runs (SoC, SBC or both). Install one by its id, for example `oc-plugin install hello`.
+where each one runs (SoC, SBC or both). Install one by its id, for example `oc-plugin install hello`, or
+[without SSH](using.md#without-ssh) on the touchscreen, in Fluidd or in Mainsail.
 
 | Plugin | Id | Runs on | |
 | --- | --- | --- | --- |
@@ -61,9 +62,10 @@ Each catalog entry has an `id`, `name`, `author`, `description` and `url`, and o
 Whether a plugin is official comes from its `official/` or `unofficial/` folder.
 
 To browse every plugin in the catalog, run `OC_PLUGIN_MARKET`, tap **Plugin Marketplace** in GrumpyScreen's
-macros, or tap **Marketplace** at the bottom of the `OC_PLUGINS` dialog. Official plugins are blue, unofficial
-ones yellow, installed ones grey and ones that don't run on this printer red. Tap one for its description,
-author, notes, link and the `oc-plugin install` command for it. The list comes from the catalog the printer last
+macros, tap **Browse** under **Settings**, **HappyPlugins** in HappyScreen, or tap **Marketplace** at the bottom of the
+`OC_PLUGINS` dialog. It shows the official plugins; the unofficial ones are on a screen of their own behind
+**Unofficial**. Installed ones are grey and ones that don't run on this printer red. Tap one for its description,
+author, notes and link, and to install it. The list comes from the catalog the printer last
 fetched: it's refreshed at every boot and whenever `oc-plugin search`, `install` or `update` runs, and
 the dialog shows the new list right away.
 

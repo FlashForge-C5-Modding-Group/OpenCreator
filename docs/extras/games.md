@@ -22,12 +22,8 @@ controls (D-pad, action buttons, and the status bar).
 
 ![DOOM running on the Creator 5 with on-screen touch controls](../assets/images/doom.jpg){ .oc-shot }
 
-On [HappyScreen](../happyscreen/plugins.md#doom) 0.9.0 or newer it's a plugin. Over SSH:
-
-```sh
-oc-plugin install doom
-```
-
+On [HappyScreen](../happyscreen/plugins.md#doom) 0.9.0 or newer it's a plugin.
+[Install it](../reference/plugins/using.md#without-ssh) on the touchscreen, or over SSH with `oc-plugin install doom`.
 Then turn it on under **Settings**, **HappyPlugins**. It comes with the free game
 [Freedoom](https://freedoom.github.io/), so there's nothing else to get. The printer's
 [graphics chip](../reference/architecture/graphics.md) puts its picture on the screen.

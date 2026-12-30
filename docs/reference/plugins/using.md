@@ -1,11 +1,38 @@
 ---
-description: "Installing, updating, turning off and removing OpenCreator plugins on a Creator 5 with oc-plugin."
+description: "Installing, updating, turning off and removing OpenCreator plugins on a Creator 5, on the touchscreen, in Fluidd and Mainsail, or with oc-plugin over SSH."
 ---
 
 # Using plugins
 
-Plugins are managed with `oc-plugin` over SSH. With an SBC, see
+Plugins can be installed on the touchscreen, in Fluidd and Mainsail, or with `oc-plugin` over SSH. With an SBC, see
 [which machine to install on](../../cfw/rpi-klipper/touchscreen.md#plugins) first.
+
+## Without SSH
+
+- **HappyScreen:** **Settings**, **HappyPlugins**, **Browse**. Before 0.9.4 that's **Plugin Marketplace** in its macros.
+- **GrumpyScreen:** **Plugin Marketplace** in its macros.
+- **Fluidd and Mainsail:** the `OC_PLUGIN_MARKET` macro.
+
+They all open the same screen, with the **official** plugins. **Unofficial** ones have a screen of their own behind the
+button at the bottom: OpenCreator hasn't made or checked them, so only install one if you trust who made it. Tap a plugin
+to read about it, then **Install**. It says when it's done, which can take a few minutes, and if Klipper or Moonraker have
+to restart for it there's a button for that.
+
+**Installed** shows the plugins you have, with **Update**, **Turn off** and **Remove** for each and **Update all** below them.
+
+| Macro | What it does |
+| --- | --- |
+| `OC_PLUGIN_MARKET` | The official plugins, and from there the unofficial ones |
+| `OC_PLUGINS` | The installed plugins |
+| `OC_PLUGIN_INSTALL ID=<id>` | Installs one from the [catalog](catalog.md). An unofficial one is shown first, and installed with its button |
+| `OC_PLUGIN_UPDATE` | Updates all plugins, or one with `ID=<id>` |
+| `OC_PLUGIN_REMOVE ID=<id>` | Asks, then removes it with its settings and data |
+
+They don't work during a print, also not from the print's own G-code. And they only take ids from the catalog: to install
+from a git URL, use SSH. If a plugin's config keeps Klipper from starting, the macros don't work either: then it's
+`oc-plugin remove <id>` over SSH.
+
+## Over SSH
 
 | Command | What it does |
 | --- | --- |
@@ -53,11 +80,11 @@ Plugins can say which printers and installs they're made for. `install` refuses 
 yours, and `update` keeps the old version if a new one isn't, or if its manifest is broken. `--force` installs
 it anyway. The [SSH login banner](../../getting-started/installer/root-login.md#login-banner) shows how many plugins are installed.
 
-To see what's installed without SSH, run the `OC_PLUGINS` macro, or tap **Plugins** in GrumpyScreen's
-macros. It opens a dialog listing every plugin with its version, greyed out if it's disabled and red if its
-manifest is broken. Tap one for its description, author, what it adds to Klipper and Moonraker, and where it
-came from. `oc-plugin sync` rebuilds the list (`plugins/.menu.json`) every time Klipper starts, so it stays
-current. Installing, updating and removing still happen over SSH.
+The `OC_PLUGINS` screen lists every plugin with its version: blue is official, yellow unofficial, grey turned off, and red
+has a broken manifest. A plugin counts as official when its id and its address are those of an official one in the catalog.
+Tap one for its description, author, what it adds to Klipper and Moonraker, and where it came from. `oc-plugin sync`
+rebuilds the list (`plugins/.menu.json`) every time Klipper starts, so it stays current. What the last change from there
+said is in `plugins/.job.log`.
 
 ## Troubleshooting
 

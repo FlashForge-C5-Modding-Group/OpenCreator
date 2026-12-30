@@ -66,7 +66,7 @@ features out. OpenCreator adds them.
     ---
 
     [Creator 5 AI](reference/plugins/catalog.md) looks for failures and can pause the
-    print. It runs on the printer itself, not in a cloud. An optional plugin, in testing.
+    print. It runs on the printer itself, not in a cloud. An optional plugin.
 
 -   :material-swap-horizontal-bold:{ .lg .middle } **Faster tool changes**
 

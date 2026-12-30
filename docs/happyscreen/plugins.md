@@ -57,8 +57,11 @@ Raspberry Pi with an ARM one, or your PC while you write it.
 
 You need HappyScreen 0.8.0 or newer.
 
-On OpenCreator, install it with [`oc-plugin`](../reference/plugins/using.md) over SSH. The screen finds it
-within a few seconds, without a restart.
+On OpenCreator, go to **Settings**, **HappyPlugins** and tap **Browse**. It shows the official plugins, and the
+unofficial ones on a screen of their own. Tap one, then **Install**. **Installed** updates and removes them.
+HappyScreen before 0.9.4 has this as **Plugin Marketplace** in its macros, and
+[Fluidd, Mainsail and SSH](../reference/plugins/using.md) work too. The screen finds a new plugin within a few
+seconds, without a restart.
 
 Without OpenCreator, put the plugin's folder into `plugins/`, next to the `happyscreen` program:
 
@@ -74,7 +77,7 @@ plugins/
   itself. First you see [what it can do](#what-a-plugin-may-do).
 - **To put its tile on a home page,** edit the page and add it like any other widget.
 - **To open, turn off or check a plugin,** go to **Settings**, **HappyPlugins**. It shows what each one uses and
-  why one was stopped. The section is there once a plugin is.
+  why one was stopped. Without OpenCreator the section is there once a plugin is.
 
 [![The list of plugins in Settings, with a switch for each](../assets/images/happyscreen/plugins.png){ .oc-shot loading=lazy }](../assets/images/happyscreen/plugins.png)
 
@@ -108,7 +111,8 @@ HappyScreen 0.8.0 doesn't ask yet, and runs every plugin in the folder.
 
 </div>
 
-Our own example of what a plugin can be. It needs HappyScreen 0.9.0 or newer:
+Our own example of what a plugin can be. It needs HappyScreen 0.9.0 or newer. It's among the official
+plugins under **Browse**, or over SSH:
 
 ```sh
 oc-plugin install doom
