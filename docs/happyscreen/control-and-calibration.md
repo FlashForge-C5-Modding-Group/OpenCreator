@@ -50,13 +50,19 @@ the bed and the chamber.
   together. They stay in their docks. A printer with one nozzle shows a single
   **Nozzle**, however many filaments an ACE or another MMU feeds it.
 - **Chamber** shows up on a printer with a chamber heater, such as the Creator 5 Pro.
-  ABS and ASA warm it to 60 °C. A material without a chamber temperature turns it off.
+  ABS/ASA warms it to 60 °C. A material without a chamber temperature turns it off.
 - **Infinite preheat** keeps the heaters on until you turn them off. Without it, Klipper
   turns them off after its idle time, 10 minutes on OpenCreator. The motors stay on as
   well. It lasts until you switch it off or Klipper restarts; pausing and resuming a
   print also ends it on OpenCreator. Don't leave the printer alone with it.
 
-**Settings**, **Prints**, **Preheat temperatures** changes the temperatures.
+From HappyScreen 0.9.5 on, the materials are PLA, PETG, ABS/ASA, PC/HT (275° nozzle, 110°
+bed, 65° chamber) and TPU, and you can change them under **Settings**, **Prints**,
+**Preheat temperatures**. Older versions can only change the temperatures there.
+
+- Tap a temperature to change it.
+- Tap a name to rename the material, move it or remove it.
+- **Add a material** adds your own, and **Restore** brings the original ones back.
 
 ## Calibration
 
