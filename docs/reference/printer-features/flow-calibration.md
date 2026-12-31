@@ -4,6 +4,10 @@ description: "What Flow Calibration really does on the stock FlashForge Creator 
 
 # Flow calibration in the Creator 5 factory firmware
 
+!!! note "Disabled in OpenCreator for now"
+    Its results are too inaccurate, so OpenCreator's print start skips it, whatever the
+    **flow_calibration** switch is set to. This page describes what the stock firmware does.
+
 The touchscreen calls this **Flow Calibration**, but the routine is intended
 to test **pressure advance**. It does not measure a printed line's width, weigh
 extruded plastic, or calculate an extrusion multiplier. The host tries several
@@ -157,8 +161,7 @@ result is available, it sends `SET_PA_ADVANCE T0=99.0 T1=99.0 T2=99.0
 T3=99.0 ENABLE=0`. These final per-tool settings are distinct from the
 temporary `SET_PRESSURE_ADVANCE` candidate applied during each test.
 
-Print start's **flow_calibration** switch controls whether this test runs for
-each used tool. See [Print preparation](../print-workflow/print-start.md#preparation-order)
-for where it fits in the job, and [How to toggle features](../../cfw/toggle-features/index.md)
-for the switch. The separate experimental host-side test is noted in
+OpenCreator's print start doesn't run this test for now. See
+[Print preparation](../print-workflow/print-start.md#preparation-order) for what it does
+instead. The separate experimental host-side test is noted in
 [Calibration](calibration.md#host-pressure-advance-test-opencreator-experimental).

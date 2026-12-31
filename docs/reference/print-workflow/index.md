@@ -21,7 +21,7 @@ cancels the job; unused tools are not required to be loaded.
 | [Stop, cancel and pause](stop-and-cancel.md) | Normal cleanup, cancellation during preparation or printing, pause behavior and workflow error messages |
 | [Notower](notower.md) | Purging into the bucket after tool changes instead of printing a prime tower |
 
-The optional flow calibration, purging, purge lines and bed mesh are controlled
+The optional purging, purge lines and bed mesh are controlled
 by switches or per-job parameters. See
 [How to toggle features](../../cfw/toggle-features/index.md) and
 [Printer features](../printer-features/index.md). For the slicer-side start,

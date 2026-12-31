@@ -11,7 +11,8 @@ At a normal job end, `C5_PRINT_STOP` runs these steps:
 1. Waits for the moves to finish, turns notower off and saves the print's
    baby stepping for the tool.
 2. Turns off all heaters and the part, chamber and auxiliary fans
-   (`M107`, `M107 P2`, `M107 P3`).
+   (`M107`, `M107 P2`, `M107 P3`). With **chamber_filter** on, the chamber loop
+   fan then runs for 10 more minutes after a high-temperature or heated-chamber print.
 3. If all axes are homed: raises Z by up to 10 mm (less near the bottom),
    docks the attached tool, and with **park_carriage_on_end** on moves the
    empty carriage to `park_x`/`park_y`.

@@ -17,8 +17,8 @@ path after the printer has booted once with OpenCreator:
 | `oc-plugin` | Finds, installs and manages plugins, see [Plugins](../reference/plugins/index.md) |
 | `oc-tunneled` | Tunneled printers only: updates OpenCreator's files on the printer, see [Updating the printer side](rpi-klipper/printer-setup.md#updating-the-printer-side) |
 
-These scripts are in `/usr/data/opencreator/startup/commands/`. GrumpyScreen
-runs them from its menus too:
+These scripts are in `/usr/data/opencreator/startup/commands/`. HappyScreen
+(under **Settings**, **Tools**) and GrumpyScreen run them from their menus too:
 
 | Script | What it does |
 | --- | --- |
@@ -37,7 +37,8 @@ Our Kalico and some other parts are
 the original projects.
 
 Ask in the Discord (linked on the [home page](../index.md)) and attach a support
-zip. To make one, use the support zip command in GrumpyScreen's menu, or run
+zip. To make one on the touchscreen, tap **Settings**, **Tools**, **Support ZIP**
+in HappyScreen, or use the support zip command in GrumpyScreen's menu. Or run
 over SSH:
 
 ```sh

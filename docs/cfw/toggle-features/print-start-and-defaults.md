@@ -12,7 +12,6 @@ G-code instead. A value there wins over the switch for that print only.
 
 | Parameter | Overrides |
 | --- | --- |
-| `FLOW_CALIBRATION=0` or `1` | **flow_calibration** |
 | `PURGE=0` or `1` | **purge** |
 | `PURGE_LINE=0` or `1` | **purge_line** |
 | `PURGE_LINE_ALL_TOOLS=0` or `1` | **purge_line_all_tools** |
@@ -51,7 +50,6 @@ are options in `printer.creator5.cfg` under `[creator5_toolchanger]`:
 
 | Option | Shipped value |
 | --- | --- |
-| `flow_calibration_default` | True |
 | `purge_default` | True |
 | `purge_line_default` | True |
 | `bed_leveling_default` | True |
@@ -60,7 +58,7 @@ are options in `printer.creator5.cfg` under `[creator5_toolchanger]`:
 | `lower_bed_on_end_default` | False |
 | `dock_on_cancel_default` | True |
 | `chamber_wait_default` | False |
-| `park_carriage_on_end_default`, `purge_wipe_default`, `runout_delay_default`, `gentle_toolchange_default` | False (commented out, shown for reference) |
+| `park_carriage_on_end_default`, `purge_wipe_default`, `runout_delay_default`, `gentle_toolchange_default`, `chamber_filter_default` | False (commented out, shown for reference) |
 
 `purge_line_all_tools_default`, `quiet_mode_default` and `door_notify_default`
 aren't in the shipped file; they default to False. The Pro chamber fan switch

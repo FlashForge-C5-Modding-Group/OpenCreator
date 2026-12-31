@@ -29,8 +29,8 @@ and a web UI. It's in public beta, so it suits some people more than others.
 
     ---
 
-    Kalico with MPC, corrected PID, input shaper graphs on the printer, per-tool Z offsets, toggles for purge, flow
-    calibration, bed soak and more. See [CFW Features](../cfw/cfwfeatures.md).
+    Kalico with MPC, corrected PID, input shaper graphs on the printer, per-tool Z offsets, toggles for purge,
+    bed soak and more. See [CFW Features](../cfw/cfwfeatures.md).
 
 -   :material-printer-3d: **Use OrcaSlicer**
 
@@ -114,7 +114,7 @@ and a web UI. It's in public beta, so it suits some people more than others.
 - **Care about your warranty.** Installing mods may void it. You can clean up any traces but they still may figure it out.
 - **Want official support.** You can't ask FlashForge for software support if you're on custom firmware.
 - **Have zero prior experience with 3D printing.** You're expected to have at least a basic understanding of Klipper. We can help, but we aren't perfect.
-- **Your main language is anything other than English.** Currently, multi-lingual support is basic and not automatic. In development!
+- **Don't read any English.** The touchscreen speaks 13 languages, and Fluidd and Mainsail have translations of their own, but these docs are in English.
 - **Can't give the printer internet during the install.** Entware, Kalico, Moonraker and the web UIs are downloaded
   while installing.
 - **Have little free storage.** A new install needs 2 GB free on `/usr/data`. The installer's

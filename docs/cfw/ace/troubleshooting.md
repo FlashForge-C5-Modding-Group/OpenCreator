@@ -41,8 +41,8 @@ With `fallback_without_ace: False` a missing ACE is an error instead.
 
 ## What to send for support
 
-For a support request, run `support-zip.sh` (GrumpyScreen runs the same
-script from its menu). It writes `support.zip` to the config folder with
+For a support request, make a support zip: tap **Settings**, **Tools**, **Support ZIP**
+in HappyScreen, use GrumpyScreen's menu, or run `support-zip.sh`. It writes `support.zip` to the config folder with
 `printer.log`, `AFC.log`, the logs in `/tmp`, and the configs in the config
 folder and `AFC/`. It does not include the `ace/` folder, so attach your
 `ace/ace-pro.cfg` or `ace/ace-2-pro.cfg` as well. For a communication problem,

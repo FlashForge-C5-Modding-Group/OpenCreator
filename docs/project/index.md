@@ -12,7 +12,7 @@ maps those repositories and how a change reaches printers.
 | Page | What it covers |
 | --- | --- |
 | [Status and roadmap](status-and-roadmap.md) | Which features are finished or still being tested, current milestones, planned work, and how to identify the version on a printer |
-| [Release history](changelog.md) | The numbered opencreator-fs releases and the change identified by each release tag |
+| [Release history](changelog.md) | Where every release and its changes are listed, and how the numbers work |
 | [Contributing](contributing.md) | Documentation builds, opencreator-fs tests and commit markers, and installer development |
 | [Attributions](attributions.md) | Open-source projects, research and inspiration, contributors and testers |
 

@@ -82,14 +82,14 @@ booted once with the command, run it as
 ## Asking for help
 
 Ask on the [Discord](https://discord.gg/RsdkqDtfww) and attach a support zip.
-Over SSH, run:
+In HappyScreen, tap **Settings**, **Tools**, **Support ZIP**. GrumpyScreen has it in its
+menu. Or run this over SSH:
 
 ```sh
 sh /usr/data/opencreator/startup/commands/support-zip.sh
 ```
 
-GrumpyScreen runs the same script from its menu. It writes `support.zip` to
-the config folder, so you can download it from the web UI's configuration
+It writes `support.zip` to the config folder, so you can download it from the web UI's configuration
 files. It holds:
 
 - the last 2 MB of `printer.log`, `moonraker.log`, `AFC.log` and every log in `/tmp`;

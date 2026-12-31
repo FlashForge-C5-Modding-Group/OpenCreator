@@ -16,12 +16,12 @@ description: Current support goals and implementation status for OpenCreator's f
 | ACE Pro | Use an ACE Pro as another filament system, each slot feeding its own head, with auto feed and auto load. | <span class="oc-status ok">Finished</span> |
 | ACE Pro multiplexing | Feed several ACE slots into one head and swap between them. | <span class="oc-status test">Testing</span> |
 | Web and touchscreen | Allow for switching filaments on the web. | <span class="oc-status partial">Partial</span> |
-| Raspberry Pi host | Use USB gadget mode to tunnel Klipper communication from a Raspberry Pi running the Klipper host to the printer. | <span class="oc-status test">Testing</span> |
+| Raspberry Pi host | Use USB gadget mode to tunnel Klipper communication from a Raspberry Pi running the Klipper host to the printer. | <span class="oc-status ok">Finished</span> |
 | Extend stock features | Better VFA testing, stallguard and other similar improvements to software | <span class="oc-status partial">Partial</span> |
 
 These are goals, and not all of them are finished. The ACE Pro works with auto
-feed and auto load, [multiplexing](ace/multiplexing.md) is in testing, and the Raspberry Pi tunnel is in testing (see
-[OpenCreator for SBC](rpi-klipper/index.md)).
+feed and auto load, and its [multiplexing](ace/multiplexing.md) is in testing. The Raspberry Pi tunnel
+is described in [OpenCreator for SBC](rpi-klipper/index.md).
 
 Gadget mode Klipper / RPI Klipper is very close to what AnyCubic's modding scene calls [Tunneled Vanilla Klipper](https://github.com/Kobra-S1/vanilla-klipper-swu/blob/main/tunneled-klipper.md)
 and a lot of initial inspiration was taken to go this route over direct MCU soldering,

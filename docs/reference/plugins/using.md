@@ -109,6 +109,6 @@ said is in `plugins/.job.log`.
 | `<name>  BROKEN  ...` in `oc-plugin list` | The plugin's manifest can't be read. It's not linked until that's fixed; `oc-plugin update` or `remove` it. |
 
 A plugin that misbehaves can stop printing. Disable it with `oc-plugin disable <id>` to check whether it's the
-cause. For a support request, run `support-zip.sh` (GrumpyScreen runs it from its menu too). Its `support.zip`
+cause. For a support request, make a [support zip](../../cfw/support.md#getting-help). It
 includes the logs in `/tmp`, so the plugins' startup item logs and `/tmp/oc-plugin-boot.log` are in it; add the
 output of `oc-plugin list`.

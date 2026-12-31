@@ -1,39 +1,38 @@
 ---
 full_title: "Install custom firmware on the Creator 5 and 5 Pro"
-description: "How to install custom firmware on a FlashForge Creator 5 or 5 Pro: choose between OpenCreator CFW and Legacy, download it and follow the steps."
+description: "How to install custom firmware on a FlashForge Creator 5 or 5 Pro: what you need, the download and the steps."
 ---
 
 # Getting started
 
-OpenCreator has two paths. [Legacy](../legacy/index.md) keeps the mostly
-stock FlashForge control stack and adds selected modifications.
-[OpenCreator CFW](../cfw/index.md) replaces more of that stack with
-community-maintained Klipper and printer-side components. CFW is in public
-beta: see [what's new in Beta 2](../beta-2.md), download the
-[latest release](https://github.com/FlashForge-C5-Modding-Group/OpenCreator/releases/latest) and read
-[Installation and safety](installation-and-safety/index.md).
-Not sure which one fits? Read [Is OpenCreator CFW for you?](is-cfw-for-you.md)
-or the [Frequently asked questions](faq.md).
+[OpenCreator CFW](../cfw/index.md) replaces FlashForge's software with Klipper, a web UI and a
+new touchscreen. It installs from a USB drive, on the printer's own screen, and you can
+[go back to stock](installation-and-safety/going-back-to-stock.md).
 
-If you want to improve a stock printer today, start with the
-[Creator-5-Mods Legacy guides](https://github.com/FlashForge-C5-Modding-Group/Creator-5-Mods).
-Follow the prerequisites for each individual modification.
+[Download the latest release](https://github.com/FlashForge-C5-Modding-Group/OpenCreator/releases/latest){ .md-button .md-button--primary }
+
+Then follow the [steps to install it](installation-and-safety/index.md#steps-to-install-opencreator).
+
+It's in public beta: see [what's new in Beta 2](../beta-2.md). Not sure if it's for you? Read
+[Is OpenCreator CFW for you?](is-cfw-for-you.md) or the [Frequently asked questions](faq.md).
 
 Join our [Discord](https://discord.gg/RsdkqDtfww) for support and to report problems with the beta.
 
 ## Choose a path
 
-| | Legacy | CFW on the printer | CFW tunneled to an SBC |
-| --- | --- | --- | --- |
-| Runs the printer | FlashForge's firmware | Kalico on the printer's own SoC | Kalico on your SBC; the printer only forwards its boards |
-| Web UI | Depends on the guides you follow | Fluidd or Mainsail | Fluidd on the SBC (the SBC installer sets it up) |
-| Touchscreen | Stock | HappyScreen, GrumpyScreen, HelixScreen or none | HappyScreen, GrumpyScreen, HelixScreen or none, pointed at the SBC |
-| Install | Per guide | [OpenCreator Installer](installer/index.md) | Installer, then the SBC installer from [OpenCreator for SBC](../cfw/rpi-klipper/index.md) |
-| Extra hardware | None | None | An SBC with USB gadget mode, such as a Pi Zero 2 W or a Pi 4/5 on its USB-C port |
+| | On the printer | Tunneled to an SBC |
+| --- | --- | --- |
+| Runs the printer | Kalico on the printer's own SoC | Kalico on your SBC; the printer only forwards its boards |
+| Web UI | Fluidd or Mainsail | Fluidd on the SBC (the SBC installer sets it up) |
+| Touchscreen | HappyScreen, GrumpyScreen, HelixScreen or none | HappyScreen, GrumpyScreen, HelixScreen or none, pointed at the SBC |
+| Install | [OpenCreator Installer](installer/index.md) | Installer, then the SBC installer from [OpenCreator for SBC](../cfw/rpi-klipper/index.md) |
+| Extra hardware | None | An SBC with USB gadget mode, such as a Pi Zero 2 W or a Pi 4/5 on its USB-C port |
 
-If you're not sure what tunneled means, choose *On printer SoC* in the
-installer. You can switch later with the installer's *Update Configs*, without
-reinstalling.
+If you're not sure, choose *On printer SoC* in the installer. You can switch later with
+the installer's *Update Configs*, without reinstalling.
+
+If you'd rather keep FlashForge's software, [OpenCreator Legacy](../legacy/index.md) has a few
+mods for it, but it no longer gets meaningful updates.
 
 ## Before installing on a printer
 

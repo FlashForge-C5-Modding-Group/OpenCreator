@@ -21,7 +21,7 @@ instead.
 
 The web UI and the touchscreen both talk to the same Moonraker, so anything
 you start from one shows up in the other. Mainsail/Fluidd exposes virtual
-Misc switches for flow calibration, purge and the other
+Misc switches for purge and the other
 [switches](../../cfw/toggle-features/index.md).
 
 ### Moonraker components

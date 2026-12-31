@@ -57,7 +57,7 @@ flowchart TD
   A[Check filament in every used tool] -->|missing| X[Cancel the job]
   A --> C[Bed to temperature, print tool<br/>and one more to max 100 °C]
   C --> B[Home, check the build plate,<br/>wait for the bed]
-  B --> D{Flow calibration<br/>or purge on?}
+  B --> D{Purge on?}
   D -->|yes| E[For each used tool:<br/>pick up, nozzle Z, heat,<br/>flow / purge, dock]
   D -->|no| W
   E --> W[Wait for used tools<br/>to reach their preheat]
@@ -84,6 +84,8 @@ flowchart TD
    With **chamber_wait** on and a chamber target (`CHAMBER`, Pro only), it then
    heats the chamber and waits for it, capped at the heater's `max_temp`, so Z
    is homed at chamber temperature, the same as the mesh measured later.
+   With **chamber_filter** on, the chamber loop fan starts before that; see
+   [Switches](../../cfw/toggle-features/index.md#switches).
 3. Home for printing (`C5_HOME_FOR_PRINT`). If a tool is still attached, it
    homes X/Y, docks it, then homes Z. Every tool must read as docked, or the
    print stops with `Confirm all heads are docked before print homing`.
@@ -94,13 +96,13 @@ flowchart TD
 5. Set each used tool's MPC material, set the chamber target on a Pro (already
    reached with **chamber_wait** on), and wait for the bed to reach its target. The nozzle Z for every
    tool is planned from the hotend and bed temperatures (`C5_PRINT_Z_PLAN`).
-6. If flow calibration or purge is enabled, prepare each used tool in turn:
+6. If purge is enabled, prepare each used tool in turn:
    pick it up, move to the purge bucket, establish its nozzle Z, heat it to
-   its material temperature, run the flow test and/or purge
+   its material temperature, purge
    (`C5_TOOL_PURGE`: 50 mm at 3 mm/s in the supplied config), leave the
    bucket, set it back to its preheat and dock it. A used tool whose
    filament was put in by hand, without a load, is purged by the load amount
-   (80 mm) even when both are off.
+   (80 mm) even when purge is off.
 7. Wait for every used tool to reach its preheat (re-applied, since docking
    after priming may have left it cooler). Then clear the old mesh, soak the bed
    if **bed_soak** is on (2 minutes in the supplied config, skipped below a 45 °C
@@ -134,13 +136,12 @@ objects, or the file has no object outlines (Orca's *Label objects*).
 A missing safe nozzle Z is a print-stopping condition, not a reason to
 continue at zero offset. The automatic nozzle Z must be between 0.5 and 5 mm.
 
-Flow calibration, purge, the purge line and bed leveling can be toggled in the
-printer's Misc controls or overridden for a job with `FLOW_CALIBRATION=0|1`,
-`PURGE=0|1`, `PURGE_LINE=0|1` and `BED_LEVELING=0|1` (see
-[How to toggle features](../../cfw/toggle-features/index.md)). Turning off flow and purge removes those
-preparation operations; it does not bypass the filament-presence or nozzle-Z
-safety checks. See [Flow calibration](../printer-features/flow-calibration.md)
-for how the flow measurement works.
+Purge, the purge line and bed leveling can be toggled in the printer's Misc
+controls or overridden for a job with `PURGE=0|1`, `PURGE_LINE=0|1` and
+`BED_LEVELING=0|1` (see [How to toggle features](../../cfw/toggle-features/index.md)).
+Turning off purge doesn't bypass the filament-presence or nozzle-Z safety checks.
+`FLOW_CALIBRATION` is accepted but ignored: the
+[flow test](../printer-features/flow-calibration.md) is disabled for now.
 
 ## `C5_PRINT_START` parameters
 
@@ -157,7 +158,7 @@ for how the flow measurement works.
 | `CHAMBER` | `0` | Chamber target (Pro only), capped at the heater's `max_temp` |
 | `FIRST_LAYER_HEIGHT` | `0.2` | Used for the nozzle Z plan |
 | `MATERIAL`, `MATERIAL0`–`MATERIAL3` | none | MPC material per tool |
-| `FLOW_CALIBRATION`, `PURGE`, `PURGE_LINE`, `PURGE_LINE_ALL_TOOLS`, `BED_LEVELING` | the switch | `0` or `1` |
+| `PURGE`, `PURGE_LINE`, `PURGE_LINE_ALL_TOOLS`, `BED_LEVELING` | the switch | `0` or `1` |
 | `BUILDPLATE_CHECK` | `1` | `0` skips the build plate check |
 | `POOP`, `DENSITY0`–`DENSITY3` | none | Notower grams and filament densities |
 

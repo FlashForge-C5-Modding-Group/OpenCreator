@@ -63,7 +63,8 @@ explains what to attach when asking for help.
 
 For an installer problem, attach `opencreator/backups/opencreator-installer.log`
 from the USB drive. For a problem after installation, make a support zip before
-rebooting so the logs in `/tmp` are not lost:
+rebooting so the logs in `/tmp` are not lost. Tap **Settings**, **Tools**, **Support ZIP**
+in HappyScreen, or run this over SSH:
 
 ```sh
 sh /usr/data/opencreator/startup/commands/support-zip.sh

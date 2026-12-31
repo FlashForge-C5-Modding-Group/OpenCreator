@@ -16,7 +16,7 @@ MCU firmware along, so they never fall out of step with the configs. See
 
 ## Switches instead of editing macros
 
-Purge, flow calibration, the purge line, bed leveling, bed soak, clog
+Purge, the purge line, bed leveling, bed soak, clog
 detection, door notifications, quiet mode and more are switches in Fluidd's
 **Fans & Outputs** (or Mainsail's **Miscellaneous**). They keep their setting
 across restarts, and a slicer can override them for one print. See
@@ -36,7 +36,7 @@ else. See [Plugins](../../reference/plugins/index.md).
 
 ## Easy support
 
-One command, or GrumpyScreen's menu, packs the recent logs, your configs (with
+A button on the touchscreen, or one command, packs the recent logs, your configs (with
 passwords, tokens and URLs removed) and system details into `support.zip`.
 Send that and we can see what happened. See
 [Getting help](../support.md#getting-help).
