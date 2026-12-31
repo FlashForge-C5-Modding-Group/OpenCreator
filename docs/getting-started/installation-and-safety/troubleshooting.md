@@ -64,7 +64,7 @@ The touchscreen UI that runs is the `"touchscreen"` value in
 `/usr/data/opencreator/install.json`: `happy` for HappyScreen, `yes` for
 GrumpyScreen, `helix` for HelixScreen, `no` for none. The installer writes it, and at boot each screen's
 startup script reads it and only starts its own screen. To switch between
-installed screens, log in over SSH and run:
+installed screens, run the `switchscreen` macro in Fluidd or Mainsail, or over SSH:
 
 ```sh
 oc-switchscreen            # which screen is on, and whether it's running

@@ -5,7 +5,7 @@ description: "What you need to install OpenCreator on a Creator 5 or 5 Pro: supp
 
 # Installation and safety
 
-OpenCreator CFW is in public beta ([what's new in Beta 2](../../beta-2.md)). Download the
+OpenCreator CFW is in public beta ([what's new in Beta 3](../../beta-3.md)). Download the
 [latest release on GitHub](https://github.com/FlashForge-C5-Modding-Group/OpenCreator/releases/latest).
 
 !!! warning "Beta"
@@ -81,17 +81,21 @@ you can join one from the screen.
    `runFirmwareExe.sh` from the drive, as it would for a FlashForge update, and
    that starts the installer.
 3. Tap **Get started** and follow the on-screen steps. If you're not sure what "tunneled" means, choose *On printer SoC*.
-4. Wait for the install. The installer says it often takes 30 minutes or more:
-   Entware, the Python packages and the MCU firmware are installed one after
-   another, and the backup adds to that. Don't power off; the MCU firmware is
-   flashed last.
-5. When it finishes, unplug the USB drive, then turn the printer off and on
+4. **Walk away.** It takes 30 minutes or more, and it doesn't need you: once it's
+   installing, it asks nothing until it's done. Just don't turn the printer off or
+   unplug the drive, even if a step seems slow. The MCU firmware is flashed last.
+5. **Use the whole eMMC?** might show up at the end. Some printers have 64 GB of storage,
+   but FlashForge only uses 8 GB of it. *Expand* gives you the rest, and your files stay.
+   Losing power while it expands bricks the printer, so if your power isn't reliable, tap
+   *Skip*: OpenCreator works the same without it. If you don't see this page, there's
+   nothing to expand. See [the page in the installer](../installer/walkthrough.md#the-first-install).
+6. When it finishes, unplug the USB drive, then turn the printer off and on
    with its power switch. Unplug first: a drive left plugged in can be picked
    up again on the next start.
-6. After it starts you'll see the new boot logo, the touchscreen UI you chose,
+7. After it starts you'll see the new boot logo, the touchscreen UI you chose,
    and Fluidd or Mainsail in your browser at the printer's IP address.
-7. Work through the [first-time setup](../../reference/printer-features/first-time-setup.md) dialog in the web UI.
-8. Set up your slicer for OpenCreator: follow [Slicer Configuration](../slicer-config/index.md) before your first print.
+8. Work through the [first-time setup](../../reference/printer-features/first-time-setup.md) dialog in the web UI.
+9. Set up your slicer for OpenCreator: follow [Slicer Configuration](../slicer-config/index.md) before your first print.
 
 Each choice in the installer, and what it installs, is described on the
 [OpenCreator Installer](../installer/index.md) page. Read [Safety](safety.md)

@@ -73,6 +73,27 @@ FlashForge has a guide with a video for each part in its
 The 100 hours are OpenCreator's own choice: FlashForge gives 500 hours for the
 positioning balls and rollers, and 1 to 5 months for the axes, depending on how much you print.
 
+## Spoolman and FilaMan
+
+Moonraker books the filament each print uses on a spool in [Spoolman](https://github.com/Donkie/Spoolman), and AFC tells
+it which spool the current tool has. Uncomment `[spoolman]` in `moonraker.conf`, put in your server's address and
+restart Moonraker. On an SBC, add the section yourself:
+
+```ini
+[spoolman]
+server: http://192.168.1.100:7912
+```
+
+[FilaMan](https://filaman.app/) should work the same way, with no plugin on the printer. It has everything we use, but
+nobody has reported trying it yet, so tell us how it goes. Install its
+[Spoolman API plugin](https://docu.filaman.app/Docs/En/16-Plugin-Spoolmanapi) in FilaMan, and use its address with
+`/spoolman` at the end:
+
+```ini
+[spoolman]
+server: http://192.168.1.100:8000/spoolman
+```
+
 ## Other macros
 
 | Macro | What it does |

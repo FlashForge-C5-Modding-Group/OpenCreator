@@ -12,7 +12,8 @@ GitHub has every release, with all of its changes:
 | [OpenCreator](https://github.com/FlashForge-C5-Modding-Group/OpenCreator/releases) | The installer for the USB drive |
 | [HappyScreen](https://github.com/FlashForge-C5-Modding-Group/HappyScreen/releases) | The touchscreen, with a version number of its own |
 
-For the big picture, see [what's new in Beta 2](../beta-2.md).
+For the big picture, see [what's new in Beta 3](../beta-3.md),
+and before that [in Beta 2](../beta-2.md).
 
 ## Changes without a number
 

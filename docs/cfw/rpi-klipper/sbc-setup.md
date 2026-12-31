@@ -35,6 +35,16 @@ OpenCreator's Tunneled mode [on the printer](printer-setup.md) first.
     5. For [plugins](touchscreen.md#plugins), run `sh pi/plugin-manager/install.sh` as your normal user.
     6. Reboot, then restart the firmware for Klipper. It should connect if you did the printer first.
 
+## What happens by itself
+
+A few minutes after both are on, the SBC and the printer [link by themselves](link.md) over the USB cable. Then:
+
+- the printer's screen shows the SBC, and its camera is in the web page;
+- an update of the SBC updates the printer too;
+- `switchscreen` changes the printer's screen, and `switchhost` moves Klipper back to the printer.
+
+If the printer ran OpenCreator in SoC mode before, run `OC_CONFIG_SYNC FROM=PRINTER` once to bring its calibrations over.
+
 ## OpenCreator Updater
 
 An "opencreator-updater" entry in Fluidd's update manager. One click pulls the latest config and
@@ -53,9 +63,8 @@ look at, never into the live config.
     the official `main` branch (local edits are stashed, not deleted), fixes the
     `moonraker.conf` section and restarts Moonraker.
 
-The update manager only updates the SBC. Updating the bridge and OpenCreator's
-other files on the printer is a separate step; see
-[Updating the printer side](printer-setup.md#updating-the-printer-side).
+Once the two are [linked](link.md#updating-both), this updates the printer as well. Until then it's a separate
+step; see [Updating the printer side](printer-setup.md#updating-the-printer-side).
 
 ## OpenCreator Fluidd theme
 

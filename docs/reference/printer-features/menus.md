@@ -19,6 +19,10 @@ the printer must be homed first, they offer to home.
 | `LEVEL_SAVE_MENU` | Pick a bed temperature (cold, 50, 60, 80 or 100 °C) and a soak time (none, 2, 5, 10 or 20 minutes), then probe a full mesh |
 | `SHAPER_MENU`, `SHAPER_GRAPH_MENU` | `CALIBRATE_INPUT_SHAPER`, or with [graphs](calibration.md#input-shaper-graphs) |
 | `VFA_MENU`, `VFA_GRAPH_MENU` | `VFA_MOTORS` (about 5 minutes) or `VFA_MOTORS_GRAPH` (about 8), see [VFA compensation](../vfa-compensation/index.md) |
+| `switchscreen` | Pick the [touchscreen](../../cfw/touchscreen.md#switching-screens): HappyScreen, HelixScreen or GrumpyScreen |
+| `OC_PLUGINS`, `OC_PLUGIN_MARKET` | The installed [plugins](../plugins/using.md#without-ssh), or the ones you can get |
+| `switchhost` | With an SBC: [moving Klipper](../../cfw/rpi-klipper/link.md#moving-klipper) to it, or back to the printer |
+| `OC_CONFIG_SYNC` | On a linked SBC: [the printer's own settings](../../cfw/rpi-klipper/link.md#keeping-the-settings-the-same), when they were last copied, and copying them by hand |
 
 `LEVEL_SAVE BED=60 MINUTES=5` does the same as the level menu without the
 dialog: it homes if needed, heats the bed and soaks it, probes a full mesh,

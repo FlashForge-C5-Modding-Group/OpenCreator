@@ -62,7 +62,11 @@ is fine with 256 MB: Klipper and Moonraker run on the SBC.
 
 ## Switching screens
 
-`oc-switchscreen happy`, `oc-switchscreen grumpy` or `oc-switchscreen helix`
+Run the `switchscreen` macro in Fluidd or Mainsail and pick one, or name it:
+`switchscreen screen=happy`, `helix` or `grumpy`. It doesn't work during a print. On a
+tunneled printer the SBC and the printer have to be [linked](rpi-klipper/link.md) first.
+
+Over SSH, on the printer or a linked SBC, `oc-switchscreen happy`, `oc-switchscreen grumpy` or `oc-switchscreen helix`
 switches right away, with no reboot, and the choice stays after one. It stops the
 screens and their startup loops, then starts the chosen one. `happy` also
 downloads HappyScreen first if it isn't installed. It refuses with:

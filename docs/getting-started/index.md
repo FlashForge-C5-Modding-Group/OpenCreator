@@ -13,7 +13,7 @@ new touchscreen. It installs from a USB drive, on the printer's own screen, and 
 
 Then follow the [steps to install it](installation-and-safety/index.md#steps-to-install-opencreator).
 
-It's in public beta: see [what's new in Beta 2](../beta-2.md). Not sure if it's for you? Read
+It's in public beta: see [what's new in Beta 3](../beta-3.md). Not sure if it's for you? Read
 [Is OpenCreator CFW for you?](is-cfw-for-you.md) or the [Frequently asked questions](faq.md).
 
 Join our [Discord](https://discord.gg/RsdkqDtfww) for support and to report problems with the beta.
@@ -50,8 +50,9 @@ mods for it, but it no longer gets meaningful updates.
    to the root of a FAT32 USB drive.
 2. Plug it in and reboot the printer. The installer starts on the touchscreen.
 3. Choose where Klipper runs, the web UI and the touchscreen, then
-   *Back up and install*. Leave the printer powered on; it often takes 30
-   minutes or more.
+   *Back up and install*. It takes 30 minutes or more and you can walk away,
+   but leave the printer on and the drive plugged in. On a printer with 64 GB of
+   storage, it might ask at the end whether to use all of it.
 4. Unplug the drive, then turn the printer off and on with its power switch.
 
 The full steps, with every page of the installer, are in
@@ -61,7 +62,8 @@ and on the [OpenCreator Installer](installer/index.md) page.
 ## After the first boot
 
 1. Open the printer's IP address in your browser. You get Fluidd or Mainsail,
-   whichever you chose.
+   whichever you chose. You can also give it
+   [a name](../reference/printer-features/local-name.md), so you don't need the address.
 2. Work through the [first-time setup](../reference/printer-features/first-time-setup.md) dialog.
 3. Change the default password of the [root login](installer/root-login.md)
    with `passwd opencreator` over SSH.

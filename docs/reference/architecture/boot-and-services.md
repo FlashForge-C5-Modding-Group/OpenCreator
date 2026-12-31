@@ -97,7 +97,7 @@ you with Wi-Fi and SSH.
 | `09-emmc-clock.sh` | Raises the eMMC clock from FlashForge's 25 MHz to 100 MHz. Their kernels cap it at 25 MHz in the device tree, so the cap is raised in RAM first; a read of the root file system must give the same data before and after, or the clock goes back to 25 MHz. Reads went from about 22 to 41 MB/s on a Creator 5 Pro. |
 | `10-klipper.sh` | Prepares and runs Klippy (below). |
 | `20-msmr.sh` | Prepares and runs nginx and Moonraker (below). |
-| `25-fluidd-macros.sh` | Once Moonraker answers, seeds Fluidd's macro categories in Moonraker's database the first time, and adds macros an update brings to their category later, without moving ones you placed. |
+| `25-fluidd-macros.sh` | Once Moonraker answers, sorts OpenCreator's macros into categories in Fluidd and Mainsail the first time, and adds macros an update brings to their category later, without moving ones you placed. A Mainsail with a macro layout of your own is left alone. |
 | `26-fluidd-brand.sh` | Patches Fluidd 1.38 so AFC lane cards show a spool's brand from AFC, not only from Spoolman. Any other Fluidd version is left alone. |
 | `30-camera.sh` | Starts the camera streamer chosen in `camera.conf`: `mjpg_streamer`, or `ustreamer` (experimental, downloaded the first time it's chosen and checked against a pinned SHA-256). Falls back to `mjpg_streamer` when `ustreamer` keeps stopping. Sets white balance, saturation, contrast and hue. See [Camera streamer](../printer-features/camera-and-timelapse.md#camera-streamer-experimental-option). |
 | `35-2d-engine.sh` | Loads the driver for the printer's 2D graphics engine (`/dev/c5_2d`) into FlashForge's kernel, for programs that want to draw with it. The hardware watchdog is on meanwhile: if the printer hangs, it restarts and leaves that version of the driver alone. See [2D graphics engine](graphics.md). |
@@ -118,7 +118,7 @@ Before the first start it:
 - creates `AFC/AFC.var.unit` as `{}` if it's missing or empty;
 - writes `printer.model.cfg` for the model in the stock boot script (see
   [Printer-side layout](printer-layout.md#the-config-tree));
-- links `oc-plugin` and `oc-switchscreen` into `/opt/bin`.
+- links `oc-plugin`, `oc-switchscreen` and `oc-switchhost` into `/opt/bin`.
 
 Then it starts Klippy with `printer.cfg`, logging to `printer.log` and
 listening on `/tmp/uds`, and starts it again 3 s after it exits. Before every
@@ -164,7 +164,7 @@ In tunnel mode `firmwareExe` runs `tunneled/tunneled.sh` instead of
 MCU flash, the memory setting (`00-memory.sh`), Entware, SFTP, USB
 (`07-usb.sh`), the eMMC clock, the 2D engine's driver, the clock, the camera,
 the touchscreen and plugins' startup items. It links `oc-tunneled`,
-`oc-switchscreen` and `oc-plugin` into `/opt/bin`, then runs the socat bridge
+`oc-switchscreen`, `oc-switchhost` and `oc-plugin` into `/opt/bin`, then runs the socat bridge
 (`/usr/prog/c5-tunnel-socat/c5_socat.py`) in a loop. The bridge forwards the
 four boards to the SBC over USB and does the boot-stage wake that
 `08-mcu-wake.sh` does on a SoC install. Klipper, Moonraker and the web UI run

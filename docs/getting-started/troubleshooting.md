@@ -55,8 +55,10 @@ explains what to attach when asking for help.
 
 | Symptom | Short answer | Full guide |
 | --- | --- | --- |
-| The wrong touchscreen starts, or both seem to start | Check `"touchscreen"` in `install.json` and use `oc-switchscreen happy`, `grumpy` or `helix`; apart from HappyScreen, only an installed screen can be selected. | [The wrong touchscreen starts](installation-and-safety/troubleshooting.md#the-wrong-touchscreen-starts) |
+| The wrong touchscreen starts, or both seem to start | Check `"touchscreen"` in `install.json` and use the `switchscreen` macro, or `oc-switchscreen happy`, `grumpy` or `helix` over SSH; apart from HappyScreen, only an installed screen can be selected. | [The wrong touchscreen starts](installation-and-safety/troubleshooting.md#the-wrong-touchscreen-starts) |
 | HappyScreen or GrumpyScreen cannot reach Klipper in tunneled mode | Set `host` under `[moonraker]` in `happyscreen.cfg` or `grumpyscreen.cfg` to the SBC address. HelixScreen asks for the SBC's Moonraker address in its setup wizard. | [Installation complete](installer/walkthrough.md#the-first-install) |
+| `OC_CONFIG_SYNC` is missing, or nothing is copied to the printer | It needs a [link](../cfw/rpi-klipper/link.md#linking-them), and Klipper on the SBC has to have been ready once. Restart Klipper after that for the macro to show up. Nothing is copied during a print. | [Keeping the settings the same](../cfw/rpi-klipper/link.md#keeping-the-settings-the-same) |
+| `switchscreen` says `not linked with the printer yet` | On an SBC, the two have to be linked first. They do that by themselves, a few minutes after both are on. | [Linking them](../cfw/rpi-klipper/link.md#linking-them) |
 | The SBC tunnel reports missing git | Entware is missing or broken on the printer; run the installer again so it can repair the tunnel prerequisites. | [SBC installation](../cfw/rpi-klipper/printer-setup.md#installation-on-the-printer) |
 
 ## Collecting logs

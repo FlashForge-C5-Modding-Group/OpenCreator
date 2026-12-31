@@ -34,6 +34,12 @@ Add-ons with their own Klipper modules, macros and Moonraker components install
 with one command, `oc-plugin`, and update through Moonraker like everything
 else. See [Plugins](../../reference/plugins/index.md).
 
+## From the printer to a Raspberry Pi and back
+
+Move Klipper to a Raspberry Pi for more power, or back to the printer when you want to. Link the two, and
+the Pi keeps the printer's own config and calibrations up to date, so going back doesn't mean calibrating
+again. See [Link the SBC and the printer](../rpi-klipper/link.md).
+
 ## Easy support
 
 A button on the touchscreen, or one command, packs the recent logs, your configs (with

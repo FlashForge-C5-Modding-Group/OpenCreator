@@ -9,6 +9,8 @@ The installer's start pages (first install, update, already installed and
 unsupported kernel, and the Wi-Fi page when the printer has no internet) have a
 **Tools** button. None of these tools install OpenCreator.
 
+[![Tools: System information, Clean up storage, Serial number and Printer model](../../assets/images/installer/tools.png){ .oc-shot loading=lazy }](../../assets/images/installer/tools.png)
+
 | Tool | What it does |
 | --- | --- |
 | [System information](#system-information) | Shows the printer's model, serial number, RAM, storage and versions, and saves them to the USB drive. Also [saves the logs](#save-logs-to-usb) |

@@ -143,7 +143,7 @@ in [The difference with OpenCreator](../cfw/different/index.md).
 - You're happy to leave the printer powered on for the install, which often
   takes 30 minutes or more.
 - You can use SSH, or are willing to learn. Some steps, such as changing the
-  root password or switching touchscreen UIs with `oc-switchscreen`, are done over SSH.
+  root password or linking an SBC with the printer, are done over SSH.
 
 ## Not sure?
 

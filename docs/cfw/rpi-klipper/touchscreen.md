@@ -9,11 +9,13 @@ The printer's touchscreen still runs on the printer in tunnel mode, but it
 connects to Moonraker on the SBC. Select the screen during
 [printer installation](printer-setup.md#installation-on-the-printer).
 
-## Change HappyScreen or GrumpyScreen to the tunneled address
+## The SBC's address
 
-Tunneled addresses do not get automatically changed in HappyScreen and
-GrumpyScreen. Edit `happyscreen.cfg` or `grumpyscreen.cfg` and set `host:` under
-`[moonraker]` to the SBC's address.
+HappyScreen and GrumpyScreen get the SBC's address by themselves once the two are
+[linked](link.md), usually a few minutes after both are on.
+
+To set it by hand, edit `happyscreen.cfg` or `grumpyscreen.cfg` and set `host:` under
+`[moonraker]` to the SBC's address. It then stays what you typed.
 
 Check `/usr/data/opencreator/klipper/config/` for the config if you've previously
 run SoC. The other one is at `/usr/data/happyscreen/` or `/usr/data/grumpyscreen/`
@@ -22,7 +24,8 @@ SBC's address itself.
 
 ## Switching touchscreens
 
-To change the screen later, SSH into the printer and run `oc-switchscreen happy`,
+To change the screen later, run `switchscreen` in Fluidd or Mainsail, once the two are
+[linked](link.md). Or SSH into either one and run `oc-switchscreen happy`,
 `oc-switchscreen grumpy` or `oc-switchscreen helix`. The screen has to be installed
 already; the installer adds one. `oc-switchscreen` on its own shows which
 one is on and running. The command and its safety checks are described in

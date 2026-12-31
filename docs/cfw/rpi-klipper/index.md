@@ -29,8 +29,8 @@ flowchart LR
 | --- | --- |
 | [Set up the SBC](sbc-setup.md) | Automatic and manual SBC installation, the OpenCreator Updater and the Fluidd theme |
 | [Set up and update the printer](printer-setup.md) | The installer's Tunneled option, `oc-tunneled`, and returning to SoC mode |
-| [Touchscreen and plugins](touchscreen.md) | Pointing the printer's screen at the SBC, changing screen apps, plugins and display limitations |
-| [Link the SBC and the printer](link.md) | Managing plugins on both from either one, and the API for plugins that use both |
+| [Touchscreen and plugins](touchscreen.md) | The printer's screen with an SBC, changing screen apps, plugins and display limitations |
+| [Link the SBC and the printer](link.md) | The two as one machine: updates, screen, camera and settings, moving Klipper between them, and the API for plugins |
 
 ## Why go SBC
 
@@ -128,8 +128,7 @@ running on a Raspberry Pi or similar microcomputer that has several times the po
     echo 4 | sudo tee /etc/c5-tunnel-ports
     ```
 
-    Pinned to 4 ports, the buzzer needs the network: [link the SBC and the printer](link.md) and it
-    works by itself.
+    Pinned to 4 ports, the buzzer goes over the network, once the two are [linked](link.md).
 
 ### Known Working SBCs
 

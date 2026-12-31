@@ -23,7 +23,6 @@ Moonraker. It finds nozzles, the bed, fans, lights, AFC and Happy Hare by asking
 | `/dev/fb0` | The screen. No X, Wayland or desktop, and nothing else may be drawing on it |
 | A touch device in `/dev/input` | Touch |
 | Moonraker | Everything about the printer. It can be on another machine |
-| `languages/` next to the program | Languages. Without it the screen is in English |
 | `wpa_supplicant` | Only for joining Wi-Fi from the screen |
 | Python 3 | Only for [plugins](plugins.md) with a Python app. Lua ones need nothing |
 

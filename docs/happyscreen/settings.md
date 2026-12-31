@@ -18,7 +18,8 @@ colour, the tiles' colours, the animated background, the screen timeout and the 
 
 </div>
 
-The background follows the season unless you pick one, and stands still while printing.
+The background follows the season unless you pick one, with fireworks on December 31 and January 1. Tapping the
+screen sets one off. It stands still while printing.
 Turn it off if the screen should use as little of the processor as possible.
 
 The Android app has two more switches there. **Keep the screen on** stops the phone from

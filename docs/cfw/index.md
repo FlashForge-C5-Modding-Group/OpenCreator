@@ -9,7 +9,7 @@ OpenCreator full custom firmware, or CFW, is the deeper Creator 5 integration
 effort. It aims to make the printer's host software, MCU behavior, toolchanging,
 and configuration maintainable as one community-developed stack. The goal is more features
 and more stable software overall compared to stock.
-CFW is in public beta ([what's new in Beta 2](../beta-2.md)); get the [latest release](https://github.com/FlashForge-C5-Modding-Group/OpenCreator/releases/latest). The mostly stock alternative is
+CFW is in public beta ([what's new in Beta 3](../beta-3.md)); get the [latest release](https://github.com/FlashForge-C5-Modding-Group/OpenCreator/releases/latest). The mostly stock alternative is
 [OpenCreator Legacy](../legacy/index.md).
 
 The work is split between

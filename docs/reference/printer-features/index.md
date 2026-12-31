@@ -20,6 +20,7 @@ that control them.
 | [Camera and timelapse](camera-and-timelapse.md) | MJPEG streaming, experimental ustreamer, and Moonraker Timelapse |
 | [Sensors and safety](sensors-and-safety.md) | Clog detection, motion guard, MCU temperatures, and temperature- and load-controlled board fans |
 | [Wired Ethernet](network.md) | Supported USB network adapters, addressing, fallback to Wi-Fi, and kernel requirements |
+| [Local name](local-name.md) | Opening the printer at `opencreator.local` instead of its IP address (mDNS), off by default |
 | [Power loss recovery](power-loss-recovery.md) | Going on with a print after a power cut: what is saved, what happens, and the settings |
 | [USB drive](usb-drive.md) | Printing from a USB drive: formats, where the files show up, and when you can pull it out |
 | [Other features](other-features.md) | The VDS filament dryer, screen timeout, maintenance reminder, buzzer and MIDI playback |

@@ -27,8 +27,7 @@ dialogs. Tool alignment has its own detailed pages:
 (measures both axes, applies the recommended shaper and saves it; add `SAVE=0`
 to save later), and also draws a graph of each axis on the printer, the same
 graph Klipper's `calibrate_shaper.py` makes on a PC. It is under
-**Calibrations** on Fluidd's Macros card (Uncategorized on installs whose
-macro layout is older than the macro).
+**Calibrations** in Fluidd's and Mainsail's macros.
 
 The graphs are saved to the config folder as `input_shaper/shaper_x.png` and
 `input_shaper/shaper_y.png`; open them from the config files in Fluidd or

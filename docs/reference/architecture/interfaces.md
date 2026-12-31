@@ -17,6 +17,7 @@ instead.
 | Moonraker | Port 7125 | The HTTP and websocket API everything else uses: the web UI, the touchscreen, slicers, plugins and OpenCreator's own scripts |
 | Web UI | Port 80 | nginx (`/usr/prog/nginx`) serves Fluidd or Mainsail, whichever you chose in the installer, and passes API requests to Moonraker |
 | Cameras | Ports 8080 to 8083 | The camera streamer's own ports. The web UI's `/webcam/` paths redirect there, so nginx doesn't relay every frame |
+| Link API | Port 7135 | Only on a tunneled printer and its SBC: their updates, plugins and settings. Signed with their key. Programs on either machine use it at `http://127.0.0.1:7135/peer/`; see [API for plugins](../../cfw/rpi-klipper/link.md#api-for-plugins) |
 | SSH and SFTP | SSH server | Stock's dropbear, with SFTP through Entware's `sftp-server` (see [Root login](../../getting-started/installer/root-login.md)) |
 
 The web UI and the touchscreen both talk to the same Moonraker, so anything
@@ -59,7 +60,8 @@ See [Input shaper graphs](../printer-features/calibration.md#input-shaper-graphs
 ### Fluidd
 
 Two startup scripts adjust Fluidd: `25-fluidd-macros.sh` seeds its macro
-categories in Moonraker's database and adds new macros to their category,
+categories in Moonraker's database and adds new macros to their category
+(Mainsail gets the same groups),
 and `26-fluidd-brand.sh` shows AFC's spool brand on Fluidd 1.38's lane
 cards. The installer also sets up the OpenCreator Fluidd theme.
 
@@ -70,8 +72,8 @@ HelixScreen. All talk to Moonraker like the web UI does. All can be installed, b
 only one runs: `40-grumpyscreen.sh`, `41-helixscreen.sh` and `42-happyscreen.sh`
 each start their screen only when its binary is executable.
 
-`oc-switchscreen happy`, `grumpy` or `helix` switches between them
-over SSH, right away and without a reboot. It refuses during a print
+The `switchscreen` macro, or `oc-switchscreen happy`, `grumpy` or `helix` over SSH,
+switches between them right away, without a reboot. It refuses during a print
 (HelixScreen needs about 60 MB more memory), and records the choice in
 `install.json` so a later install or update keeps it.
 

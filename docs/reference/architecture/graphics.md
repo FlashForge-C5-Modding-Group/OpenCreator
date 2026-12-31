@@ -95,11 +95,12 @@ The hardware watchdog is on during those moments and should restart the printer 
 itself. If it doesn't, switch the printer off and on. An update that brings another
 version of the driver tries again on its own.
 
-!!! note "Tested with kernel 2.0.7"
+!!! note "Works on every FlashForge kernel"
 
-    The driver is built for the kernels of FlashForge's 2.0.7 and 2.0.8 packages,
-    but has only been tried on 2.0.7 so far. On other kernels, custom ones
-    included, it isn't loaded, and the screen is drawn by the processor.
+    The same driver fits the kernels of all FlashForge packages, 2.0.1 to 2.0.8:
+    every function it uses is in all of them, with the same code. It has been run
+    on 2.0.7. Custom kernels need a build of their own, and without one the
+    processor draws the screen.
 
 ## How fast it is
 

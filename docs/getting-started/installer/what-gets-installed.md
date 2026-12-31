@@ -52,8 +52,8 @@ start their own screen; the ones you didn't choose stay on the printer but aren'
 started. Each screen is also added
 to Moonraker's update manager.
 
-To switch later, use *Update Configs* in the installer, or `oc-switchscreen`
-over SSH (no reboot needed):
+To switch later, use *Update Configs* in the installer, the `switchscreen` macro in Fluidd
+or Mainsail, or `oc-switchscreen` over SSH (no reboot needed):
 
 | Command | Does |
 | --- | --- |

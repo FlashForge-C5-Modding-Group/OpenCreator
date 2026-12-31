@@ -23,7 +23,8 @@ How the config tree is laid out on the printer is in
 
 === "Tunneled (SBC)"
 
-    `~/printer_data/config` on the SBC.
+    `~/printer_data/config` on the SBC. Once [linked](../rpi-klipper/link.md#keeping-the-settings-the-same), your
+    changes there are copied to the printer's own config too, so change them on the SBC.
 
 Open them in the web UI: **Configuration** (the `{…}` icon) in Fluidd, or
 **Machine** in Mainsail. Edit a file there, then press **Save & Restart** so

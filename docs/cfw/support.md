@@ -14,6 +14,8 @@ path after the printer has booted once with OpenCreator:
 | --- | --- |
 | `oc-switchscreen` | Shows which touchscreen is on and whether it's running |
 | `oc-switchscreen happy` / `grumpy` / `helix` | Switches the touchscreen, see [Touchscreen](touchscreen.md) |
+| `oc-switchhost printer` / `sbc` | Moves Klipper between the printer and its SBC, see [Moving Klipper](rpi-klipper/link.md#moving-klipper) |
+| `oc-config-sync` | On an SBC: shows and copies the [settings](rpi-klipper/link.md#keeping-the-settings-the-same) of the SBC and the printer |
 | `oc-plugin` | Finds, installs and manages plugins, see [Plugins](../reference/plugins/index.md) |
 | `oc-tunneled` | Tunneled printers only: updates OpenCreator's files on the printer, see [Updating the printer side](rpi-klipper/printer-setup.md#updating-the-printer-side) |
 

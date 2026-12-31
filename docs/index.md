@@ -13,7 +13,7 @@ hide:
 
 ![OpenCreator logo](assets/logo.svg){ .oc-landing-mark }
 
-[**Beta 2** is out: see what's new](beta-2.md){ .oc-pill }
+[**Beta 3** is out: see what's new](beta-3.md){ .oc-pill }
 
 # Your <span class="oc-nowrap">Creator 5,</span> <span class="oc-nowrap">unlocked.</span>
 

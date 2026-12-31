@@ -19,9 +19,8 @@ touchscreen. Klipper, Moonraker and the web UI run on the SBC instead.
    ([details](../../getting-started/installer/what-gets-installed.md)). No Klipper, Moonraker or web UI is installed on
    the printer in this mode.
 4. Restart your printer.
-5. If you installed HappyScreen or GrumpyScreen, it opens up for a Moonraker printer. Edit
-   `/usr/data/happyscreen/happyscreen.cfg` or `/usr/data/grumpyscreen/grumpyscreen.cfg` and set `host:` under `[moonraker]` to your
-   Pi's IP address. HelixScreen's setup wizard asks for the SBC's address itself. See
+5. HappyScreen and GrumpyScreen find the SBC by themselves once it's [set up](sbc-setup.md) and the two are
+   [linked](link.md). HelixScreen's setup wizard asks for the SBC's address. See
    [Touchscreen and plugins](touchscreen.md).
 
 ### What the tunnel step does
@@ -41,8 +40,9 @@ Continue with [Set up the SBC](sbc-setup.md).
 
 ## Updating the printer side
 
-The SBC's update manager only updates the SBC. To update OpenCreator on the printer itself (the
-bridge's startup scripts, the launcher, GrumpyScreen's files), SSH into the printer and run:
+[Linked](link.md#updating-both), the printer updates itself after every update of **opencreator-updater** on the SBC. To
+update OpenCreator on the printer by hand (the bridge's startup scripts, the launcher, GrumpyScreen's files), SSH
+into the printer and run:
 
 ```sh
 oc-tunneled
@@ -108,7 +108,16 @@ If it doesn't work, or the printer has no network, use a USB drive instead: down
 
 ## Going back to SoC mode
 
-Installing in SoC mode again over a tunneled printer makes `tunneled.sh`
+If the printer ran OpenCreator in SoC mode before, run `switchhost host=printer` on the SBC. It
+[moves Klipper](link.md#moving-klipper) with its settings, without the installer.
+
+Otherwise, installing in SoC mode over a tunneled printer makes `tunneled.sh`
 non-executable, which switches the printer back to running Klipper itself.
 Use the [OpenCreator Installer](../../getting-started/installer/index.md) for
 the new installation.
+
+A config from an earlier SoC install is kept and used again. If the two are
+[linked](link.md#keeping-the-settings-the-same), it already has the SBC's
+settings and calibrations. Run `OC_CONFIG_SYNC TO=PRINTER` on the SBC first to
+copy the latest ones. A printer that never ran Klipper itself has no config to
+copy to.

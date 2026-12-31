@@ -65,9 +65,10 @@ pick up cleanly. Both are described on
 
 [![Fluidd with the OpenCreator macro groups and the switches under Fans & Outputs](../../assets/images/fluidd-macros-switches.png){ .oc-side-shot loading=lazy }](../../assets/images/fluidd-macros-switches.png)
 
-Fluidd also starts with the OpenCreator macro layout: the macros grouped into
-*On / Off*, *Calibrations*, *Toolhead* and *Misc*. A layout you already set up
-in Fluidd is kept.
+Fluidd and Mainsail also start with the OpenCreator macro layout: the macros grouped into
+*On / Off*, *Calibrations*, *Toolhead*, *Misc* and *Plugins*, and in Mainsail *Other* for the rest.
+Macros an update adds join their group after a restart. In Fluidd, what you moved stays where you put it.
+Mainsail is left alone if you already have a layout of your own there.
 
 If you close the dialog before finishing, it comes back within a minute. Once
 you reach the last page it won't appear again. All four choices are ordinary

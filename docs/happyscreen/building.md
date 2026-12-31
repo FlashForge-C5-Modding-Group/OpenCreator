@@ -86,6 +86,9 @@ Each language is one file in [`languages/`](https://github.com/FlashForge-C5-Mod
 3. Run `python3 tools/check_languages.py`.
 4. Open a pull request, or send us the file on [Discord](https://discord.gg/RsdkqDtfww).
 
+Translations are part of the program, so everyone gets yours with the next HappyScreen
+update, without updating OpenCreator.
+
 Latin and Cyrillic letters are built in. Another alphabet needs a font first, see
 [languages.md](https://github.com/FlashForge-C5-Modding-Group/HappyScreen/blob/main/docs/languages.md).
 

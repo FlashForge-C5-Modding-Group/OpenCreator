@@ -40,7 +40,7 @@ and [Requirements for USB](installation-and-safety/index.md#requirements-for-usb
 
 ### How long does the installer take?
 
-Often 30 minutes or more. Entware, Python packages and MCU firmware are
+Often 30 minutes or more, and you can walk away while it runs. Entware, Python packages and MCU firmware are
 installed in sequence, and a backup adds time. Do not power off while it runs.
 The screens are shown in [Installing step by step](installer/walkthrough.md).
 
@@ -67,12 +67,23 @@ controls which one the printer serves. For the screen, choose HappyScreen
 it may not be possible, and it can contribute to
 `Timer too close` stops. See [Touchscreen choice](installer/what-gets-installed.md#touchscreen-choice).
 
+### Can I open the printer by name instead of its IP address?
+
+Yes, at `http://opencreator.local/`, once you turn it on in `moonraker.conf`. See
+[Local name](../reference/printer-features/local-name.md).
+
 ### Can I change the touchscreen later?
 
 Yes. Use **Update Configs** in the installer, or `oc-switchscreen happy`,
-`grumpy` or `helix` over SSH. `happy` downloads HappyScreen if you don't have it. Switching by command needs no reboot but is
+`grumpy` or `helix` over SSH, or the `switchscreen` macro in Fluidd or Mainsail. `happy` downloads HappyScreen if you don't have it. Switching by command needs no reboot but is
 refused during a running or paused print. See
 [The wrong touchscreen starts](installation-and-safety/troubleshooting.md#the-wrong-touchscreen-starts).
+
+### Do I lose my calibration when I switch between SoC and tunneled mode?
+
+Not if the SBC and the printer are linked. The SBC then copies its settings and calibrations to the printer, and
+a new SBC can take over the printer's with `OC_CONFIG_SYNC FROM=PRINTER`. See
+[Keeping the settings the same](../cfw/rpi-klipper/link.md#keeping-the-settings-the-same).
 
 ### What is the SSH login?
 

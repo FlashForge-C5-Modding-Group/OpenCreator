@@ -12,7 +12,11 @@ whole install is in
 
 ## The first install
 
-1. **Welcome.** Tap **Get started** to check the printer.
+1. **Welcome.** Choose the language, English or French, and tap **Get started** to check the printer. The language is
+   remembered on the USB drive.
+
+    [![Your Creator 5, unlocked: Get started, English and Français](../../assets/images/installer/welcome.png){ .oc-shot loading=lazy }](../../assets/images/installer/welcome.png)
+
 2. **Checking.** The installer reads the printer model and FlashForge kernel
    package. Everything is installed next to the stock software on the
    writable partitions. The bottom of the screen shows the
@@ -30,7 +34,7 @@ whole install is in
    printer. *Tunneled* turns the printer's board into a bridge for an SBC.
    Both work on every supported FlashForge firmware version.
 
-    [![Where should Klipper run? On printer SoC, Tunneled and Clean up storage](../../assets/images/installer/mode.png){ .oc-shot loading=lazy }](../../assets/images/installer/mode.png)
+    [![Where should Klipper run? On printer SoC or Tunneled, a card for each](../../assets/images/installer/mode.png){ .oc-shot loading=lazy }](../../assets/images/installer/mode.png)
 
     Choosing *Tunneled* first shows **Tunneled mode: read this first**: you must
     have read [OpenCreator for SBC](../../cfw/rpi-klipper/index.md) and have an SBC with USB
@@ -45,12 +49,12 @@ whole install is in
     [![Choose web interface: Fluidd or Mainsail](../../assets/images/installer/web.png){ .oc-shot loading=lazy }](../../assets/images/installer/web.png)
 
 5. **Touchscreen**: *HappyScreen* (recommended), *GrumpyScreen*, *HelixScreen* or
-   *No*, and *Back* to the previous page.
+   *None*, and *Back* to the previous page.
    HelixScreen is not the recommended option, and full support for it may not
    be possible. It's installed from its newest release, betas included. On a
    [256 MB printer](../installation-and-safety/256mb-printers.md) in SoC mode
-   (tunneled, Klipper runs on the SBC, so the RAM isn't a concern) the button
-   says *HelixScreen not advised*, and a warning page says it may use up
+   (tunneled, Klipper runs on the SBC, so the RAM isn't a concern) its card
+   says *Not advised*, and a warning page says it may use up
    to 60 MB more than GrumpyScreen during memory-heavy tasks, can freeze the
    printer and stop prints when memory runs out, may leave no room for plugins,
    and that you may get no support from OpenCreator for it; *Install anyway*
@@ -68,13 +72,13 @@ whole install is in
 
     [![Ready to install: printer, mode, web UI and touchscreen summary](../../assets/images/installer/ready.png){ .oc-shot loading=lazy }](../../assets/images/installer/ready.png)
 
-7. **Installing** shows each step live with its number (*Step 3 of 11*), a
-   progress bar, elapsed time and a rotating tip. The installer says it often
-   takes 30 minutes or more: Entware, the Python packages and the MCU firmware
-   are installed one after another. Don't power off. What each step does is in
+7. **Installing** shows each step live with its number (*Step 3 of 11*), a ring
+   for the progress, elapsed time and a rotating tip. It often takes 30 minutes or
+   more: Entware, the Python packages and the MCU firmware are installed one after
+   another. You can walk away, but don't power off. What each step does is in
    [What gets installed](what-gets-installed.md).
 
-    [![Installing, with the current step, progress bar and elapsed time](../../assets/images/installer/installing.png){ .oc-shot loading=lazy }](../../assets/images/installer/installing.png)
+    [![Installing, with the progress ring, the current step and the elapsed time](../../assets/images/installer/installing.png){ .oc-shot loading=lazy }](../../assets/images/installer/installing.png)
 
 8. **Use the whole eMMC?** Only on a printer with a bigger eMMC than
    FlashForge's 8 GB (the 64 GB in some units, 256 MB or 512 MB of RAM; see [hardware variants](../installation-and-safety/256mb-printers.md)),
@@ -91,9 +95,8 @@ whole install is in
 
 9. **Installation complete**: unplug the USB drive, then turn the printer off
    and on with its power switch. There's no reboot button.
-   On a tunneled printer with HappyScreen or GrumpyScreen, it reminds you to set
-   `host` under `[moonraker]` in `/usr/data/happyscreen/happyscreen.cfg` or
-   `/usr/data/grumpyscreen/grumpyscreen.cfg` to your SBC's address; until then the screen can't reach Klipper. HelixScreen's setup
+   On a tunneled printer, HappyScreen and GrumpyScreen find your SBC by themselves, a few
+   minutes after both are on; see [Link the SBC and the printer](../../cfw/rpi-klipper/link.md). HelixScreen's setup
    wizard asks for the SBC's Moonraker address (port 7125) on its first start.
 
     [![Installation complete](../../assets/images/installer/done.png){ .oc-shot loading=lazy }](../../assets/images/installer/done.png)
@@ -108,7 +111,7 @@ If a step fails, the installer shows *Installation stopped* instead. See
 If the printer already has OpenCreator from the same installer version, the
 installer opens on **OpenCreator is up to date**:
 
-[![OpenCreator is up to date: Recovery, Update Configs, Update again and Clean up storage](../../assets/images/installer/installed.png){ .oc-shot loading=lazy }](../../assets/images/installer/installed.png)
+[![OpenCreator is up to date: Update again, Update Configs and Recovery](../../assets/images/installer/installed.png){ .oc-shot loading=lazy }](../../assets/images/installer/installed.png)
 
 - **Update again** re-runs the update with the current setup.
 - **Recovery** runs the whole setup again, as above.
@@ -136,7 +139,7 @@ files you changed are saved to the backup. *Back up and update* and
 *Update without backup* both keep the setup; *Change setup* asks the questions
 again.
 
-[![Update available: 0.0.3 to Public Alpha 4, with the setup that's kept](../../assets/images/installer/update.png){ .oc-shot loading=lazy }](../../assets/images/installer/update.png)
+[![Update available: 0.2.3 to Public Beta 0.3.0, with the setup that's kept](../../assets/images/installer/update.png){ .oc-shot loading=lazy }](../../assets/images/installer/update.png)
 
 If `firmwareExe` is back to stock on a printer that has had OpenCreator (after
 a rollback or a FlashForge update), the installer warns

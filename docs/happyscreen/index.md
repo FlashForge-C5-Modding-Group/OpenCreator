@@ -77,6 +77,7 @@ workshop: if you can write it, it can be on your printer.
     oc-switchscreen happy
     ```
 
+    Or run the `switchscreen` macro in Fluidd or Mainsail, without SSH.
     See [Touchscreen](../cfw/touchscreen.md) for switching between screens.
 
 === "Another Klipper printer"

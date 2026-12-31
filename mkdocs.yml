@@ -102,7 +102,7 @@ plugins:
 
 nav:
   - Home: index.md
-  - What's new in Beta 2: beta-2.md
+  - What's new in Beta 3: beta-3.md
   - Getting Started:
     - Is OpenCreator CFW for you?: getting-started/is-cfw-for-you.md
     - Getting started: getting-started/index.md
@@ -204,6 +204,7 @@ nav:
       - Camera and timelapse: reference/printer-features/camera-and-timelapse.md
       - Sensors and safety: reference/printer-features/sensors-and-safety.md
       - Wired Ethernet: reference/printer-features/network.md
+      - Local name (mDNS): reference/printer-features/local-name.md
       - Power loss recovery: reference/printer-features/power-loss-recovery.md
       - USB drive: reference/printer-features/usb-drive.md
       - Other features: reference/printer-features/other-features.md
@@ -237,5 +238,6 @@ nav:
     - project/index.md
     - Status and roadmap: project/status-and-roadmap.md
     - Release history: project/changelog.md
+    - What was new in Beta 2: beta-2.md
     - Contributing: project/contributing.md
     - Attributions: project/attributions.md
