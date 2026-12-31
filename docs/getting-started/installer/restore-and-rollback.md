@@ -38,7 +38,7 @@ backup* doesn't use this folder; it's there for recovery by hand.
 ## Clean up storage
 
 **Clean up storage** is in [Tools](tools.md), on every start page (first
-install, update, already installed, no internet and unsupported kernel). The
+install, update, already installed and unsupported kernel). The
 *Not enough free space* page offers it directly. Its confirmation page warns
 that nothing can be brought back, and *Yes, delete* only works after a
 10-second countdown. It deletes:

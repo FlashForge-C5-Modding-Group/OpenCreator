@@ -6,8 +6,8 @@ description: "The installer's tools for the Creator 5: system information, savin
 # Tools
 
 The installer's start pages (first install, update, already installed and
-unsupported kernel, and the Wi-Fi page when the printer has no internet) have a
-**Tools** button. None of these tools install OpenCreator.
+unsupported kernel) have a **Tools** button. Without internet, connect the
+printer first. None of these tools install OpenCreator.
 
 [![Tools: System information, Clean up storage, Serial number and Printer model](../../assets/images/installer/tools.png){ .oc-shot loading=lazy }](../../assets/images/installer/tools.png)
 

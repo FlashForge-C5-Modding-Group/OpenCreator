@@ -134,10 +134,14 @@ installer opens on **OpenCreator is up to date**:
 ### Update available
 
 With an older OpenCreator installed, it opens on **Update available**, which
-updates in place with the setup shown. Your configs and files are kept; OpenCreator
-files you changed are saved to the backup. *Back up and update* and
-*Update without backup* both keep the setup; *Change setup* asks the questions
-again.
+updates in place with the setup shown. Your configs and files are kept.
+
+- **Update** is the recommended one. OpenCreator files you changed are kept
+  aside in `/usr/data/opencreator/no-backup` on the printer.
+- **Back up first** copies everything to the USB drive before the update. It
+  isn't needed, and takes much longer.
+- **Change setup** asks where Klipper runs, the web interface and the
+  touchscreen again.
 
 [![Update available: 0.2.3 to Public Beta 0.3.0, with the setup that's kept](../../assets/images/installer/update.png){ .oc-shot loading=lazy }](../../assets/images/installer/update.png)
 

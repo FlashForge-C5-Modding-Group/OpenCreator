@@ -54,13 +54,14 @@ more major updates.
 1. Load the update by copying files over the existing files on the installer
    USB drive.
 2. Plug in the USB drive and reboot.
-3. The installer opens on **Update available**. Choose *Back up and update* or
-   *Update without backup* (backups make it last significantly longer and are
-   not required for updates).
+3. The installer opens on **Update available**. Tap **Update**. *Back up
+   first* copies everything to the USB drive before it, which isn't needed for
+   an update and makes it take much longer.
 4. Restart when it prompts you.
 
-An update keeps your configs and files, and saves OpenCreator files you changed
-to the backup. *Change setup* on the same page lets you pick the mode, web UI
+An update keeps your configs and files. OpenCreator files you changed are kept
+aside in `/usr/data/opencreator/no-backup` on the printer, or in the backup if
+you made one. *Change setup* on the same page lets you pick the mode, web UI
 and touchscreen again. See [Update available](../installer/walkthrough.md#update-available).
 
 ## After updating
