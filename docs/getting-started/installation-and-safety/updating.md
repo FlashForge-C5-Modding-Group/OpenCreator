@@ -66,8 +66,13 @@ and touchscreen again. See [Update available](../installer/walkthrough.md#update
 
 ## After updating
 
-Restart Klipper so it loads merged config changes, then check the release
-notes for calibration or other one-off steps. Do not power off while new MCU
+When an update needs a restart, a **Restart needed** dialog opens in Fluidd,
+Mainsail and on the touchscreen, with a button that does it. It waits for a
+print to finish. If you close it, a warning stays in Fluidd, Mainsail and under
+the bell in HappyScreen until it's done. New firmware for the printer's boards
+needs the power switch instead, and the dialog says so.
+
+Then check the release notes for calibration or other one-off steps. Do not power off while new MCU
 firmware is being flashed. If the update leaves the printer unable to start
 normally, the [early boot recovery stick](../../reference/early-boot.md#recovery-stick)
 can run a repair script from USB.
