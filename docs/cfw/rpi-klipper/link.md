@@ -185,7 +185,8 @@ The first one answers:
  "klipper": false}
 ```
 
-`klipper` is `true` on the machine that runs Klipper.
+`klipper` is `true` on the machine that runs Klipper. The printer also sends `stock_totals`: the print minutes and mm of
+filament that FlashForge's firmware counted.
 
 For Klipper and Moonraker themselves, use Moonraker's API at `OC_MOONRAKER_URL`. While the SBC runs Klipper, that is the
 SBC's on both machines.

@@ -82,7 +82,7 @@ seconds. Then type the serial number on the screen's keyboard and press ✓.
 - It takes 4 to 32 letters, digits or dashes.
 - It's written as `serial_num` under `[DEVICE]` in
   `/usr/data/firmwareRes/config/device_config.conf`, where the stock firmware
-  keeps it. The file's other lines, such as the print hours, stay as they were.
+  keeps it. The file's other lines, such as the hours of the filament dryer, stay as they were.
 - The old file is copied to the USB drive first, as
   `opencreator/backups/device_config.conf.<date>`. If it can't be, nothing is
   changed.

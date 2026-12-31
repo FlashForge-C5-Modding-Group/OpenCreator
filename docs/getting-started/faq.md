@@ -51,6 +51,16 @@ It replaces the `firmwareExe` launcher last and keeps the stock launcher as
 `/usr/data/opencreator/firmwareExe.stock` and in the backup. See
 [What changes on the printer](installation-and-safety/what-changes.md).
 
+### Do I keep my print hours?
+
+Yes. The print time and filament that FlashForge's firmware counted are added to the totals in Fluidd, Mainsail and
+HappyScreen, once. If you installed OpenCreator before this existed, update **opencreator** and restart the printer.
+
+- FlashForge doesn't save how many prints there were, so the number of prints starts at 0, and the old prints aren't in the
+  history.
+- If you go back to stock for a while, only what you printed there is added when you return.
+- With Klipper on an SBC, they come over once the two are [linked](../cfw/rpi-klipper/link.md).
+
 ### What if my printer already has Legacy mods?
 
 The installer can disable Legacy's LoopScript and webcam startup lines without
