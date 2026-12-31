@@ -270,6 +270,11 @@ while True:
 
 Install it on both machines. The other half can be off or missing at any time, so always handle an error.
 
+### Updating both halves
+
+A plugin updates its other half with `oc-plugin --on printer update <id>` or `--on sbc`, not through `/peer/`. See
+[Updating from inside a plugin](../../reference/plugins/writing.md#updating-from-inside-a-plugin).
+
 ### Errors
 
 An error from the link itself is JSON with an `error` text:

@@ -63,6 +63,31 @@ follow the same rule as plugin ids. Stopping an item sends it SIGTERM, then SIGK
 kept across updates. Startup items log to `/tmp/oc-plugin-<id>-<name>.log`, which `oc-plugin logs` shows. On
 the printer, `/tmp` is in RAM, so a log is moved aside to `.log.1` once it passes 512 KB.
 
+### Updating from inside a plugin
+
+A startup item can update its own plugin, for example from a button on its page:
+
+```sh
+oc-plugin update "$OC_PLUGIN_ID"
+```
+
+- **Check that nothing is printing first.** The update stops the plugin's startup items, runs its `update` script and starts
+  them again. Klipper and Moonraker aren't restarted during a print, but `oc-plugin` doesn't hold the update back.
+- **The program that ran the command is stopped too** when there is a new version, so nothing after that line runs. The rest
+  of the output goes to the item's log. When there is no new version, it goes on as usual.
+- The same is true for `restart`, `disable` and `remove`.
+- A plugin installed from a folder can't update, only one from the catalog or a git URL.
+
+With a half on [both machines](#using-both-machines), update the other one first:
+
+```sh
+oc-plugin --on printer update "$OC_PLUGIN_ID"     # --on sbc, when this runs on the printer
+oc-plugin update "$OC_PLUGIN_ID"
+```
+
+This needs an up-to-date OpenCreator. Before December 31, 2026, put `setsid` in front of the plugin's own update, or it stops
+halfway.
+
 ## Compatibility
 
 ```json
