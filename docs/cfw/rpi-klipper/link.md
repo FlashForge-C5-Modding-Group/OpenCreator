@@ -23,7 +23,7 @@ need it: that goes over the USB cable.
 
 ## Linking them
 
-**They link by themselves,** a few minutes after both are on. They recognise each other over the USB cable and need to
+**They link by themselves,** a few minutes after both are on, whichever of them runs Klipper. They recognise each other over the USB cable and need to
 be on the same network. There's nothing to type.
 
 If yours were set up before this existed:
@@ -34,7 +34,12 @@ If yours were set up before this existed:
 If the SBC asks for a password when you use `sudo`, the updater can't install the new USB script. It says so in its log. Run
 `sh ~/opencreator-tunnel/pi/plugin-manager/install.sh` once, then restart the SBC.
 
-`oc-plugin link` on either one shows whether they're linked. The link keeps working when an address changes.
+`oc-plugin link` on either one shows whether they're linked.
+
+**After the first time they don't need the cable for it.** Both keep the key, so the link goes on over the network when you
+unplug the USB cable, for example while the printer runs Klipper itself. It also survives restarts and new addresses: if
+the printer can't reach the SBC, it looks for it on the network with the same key, less and less often, up to every 30
+minutes, and in SoC mode only while nothing prints. Klipper on the SBC still needs the cable.
 
 ### By hand
 
@@ -176,10 +181,25 @@ The first one answers:
 
 ```json
 {"host": "printer", "name": "Creator5Pro", "model": "Creator5Pro", "uptime": 86400,
- "memory_mb": 472, "memory_free_mb": 310, "disk_free_mb": 4100, "moonraker": "http://192.168.1.60:7125"}
+ "memory_mb": 472, "memory_free_mb": 310, "disk_free_mb": 4100, "moonraker": "http://192.168.1.60:7125",
+ "klipper": false}
 ```
 
-For Klipper and Moonraker themselves, use Moonraker's API at `OC_MOONRAKER_URL`. It's the SBC's on both machines.
+`klipper` is `true` on the machine that runs Klipper.
+
+For Klipper and Moonraker themselves, use Moonraker's API at `OC_MOONRAKER_URL`. While the SBC runs Klipper, that is the
+SBC's on both machines.
+
+### While the printer runs Klipper itself
+
+The link and all of `/peer/` also work in SoC mode, for example after `switchhost host=printer` or with an SBC that
+only runs plugins. What's different:
+
+- `OC_MOONRAKER_URL` is each machine's own Moonraker. On the SBC, use `moonraker` from `/peer/status`.
+- `/peer/beep` goes through Klipper, so it waits for the G-code before it.
+- The printer's settings count. The SBC can read them, but doesn't copy its own over them, and leaves its Klipper off.
+
+A printer in SoC mode that has no SBC doesn't run any of this, so it takes no memory there.
 
 ### A plugin on both machines
 
@@ -295,4 +315,4 @@ A connection that's refused means this machine isn't linked. Any other status co
 | `the SBC isn't on the printer's USB port` | Check that the SBC is on and that its USB cable is in the printer |
 | `the printer is busy with an update or another command` | Try again in a few minutes |
 | `another command from the other machine is still running there` | Wait for the earlier `--on` command to finish |
-| `only a tunneled printer and its SBC can be linked` | The printer runs Klipper itself, so there is only one machine |
+| `the printer runs Klipper itself now, so its own settings count` | Settings go to the printer only while the SBC runs Klipper. `oc-config-sync from-printer` brings them the other way |

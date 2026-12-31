@@ -142,7 +142,8 @@ Before Moonraker's first start it:
   invalid (`moonraker-repo.sh`);
 - links OpenCreator's Moonraker components (`opencreator_3mf`,
   `opencreator_machine`, `opencreator_cancel`, `opencreator_updates`,
-  `opencreator_usb`) into Moonraker and adds their sections to `moonraker.conf` if they're missing;
+  `opencreator_usb`) into Moonraker and adds their sections to `moonraker.conf` if they're missing.
+  `opencreator_updates` also keeps Kalico's downloads small: the last 100 commits instead of the whole history;
 - raises nginx's API timeout from 600 s to 3600 s for large uploads;
 - turns the web UI's `/webcamN/` locations into redirects to each camera
   streamer's own port (8080 to 8083), so nginx doesn't relay every frame;
