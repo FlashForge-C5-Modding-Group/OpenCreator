@@ -10,6 +10,7 @@ We've used some open source projects, here's the ones we've used, this isn't ful
 | Klipper | MCU & Motor Control / Control | [GPLv3](https://github.com/klipper3d/klipper?tab=GPL-3.0-1-ov-file) |
 | Kalico | Same as Klipper | [GPLv3](https://github.com/KalicoCrew/kalico) |
 | AFC | Toolchanger and Filament Setting | [GPLv3](https://github.com/AFCProject/AFC-Klipper-Add-On?tab=GPL-3.0-1-ov-file) |
+| OpenCubic | Custom firmware for the Anycubic ACE, reads more brands' spool tags | [Free to use, flash tool MIT](https://github.com/Jupsi/OpenCubic#license) |
 | HappyScreen | Touchscreen, based on GrumpyScreen | [GPLv3](https://github.com/FlashForge-C5-Modding-Group/HappyScreen) |
 | GrumpyScreen | Touchscreen, based on GuppyScreen | [GPLv3](https://github.com/pellcorp/grumpyscreen) |
 | GuppyScreen | The touchscreen GrumpyScreen and HappyScreen come from | [GPLv3](https://github.com/ballaswag/guppyscreen) |

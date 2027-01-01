@@ -21,23 +21,31 @@ ignored, and the lane loads at its material's usual temperature instead.
 
 ## Flashing ACE 2 Pro firmware
 
-You can flash an ACE 2 Pro from the printer with a firmware file you supply,
-for example AFC's `AFC_ACE2PRO.bin` (RFID passthrough and 140 mm/s feeds) or
-Anycubic's stock image to go back. A Kobra S1 `.swu` update package works too:
-the updater takes the ACE firmware out of it.
+You can flash an ACE 2 Pro from the printer. We use
+[OpenCubic](https://github.com/Jupsi/OpenCubic), custom firmware that reads the
+spool tags of more brands. Download the `ACE2_V….bin` from its
+[releases](https://github.com/Jupsi/OpenCubic/releases/latest).
+
+!!! warning "Only the file that starts with `ACE2_`"
+    The one that starts with `ACE_` is for the older ACE Pro. Flashed onto an
+    ACE 2 Pro, it stops it from working until you flash the right one.
+
+To go back, flash Anycubic's own firmware the same way. OpenCubic keeps it in
+[`originalFirmware`](https://github.com/Jupsi/OpenCubic/tree/main/originalFirmware).
+A Kobra S1 `.swu` update package works too: the updater takes the ACE firmware
+out of it.
 
 1. Run `AFC_ACE_FLASH UNIT=ACE_1`. It creates an `ace_firmware` folder next to
    `printer.cfg`; upload your `.bin` or `.swu` into it from Fluidd or Mainsail.
    Running it again lists what's there.
-2. Optional: `AFC_ACE_FLASH UNIT=ACE_1 FILE=AFC_ACE2PRO.bin DRY_RUN=1` reads the
-   unit's current version and checks the file without writing anything.
-3. `AFC_ACE_FLASH UNIT=ACE_1 FILE=AFC_ACE2PRO.bin` flashes it. It takes about a
-   minute, with progress in the console. AFC lets go of the ACE meanwhile, so
+2. Optional: `AFC_ACE_FLASH UNIT=ACE_1 FILE=ACE2_V1.0.7_20261103.bin DRY_RUN=1`, with
+   your file's name, reads the unit's current version and checks the file without writing anything.
+3. `AFC_ACE_FLASH UNIT=ACE_1 FILE=ACE2_V1.0.7_20261103.bin` flashes it. It
+   takes about a minute, with progress in the console. AFC lets go of the ACE meanwhile, so
    don't print or restart Klipper.
 4. When the console says so, switch the ACE off, then on again. It only runs
    the new firmware after a power cycle. AFC reconnects by itself once it's
-   back; the `ACE device info` line in the AFC log shows the version it runs
-   (`AFCACE2PRO` for AFC's build, `V1.1.31` for stock).
+   back; the `ACE device info` line in the AFC log shows the version it runs.
 
 It won't run during a print or a pause. It skips a flash when the unit already
 reports the `VERSION=` you give (default `1.0.0`); add `FORCE=1` to flash
