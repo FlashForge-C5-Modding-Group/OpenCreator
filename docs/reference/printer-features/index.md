@@ -17,6 +17,7 @@ that control them.
 | [Calibration](calibration.md) | Input-shaper graphs, the pressure-advance tests, and where to find tool and dock calibration |
 | [Flow calibration](flow-calibration.md) | How the factory pressure-advance test drives the extruder, how the eBoard judges it, and how a result is selected |
 | [Tool offsets and docks](tool-calibration.md) | Nozzle X/Y/Z offsets, per-tool baby stepping, dock positions and pickup errors |
+| [Cartographer bed scanning](cartographer.md) | Scanning the bed with an optional Cartographer V4 eddy probe, for faster bed meshes |
 | [Camera and timelapse](camera-and-timelapse.md) | MJPEG streaming, experimental ustreamer, and Moonraker Timelapse |
 | [Sensors and safety](sensors-and-safety.md) | Clog detection, motion guard, MCU temperatures, and temperature- and load-controlled board fans |
 | [Wired Ethernet](network.md) | Supported USB network adapters, addressing, fallback to Wi-Fi, and kernel requirements |

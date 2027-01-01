@@ -201,6 +201,7 @@ nav:
       - Calibration: reference/printer-features/calibration.md
       - Flow calibration: reference/printer-features/flow-calibration.md
       - Tool offsets and docks: reference/printer-features/tool-calibration.md
+      - Cartographer bed scanning: reference/printer-features/cartographer.md
       - Camera and timelapse: reference/printer-features/camera-and-timelapse.md
       - Sensors and safety: reference/printer-features/sensors-and-safety.md
       - Wired Ethernet: reference/printer-features/network.md

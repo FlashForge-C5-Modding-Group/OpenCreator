@@ -20,6 +20,8 @@ dialogs. Tool alignment has its own detailed pages:
   stepping, and the physical pickup coordinates.
 - [VFA compensation](../vfa-compensation/calibration.md): per-motor,
   per-direction ripple correction at the speeds where vibration is worst.
+- [Cartographer bed scanning](cartographer.md): faster bed meshes with an
+  optional eddy current probe.
 
 ## Input shaper graphs
 
