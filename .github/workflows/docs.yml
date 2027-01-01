@@ -28,6 +28,13 @@ jobs:
 
       - run: python -m zensical build --strict --clean
 
+      # Browsers keep our styles and scripts for a while: a new address with each
+      # version, so that a new page never gets the old ones
+      - run: |
+          find site -name '*.html' -exec sed -i -E \
+            "s#((stylesheets/extra\.css|javascripts/(snow|race)\.js))\"#\1?v=${GITHUB_SHA::8}\"#g" {} +
+          grep -q "extra.css?v=${GITHUB_SHA::8}" site/index.html
+
       - name: Deploy to opencreatorcfw.github.io
         uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453  # v4.1.0
         with:

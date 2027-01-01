@@ -24,7 +24,6 @@ theme:
     - navigation.path
     - navigation.tracking
     - toc.follow
-    - content.action.edit
     - content.action.copy
     - content.code.copy
     - search.suggest
