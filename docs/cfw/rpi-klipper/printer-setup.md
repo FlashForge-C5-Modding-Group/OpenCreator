@@ -27,14 +27,15 @@ touchscreen. Klipper, Moonraker and the web UI run on the SBC instead.
 
 1. Downloads opencreator-tunnel and copies its `printer-socat` folder (`c5_socat.py` and
    `identify_monitor.c`) to `/usr/prog/c5-tunnel-socat`.
-2. Copies the bundled usb-serial modules there too, unless the kernel has usb-serial built in.
-   FlashForge's kernel 2.0.8 has none; `c5_socat.py` loads them only there.
-3. Checks `c5_socat.py` with the printer's Python 3.8 and builds `identify_monitor` with
+2. Checks `c5_socat.py` with the printer's Python 3.8 and builds `identify_monitor` with
    Entware's gcc.
-4. Makes `/usr/data/opencreator/tunneled/tunneled.sh` executable. That's the switch: from the
+3. Makes `/usr/data/opencreator/tunneled/tunneled.sh` executable. That's the switch: from the
    next boot, `firmwareExe` runs it instead of the normal startup, so the printer only runs the
    bridge and its touchscreen. What it starts is on
    [Boot and services](../../reference/architecture/boot-and-services.md#tunneled-printers).
+
+Some of FlashForge's kernels have no usb-serial, which the bridge needs. OpenCreator's own drivers
+for it, in `/usr/data/opencreator/startup/usb-modules`, are loaded there at startup and updated with OpenCreator.
 
 Continue with [Set up the SBC](sbc-setup.md).
 

@@ -248,6 +248,7 @@ nav:
       - First-time setup: reference/printer-features/first-time-setup.md
       - Menus: reference/printer-features/menus.md
       - Calibration: reference/printer-features/calibration.md
+      - MPC heater control: reference/printer-features/mpc.md
       - Flow calibration: reference/printer-features/flow-calibration.md
       - Tool offsets and docks: reference/printer-features/tool-calibration.md
       - Cartographer bed scanning: reference/printer-features/cartographer.md

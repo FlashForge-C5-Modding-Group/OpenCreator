@@ -15,6 +15,7 @@ that control them.
 | [First-time setup](first-time-setup.md) | The welcome dialog, the calibration inherited from stock firmware, heater and input-shaper calibration, and the macro layout |
 | [Menus](menus.md) | The Fluidd, Mainsail and touchscreen dialogs for loading filament, calibration, meshing and VFA |
 | [Calibration](calibration.md) | Input-shaper graphs, the pressure-advance tests, and where to find tool and dock calibration |
+| [MPC heater control](mpc.md) | Steadier nozzle temperatures with Kalico's MPC: turning it on, calibrating, and going back to PID |
 | [Flow calibration](flow-calibration.md) | How the factory pressure-advance test drives the extruder, how the eBoard judges it, and how a result is selected |
 | [Tool offsets and docks](tool-calibration.md) | Nozzle X/Y/Z offsets, per-tool baby stepping, dock positions and pickup errors |
 | [Cartographer bed scanning](cartographer.md) | Scanning the bed with an optional Cartographer V4 eddy probe, for faster bed meshes |

@@ -31,7 +31,7 @@ OpenCreator's Tunneled mode [on the printer](printer-setup.md) first.
     2. Clone [opencreator-tunnel](https://github.com/FlashForge-C5-Modding-Group/opencreator-tunnel).
     3. Run `sudo sh pi/setup-gadget.sh` to install the gadget service if on RPi 3B+, 4, 5 or Zero 2 W.
        On another SBC, set up a gadget tunnel based on that service.
-    4. Copy the configs from `pi/config` into `~/printer_data/config` (plus `pi/kalico` if you use Kalico).
+    4. Copy the configs from `pi/config` into `~/printer_data/config`.
     5. For [plugins](touchscreen.md#plugins), run `sh pi/plugin-manager/install.sh` as your normal user.
     6. Reboot, then restart the firmware for Klipper. It should connect if you did the printer first.
 
