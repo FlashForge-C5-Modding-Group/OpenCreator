@@ -49,7 +49,7 @@ It never starts by itself: something could have fallen onto the bed meanwhile. C
 | `RECOVER_PRINT` | Resumes without asking |
 | `CLEAR_POWER_LOSS_RECOVERY` | Forgets the interrupted print, and turns the heaters off if the bed was kept hot for it |
 
-These go into `[power_loss_recovery]` in your [own config file](../../cfw/configs-guide/overrides.md):
+These go into `[power_loss_recovery]` in a file in [`custom/klipper/`](../../cfw/configs-guide/overrides.md#the-easy-way-the-custom-folder):
 
 | Option | Default | What it does |
 | --- | --- | --- |

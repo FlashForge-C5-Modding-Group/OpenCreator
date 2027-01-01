@@ -112,7 +112,7 @@ we checked, and OpenCreator doesn't use it, so it's free for a sensor of your ow
 
 Stock reads it on mainboard pin `PC0` as a 100k NTC 3950 thermistor, the common
 type for 3D printers. To use it, add this to
-[your own config file](../../cfw/configs-guide/overrides.md#the-easy-way-your-own-config-file):
+a file in [`custom/klipper/`](../../cfw/configs-guide/overrides.md#the-easy-way-the-custom-folder):
 
 ```ini
 [temperature_sensor spare_sensor]

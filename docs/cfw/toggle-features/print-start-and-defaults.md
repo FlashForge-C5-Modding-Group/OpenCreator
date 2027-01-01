@@ -65,8 +65,8 @@ aren't in the shipped file; they default to False. The Pro chamber fan switch
 uses `full_speed_default` in `printer.pro.cfg`.
 
 You shouldn't need to change a default, since flicking the switch once does the
-same and lasts. If you do, put it in your own config file, see
-[Making the configs yours](../configs-guide/overrides.md#the-easy-way-your-own-config-file).
+same and lasts. If you do, put it in a file in `custom/klipper/`, see
+[Making the configs yours](../configs-guide/overrides.md#the-easy-way-the-custom-folder).
 The switch names and their normal controls are listed in
 [How to toggle features](index.md#switches).
 
@@ -80,8 +80,8 @@ the config, in `[creator5_toolchanger]`:
 | `bed_soak_minutes` | 2 | Minutes to wait once the bed is hot, 0 to 180. 0 means no wait |
 | `bed_soak_min_temp` | 45 (not in the shipped file) | Below this bed target, in °C, the soak is skipped |
 
-To change them, put them in
-[your own config file](../configs-guide/overrides.md#the-easy-way-your-own-config-file)
+To change them, put them in a file in
+[`custom/klipper/`](../configs-guide/overrides.md#the-easy-way-the-custom-folder)
 and restart Klipper:
 
 ```ini
