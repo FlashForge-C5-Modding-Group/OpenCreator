@@ -35,6 +35,9 @@ The page below Print in the sidebar has everything for working on the printer.
 
 </div>
 
+**Plugins' tiles are here too** (HappyScreen 0.10.2), on pages after this one. Swipe sideways to get to them; the dots
+at the bottom show how many pages there are. They come by themselves when you turn a [plugin](plugins.md) on.
+
 **Hold a tile to change its colour.** The LED tile's colour is in the row of tiles
 in the same window.
 

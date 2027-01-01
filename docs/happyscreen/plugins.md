@@ -75,7 +75,8 @@ plugins/
 
 - **To turn it on,** go to **Settings**, **HappyPlugins**, and flip its switch. A plugin in the folder never runs by
   itself. First you see [what it can do](#what-a-plugin-may-do).
-- **To put its tile on a home page,** edit the page and add it like any other widget.
+- **Its tile** is on the control page by itself (HappyScreen 0.10.2): swipe there.
+- **To put its tile on a home page too,** edit the page and add it like any other widget.
 - **To open, turn off or check a plugin,** go to **Settings**, **HappyPlugins**. It shows what each one uses and
   why one was stopped. Without OpenCreator the section is there once a plugin is.
 

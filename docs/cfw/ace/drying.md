@@ -18,14 +18,17 @@ while nobody may be there. The ACE Pro has no humidity sensor, so it can't do th
 Turn it on in HappyScreen 0.10.1 or newer: **ACE**, **Dry**, **Dry when humid**. Or in the console:
 
 ```text
-AFC_ACE_AUTO_DRY UNIT=ACE_1 ENABLE=1 HUMIDITY=40
+AFC_ACE_AUTO_DRY UNIT=ACE_1 ENABLE=1 HUMIDITY=40 TEMP=0
 ```
 
-Both are kept over a restart. Without `ENABLE` and `HUMIDITY` it says how it's set.
+Both are kept over a restart. `TEMP=0`, or **Auto** on the screen, goes by the material. HappyScreen has the temperature
+since 0.10.2. With only `UNIT` it says how it's set.
 
 - **It starts** after the humidity has been at the limit or above for 10 minutes, so a briefly open lid doesn't count.
 - **The temperature** follows the most delicate spool inside: 50 °C for PLA and PVA, 55 °C for TPU, 65 °C for PETG, 70 °C
   for ABS, ASA, PC and PA. With a material it doesn't know it's 45 °C, so set the material of every slot.
+  You can choose a temperature instead. PLA still never gets more than 55 °C, whatever you choose.
+  A material it doesn't know gets what you chose.
 - **Not during a print,** and not with an empty box.
 - **It rests for 2 hours** after drying, also after you stopped it by hand.
 - **After 3 times** without getting below the limit it stops and says so. Check the lid and the desiccant.
@@ -34,7 +37,7 @@ Both are kept over a restart. Without `ENABLE` and `HUMIDITY` it says how it's s
 | --- | --- | --- |
 | `auto_dry` | `False` | On without having to turn it on. What was set on the screen or in the console wins |
 | `auto_dry_humidity` | `40` | Percent, 10 to 90 |
-| `auto_dry_temperature` | by material | °C at most. A delicate spool still lowers it |
+| `auto_dry_temperature` | by material | °C, the same as `TEMP` |
 | `auto_dry_duration` | `240` | Minutes |
 | `auto_dry_rest` | `120` | Minutes until the next time, at least 30 |
 | `auto_dry_while_printing` | `False` | |
