@@ -26,6 +26,9 @@ The Android app has two more switches there. **Keep the screen on** stops the ph
 turning its screen off while HappyScreen is open. **Draw with the GPU** makes scrolling
 smoother and takes more memory; turn it off if something looks wrong. Both are on by default.
 
+**Settings**, **Prints** has **Wake the screen when a print starts** (HappyScreen 0.10.3), for one you start from
+the slicer, Fluidd or Mainsail. It's off by default.
+
 ## Language and clock
 
 [![Language and clock settings](../assets/images/happyscreen/language.png){ .oc-shot loading=lazy }](../assets/images/happyscreen/language.png)

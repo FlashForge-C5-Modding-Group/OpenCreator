@@ -73,6 +73,7 @@ All of these are in `[ui]`:
 | `first_setup` | `true` while the setup isn't done. A config with hardware or macros in it, or without this option, never gets the setup |
 | `display_rotate` | Turns the picture: 0 to 3, in quarter turns |
 | `display_sleep_sec` | Seconds until the screen turns off, `-1` for never |
+| `wake_on_print` | `true` turns the screen on again when a print starts |
 | `display_sleep_backlight` | `true` turns the backlight off too |
 | `chamber_temp_sensor` | The sensor shown as the chamber on the print page |
 | `preheat_presets` | `PLA 220/60, ABS 250/100/65` and so on: nozzle, bed and, on a printer with a chamber heater, the chamber. Without the third number it's 60 for ABS, ASA, PC and PA and off for the rest |

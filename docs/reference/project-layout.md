@@ -70,17 +70,17 @@ Where each file ends up on the printer is on
 
 ### Releases
 
-Every push to `main` of opencreator-fs gets one GitHub release and tag,
-numbered `0.3.x` in order (`0.3.0`, `0.3.1`, ...; `0.2.x` for Beta 2), however many commits the
-push has. `.github/workflows/release.yml` runs
+A push to `main` of opencreator-fs makes a GitHub release and tag only when its
+newest commit has `-newver` or `--newver` in its message as a word of its own (for
+example `faster tool changes -newver`). They are numbered `0.3.x` in order (`0.3.0`,
+`0.3.1`, ...; `0.2.x` for Beta 2). `.github/workflows/release.yml` runs
 `.github/scripts/release-per-push.sh` for this. The release notes list every
 change since the last `0.2.x`, newest release first, each under its version.
 
-A push gets no release when its newest commit has `-nover` or `--nover` in
-its message as a word of its own (for example `fix typo -nover`). Its commits
-are listed in the next release instead. `--nover` only works since commit
-`a7cc3cb`; before that only `-nover` did. The markers `-nover`, `--nover` and
-`--urgent` are left out of the release notes. Other branches get no releases.
+The commits of a push without it are listed in the next release. The markers
+`-newver`, `--newver` and `--urgent` are left out of the release notes. Other
+branches get no releases. Until January 2027 it was the other way around: every push
+made a release unless it had `-nover`.
 
 Printers follow `main` itself, so every commit reaches them whether it got a
 release or not. The release number is for tracking changes, not a separate

@@ -273,10 +273,10 @@ updater, from opencreator-tunnel.
 
 ## Release channel
 
-- **opencreator-fs.** Every push to `main` gets one GitHub release and tag,
-  numbered `0.1.x` in order, with notes listing every change. A push whose
-  newest commit has `-nover` (or `--nover`) in its message as a word of its
-  own gets no release; its commits are listed in the next one. Printers
+- **opencreator-fs.** A push to `main` makes a GitHub release and tag,
+  numbered `0.3.x` in order, only when its newest commit has `-newver` (or
+  `--newver`) in its message as a word of its own. The notes list every
+  change, also of the pushes in between. Printers
   follow the `main` branch through Moonraker's update manager, so every
   commit reaches them, released or not.
 - **Kalico.** The updater follows the branch the printer's Kalico checkout is

@@ -86,17 +86,14 @@ Words in the commit message change what happens to a push:
 
 | Marker | Where | Effect |
 | --- | --- | --- |
-| `-nover` or `--nover` | anywhere in the newest commit's message, as its own word | the push gets no `0.1.x` release; its commits are listed in the next one ([Releases](../reference/project-layout.md#releases)) |
-| `--urgent` | at the end of a line of the message (also `--urgent -nover`) | on printers, a config file that would conflict takes the new template anyway; the user's copy is kept as `<file>.mine` and their `SAVE_CONFIG` block is kept |
+| `-newver` or `--newver` | anywhere in the newest commit's message, as its own word | the push makes a new `0.3.x` release, with everything since the last one. Without it there is no release ([Releases](../reference/project-layout.md#releases)) |
+| `--urgent` | at the end of a line of the message (with a release: `-newver --urgent`) | on printers, a config file that would conflict takes the new template anyway; the user's copy is kept as `<file>.mine` and their `SAVE_CONFIG` block is kept |
 
-To skip the release on an urgent fix, end the line with `--urgent -nover`.
-The updater only recognizes that exact form; `--urgent --nover` isn't taken
-as urgent.
+To release an urgent fix, put `--urgent` last: `-newver --urgent`. The updater
+doesn't take `--urgent -newver` as urgent.
 
-`--nover` only works since commit `a7cc3cb`; a merge made before that with
-`--nover` still got a release. When you merge someone else's pull request,
-check the marker in the merge commit's message, and check the release list
-afterwards.
+When you merge someone else's pull request and want a release, the marker has
+to be in the merge commit's message.
 
 Only use `--urgent` for a fix that a half-merged config would break, such as
 a macro one file calls and a conflicted file defines. A message that only

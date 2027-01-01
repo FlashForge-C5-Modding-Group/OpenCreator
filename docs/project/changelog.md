@@ -18,8 +18,8 @@ and before that [in Beta 2](../beta-2.md).
 ## Changes without a number
 
 Printers follow the newest commit, so a change can reach yours before it has a release
-number. A push to opencreator-fs whose newest commit has `-nover` or `--nover` as its own
-word makes no release. Its changes are listed in the next one. The automation is
+number. A push to opencreator-fs only makes a release when its newest commit has `-newver` or
+`--newver` as its own word. Until then, its changes wait for the next one. The automation is
 explained in [Project layout](../reference/project-layout.md#releases) and
 [Contributing](contributing.md#commit-message-markers).
 
