@@ -12,3 +12,6 @@
 *[VDS]: FlashForge's filament dryer with two chambers
 *[Kalico]: The version of Klipper that OpenCreator uses
 *[Entware]: Extra Linux programs for small devices, which OpenCreator installs
+*[ACE]: Anycubic Color Engine: a box for four spools that feeds the printer, and can dry them
+*[NFC]: Near-field communication: short-range radio for reading a small tag or chip by holding it close
+*[UID]: Unique identifier: a number that only one tag or chip has
