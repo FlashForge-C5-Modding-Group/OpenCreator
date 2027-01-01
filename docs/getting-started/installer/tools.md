@@ -9,7 +9,7 @@ The installer's start pages (first install, update, already installed and
 unsupported kernel) have a **Tools** button. Without internet, connect the
 printer first. None of these tools install OpenCreator.
 
-[![Tools: System information, Clean up storage, Serial number and Printer model](../../assets/images/installer/tools.png){ .oc-shot loading=lazy }](../../assets/images/installer/tools.png)
+![Tools: System information, Clean up storage, Serial number and Printer model](../../assets/images/installer/tools.png){ .oc-shot loading=lazy }
 
 | Tool | What it does |
 | --- | --- |

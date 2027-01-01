@@ -15,7 +15,7 @@ its setting across Klipper restarts and reboots.
 | [Per-print overrides and defaults](print-start-and-defaults.md) | Overriding switches from the slicer, where states are saved, and changing shipped defaults |
 | [Purge wipe and door notifications](purge-wipe-and-doors.md) | Setting up the wipe pad and configuring door alerts |
 
-[![Fluidd with the OpenCreator macro groups and the switches under Fans & Outputs](../../assets/images/fluidd-macros-switches.png){ .oc-side-shot loading=lazy }](../../assets/images/fluidd-macros-switches.png)
+![Fluidd with the OpenCreator macro groups and the switches under Fans & Outputs](../../assets/images/fluidd-macros-switches.png){ .oc-side-shot loading=lazy }
 
 ## Ways to change a switch
 

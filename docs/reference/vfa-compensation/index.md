@@ -6,9 +6,13 @@ description: How VFA (vertical fine artifact) calibration works on the stock Cre
 # VFA compensation
 
 VFA (vertical fine artifacts) are fine, evenly spaced vertical lines on
-printed walls. They come from small ripples in how the X and Y motors turn.
-At certain speeds a ripple matches the frame's resonance and shakes the
-toolhead enough to show on the print.
+printed walls. They come from small ripples in how the X and Y motors turn,
+and from the belts, as their teeth run over the pulleys and idlers. At certain
+speeds a ripple matches the frame's resonance and shakes the toolhead enough
+to show on the print.
+
+The compensation on these pages is for the motors' part. Lines from the belts
+can remain.
 
 The Creator 5's mainboard drives its motors through FlashForge's MCLib motor
 library, which can cancel these ripples. It adds a small opposite ripple to

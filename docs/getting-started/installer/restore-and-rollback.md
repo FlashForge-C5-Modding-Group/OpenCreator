@@ -43,7 +43,7 @@ install, update, already installed and unsupported kernel). The
 that nothing can be brought back, and *Yes, delete* only works after a
 10-second countdown. It deletes:
 
-[![Clean up storage? The list of what is deleted, the warning, and Yes, delete counting down from 10](../../assets/images/installer/cleanup.png){ .oc-shot loading=lazy }](../../assets/images/installer/cleanup.png)
+![Clean up storage? The list of what is deleted, the warning, and Yes, delete counting down from 10](../../assets/images/installer/cleanup.png){ .oc-shot loading=lazy }
 
 - every print file (`.gcode`, `.3mf`, `.stl`), `.mp4` and log under `/usr/data`
   and `/usr/prog`;

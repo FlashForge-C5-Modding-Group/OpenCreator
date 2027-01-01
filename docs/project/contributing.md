@@ -51,6 +51,16 @@ Some tips that keep the strict build passing:
 - Before renaming a heading, search `docs/` for links to its anchor and
   update them.
 
+### Explained words, previews and pictures
+
+- **Explained words:** `includes/abbreviations.md` has the explanations that show when
+  you point at words like SBC or MCU. Add a line there and it works on every page.
+- **Previews:** links to other pages show a preview by themselves.
+- **Pictures:** use a plain `![What it shows](picture.png)`. It opens larger by itself, so
+  don't link it to its own file.
+- **Tabs:** give the same choice the same name on every page, such as `Printer (SoC)` and
+  `Tunneled (SBC)`. Readers then only pick it once.
+
 ### Videos and other raw HTML
 
 Markdown images and links work with relative paths. Paths inside raw HTML,

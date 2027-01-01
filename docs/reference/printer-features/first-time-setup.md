@@ -63,7 +63,7 @@ pick up cleanly. Both are described on
 
 ## Macro layout and switches
 
-[![Fluidd with the OpenCreator macro groups and the switches under Fans & Outputs](../../assets/images/fluidd-macros-switches.png){ .oc-side-shot loading=lazy }](../../assets/images/fluidd-macros-switches.png)
+![Fluidd with the OpenCreator macro groups and the switches under Fans & Outputs](../../assets/images/fluidd-macros-switches.png){ .oc-side-shot loading=lazy }
 
 Fluidd and Mainsail also start with the OpenCreator macro layout: the macros grouped into
 *On / Off*, *Calibrations*, *Toolhead*, *Misc* and *Plugins*, and in Mainsail *Other* for the rest.

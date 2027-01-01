@@ -58,6 +58,6 @@ option. Here's a way if you do it via normal software updates.
 2. Copy it over `/usr/prog/logo.jpeg` on the printer, keeping that file name.
 3. Reboot the printer.
 
-[![Stock FlashForge boot logo](../../assets/images/stock-boot-logo.jpeg){ loading=lazy width=160 }](../../assets/images/stock-boot-logo.jpeg)
+![Stock FlashForge boot logo](../../assets/images/stock-boot-logo.jpeg){ loading=lazy width=160 }
 
 OpenCreator also keeps the original as `/usr/data/opencreator/logo.jpeg.stock`.

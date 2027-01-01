@@ -14,7 +14,7 @@ file, which Linux can drop from memory when something else needs the space.
 It is the recommended touchscreen for OpenCreator, and it also runs on other
 Klipper printers.
 
-[![HappyScreen's home screen: the last print, temperatures, filament, fans and light](../assets/images/happyscreen/home.png){ .oc-shot loading=lazy }](../assets/images/happyscreen/home.png)
+![HappyScreen's home screen: the last print, temperatures, filament, fans and light](../assets/images/happyscreen/home.png){ .oc-shot loading=lazy }
 
 ## Runs your own apps
 
@@ -34,9 +34,9 @@ workshop: if you can write it, it can be on your printer.
 
 <div class="oc-shots" markdown>
 
-[![A Benchy in front of a sunset, painted in a Python app](../assets/images/happyscreen/plugin-paint.png){ loading=lazy }](../assets/images/happyscreen/plugin-paint.png)
-[![A game made as a plugin](../assets/images/happyscreen/plugin-bricks.png){ loading=lazy }](../assets/images/happyscreen/plugin-bricks.png)
-[![A plugin's page with a live graph and buttons](../assets/images/happyscreen/plugin-chamber.png){ loading=lazy }](../assets/images/happyscreen/plugin-chamber.png)
+![A Benchy in front of a sunset, painted in a Python app](../assets/images/happyscreen/plugin-paint.png){ loading=lazy }
+![A game made as a plugin](../assets/images/happyscreen/plugin-bricks.png){ loading=lazy }
+![A plugin's page with a live graph and buttons](../assets/images/happyscreen/plugin-chamber.png){ loading=lazy }
 
 </div>
 
@@ -58,9 +58,9 @@ workshop: if you can write it, it can be on your printer.
 
 <div class="oc-shots" markdown>
 
-[![The control page with its coloured tiles](../assets/images/happyscreen/control.png){  loading=lazy }](../assets/images/happyscreen/control.png)
-[![A print in progress](../assets/images/happyscreen/printing.png){  loading=lazy }](../assets/images/happyscreen/printing.png)
-[![The filament page with ACE lanes and heads](../assets/images/happyscreen/filament.png){  loading=lazy }](../assets/images/happyscreen/filament.png)
+![The control page with its coloured tiles](../assets/images/happyscreen/control.png){  loading=lazy }
+![A print in progress](../assets/images/happyscreen/printing.png){  loading=lazy }
+![The filament page with ACE lanes and heads](../assets/images/happyscreen/filament.png){  loading=lazy }
 
 </div>
 

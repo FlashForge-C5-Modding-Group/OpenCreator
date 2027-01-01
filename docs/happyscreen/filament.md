@@ -17,8 +17,8 @@ what Klipper has and picks the right page by itself:
 
 <div class="oc-shots" markdown>
 
-[![ACE lanes and heads](../assets/images/happyscreen/filament.png){  loading=lazy }](../assets/images/happyscreen/filament.png)
-[![One spool with its buttons](../assets/images/happyscreen/spool.png){  loading=lazy }](../assets/images/happyscreen/spool.png)
+![ACE lanes and heads](../assets/images/happyscreen/filament.png){  loading=lazy }
+![One spool with its buttons](../assets/images/happyscreen/spool.png){  loading=lazy }
 
 </div>
 
@@ -34,7 +34,7 @@ Every head keeps its own filament loaded. With more than four ACE slots each hea
 column with its slots above it, so four ACEs fit on one page. `4-2` is slot 2 of the fourth ACE. A head with more than two
 ACEs has a page to itself with all of them on it, and the other heads are on the next page.
 
-[![Four ACEs feeding four heads, all of them loaded](../assets/images/happyscreen/filament-aces.png){ .oc-shot loading=lazy }](../assets/images/happyscreen/filament-aces.png)
+![Four ACEs feeding four heads, all of them loaded](../assets/images/happyscreen/filament-aces.png){ .oc-shot loading=lazy }
 
 ## Set what is loaded
 
@@ -59,4 +59,4 @@ With an ACE or a VDS there is a tab for drying. It shows the temperature, the hu
 and the time left, and warns when the heat could soften a spool that is loaded.
 With several ACEs each has its own card, and they can dry at the same time.
 
-[![The ACE tab with humidity, temperature and Dry](../assets/images/happyscreen/dryer.png){ .oc-shot loading=lazy }](../assets/images/happyscreen/dryer.png)
+![The ACE tab with humidity, temperature and Dry](../assets/images/happyscreen/dryer.png){ .oc-shot loading=lazy }

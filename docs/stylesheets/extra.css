@@ -918,3 +918,38 @@
   stroke-width: 7px;
   stroke-linejoin: round;
 }
+
+/* Most links have a preview: no icon on each of them */
+.md-typeset a[data-preview]::after,
+.md-typeset a[data-preview]::before {
+  display: none;
+}
+
+/* Words with an explanation (includes/abbreviations.md): plain in headings and buttons */
+.md-typeset :is(h1, h2, h3, h4, h5, .md-button, .oc-landing-hero) abbr {
+  text-decoration: none;
+  border: 0;
+  cursor: inherit;
+}
+
+/* ... and their explanation on a few lines, or it would leave a small screen */
+.md-tooltip2[role="tooltip"] .md-tooltip2__inner {
+  width: max-content;
+  max-width: min(16rem, 90vw);
+  padding: .4rem .6rem;
+  font-size: .65rem;
+  color: #fff;
+  background: #323d55;
+  border-radius: .3rem;
+  white-space: normal;
+}
+
+/* The feature list on a phone: each feature under the other, so that nothing is off the side */
+@media screen and (max-width: 44.984375em) {
+  .md-typeset .oc-features :is(table, tbody, tr, td) { display: block; width: 100%; }
+  .md-typeset .oc-features table:not([class]) { border: 0; }
+  .md-typeset .oc-features thead { display: none; }
+  .md-typeset .oc-features tr { padding: 0.7rem 0; border-bottom: 1px solid var(--md-default-fg-color--lightest); }
+  .md-typeset .oc-features table:not([class]) td { padding: 0.1rem 0; border: 0; }
+  .md-typeset .oc-features td:first-child { font-size: 0.8rem; }
+}

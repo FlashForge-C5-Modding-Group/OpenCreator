@@ -8,7 +8,7 @@ The [installer](index.md) installs only the components needed by the mode you
 choose. Both modes keep FlashForge's current firmware files and replace its
 launcher last, after the other steps have succeeded.
 
-=== "On printer SoC"
+=== "Printer (SoC)"
 
     | Step | What happens |
     | --- | --- |
@@ -25,7 +25,7 @@ launcher last, after the other steps have succeeded.
     | MCU firmware | Last of all: flashes all four boards (eBoard, heaterBoard, levelBoard, mainBoardGD) from the package on the USB drive, after checking its checksum. Skipped if the boards already run that firmware. On kernel 2.0.8 the boards are flashed at the next power-on instead. |
     | Camera firmware | Updates the camera to FlashForge's camera firmware 1226 from their 2.0.0 update, which they ship but don't flash. Only an older camera is flashed; any problem is only a warning. |
 
-=== "Tunneled"
+=== "Tunneled (SBC)"
 
     | Step | What happens |
     | --- | --- |

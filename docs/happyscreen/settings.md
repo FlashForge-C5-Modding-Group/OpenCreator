@@ -12,9 +12,9 @@ colour, the tiles' colours, the animated background, the screen timeout and the 
 
 <div class="oc-shots" markdown>
 
-[![Display settings](../assets/images/happyscreen/display.png){  loading=lazy }](../assets/images/happyscreen/display.png)
-[![The home screen in light mode](../assets/images/happyscreen/home-light.png){  loading=lazy }](../assets/images/happyscreen/home-light.png)
-[![The control page in light mode](../assets/images/happyscreen/control-light.png){  loading=lazy }](../assets/images/happyscreen/control-light.png)
+![Display settings](../assets/images/happyscreen/display.png){  loading=lazy }
+![The home screen in light mode](../assets/images/happyscreen/home-light.png){  loading=lazy }
+![The control page in light mode](../assets/images/happyscreen/control-light.png){  loading=lazy }
 
 </div>
 
@@ -31,7 +31,7 @@ the slicer, Fluidd or Mainsail. It's off by default.
 
 ## Language and clock
 
-[![Language and clock settings](../assets/images/happyscreen/language.png){ .oc-shot loading=lazy }](../assets/images/happyscreen/language.png)
+![Language and clock settings](../assets/images/happyscreen/language.png){ .oc-shot loading=lazy }
 
 HappyScreen speaks English (US and Canada), German, Spanish, French, Italian, Dutch,
 Polish, Romanian, Czech, Russian, Ukrainian, Japanese and Indonesian. On **Auto** it
@@ -51,6 +51,6 @@ add and switches between them.
 **Settings**, **Updates** lists what Moonraker can update, with what changed. HappyScreen
 notices when it was updated itself and starts the new version a few seconds later.
 
-[![The updates page](../assets/images/happyscreen/updates.png){ .oc-shot loading=lazy }](../assets/images/happyscreen/updates.png)
+![The updates page](../assets/images/happyscreen/updates.png){ .oc-shot loading=lazy }
 
 Do updates when nothing is printing.

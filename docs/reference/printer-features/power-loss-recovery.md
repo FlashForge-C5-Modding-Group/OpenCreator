@@ -8,7 +8,7 @@ description: "How OpenCreator goes on with a print after a power cut: it keeps t
 A power cut, a pulled plug or a Klipper error in the middle of a print doesn't have to end it. When the printer is
 back, it offers to go on from where it was. It's on for every print, and there's nothing to set up.
 
-[![The touchscreen after a power cut, with Discard, Later and Resume print](../../assets/images/happyscreen/power-loss.png){ .oc-shot loading=lazy }](../../assets/images/happyscreen/power-loss.png)
+![The touchscreen after a power cut, with Discard, Later and Resume print](../../assets/images/happyscreen/power-loss.png){ .oc-shot loading=lazy }
 
 ## What happens
 

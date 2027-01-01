@@ -44,7 +44,7 @@ These settings control how the slicer connects and sends prints.
 - [x] **Use 3MF instead of G-code:** switch from `on` to `off`.
 - [x] **Disable set remaining print time:** `off`.
 
-[![OrcaSlicer printer settings, Basic information: Printer Agent set to Moonraker, Use 3MF instead of G-code and Disable set remaining print time both unticked](../../assets/images/orca-printer-settings.png){ .oc-shot loading=lazy }](../../assets/images/orca-printer-settings.png)
+![OrcaSlicer printer settings, Basic information: Printer Agent set to Moonraker, Use 3MF instead of G-code and Disable set remaining print time both unticked](../../assets/images/orca-printer-settings.png){ .oc-shot loading=lazy }
 
 !!! tip "3MFs"
     `.gcode.3mf` files will get automatically changed to normal `.gcode` on

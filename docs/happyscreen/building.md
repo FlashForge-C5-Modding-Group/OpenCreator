@@ -36,8 +36,8 @@ Everything happens in `/tmp/happy-sim-7125`, so deleting files or a factory rese
 
 <div class="oc-shots" markdown>
 
-[![480x272](../assets/images/happyscreen/small.png){  loading=lazy }](../assets/images/happyscreen/small.png)
-[![480x800, upright](../assets/images/happyscreen/upright.png){  loading=lazy }](../assets/images/happyscreen/upright.png)
+![480x272](../assets/images/happyscreen/small.png){  loading=lazy }
+![480x800, upright](../assets/images/happyscreen/upright.png){  loading=lazy }
 
 </div>
 

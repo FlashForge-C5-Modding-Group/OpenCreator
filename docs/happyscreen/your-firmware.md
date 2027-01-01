@@ -103,16 +103,16 @@ found by itself.
 
 <div class="oc-shots" markdown>
 
-[![Step 1: the language](../assets/images/happyscreen/setup-language.png){  loading=lazy }](../assets/images/happyscreen/setup-language.png)
-[![Step 2: the printer's address](../assets/images/happyscreen/setup-printer.png){  loading=lazy }](../assets/images/happyscreen/setup-printer.png)
-[![Step 3: nozzles and bed](../assets/images/happyscreen/setup-heaters.png){  loading=lazy }](../assets/images/happyscreen/setup-heaters.png)
+![Step 1: the language](../assets/images/happyscreen/setup-language.png){  loading=lazy }
+![Step 2: the printer's address](../assets/images/happyscreen/setup-printer.png){  loading=lazy }
+![Step 3: nozzles and bed](../assets/images/happyscreen/setup-heaters.png){  loading=lazy }
 
 </div>
 <div class="oc-shots" markdown>
 
-[![Step 4: fans and lights](../assets/images/happyscreen/setup-fans.png){  loading=lazy }](../assets/images/happyscreen/setup-fans.png)
-[![Step 5: the filament changer, if there is one](../assets/images/happyscreen/setup-changer.png){  loading=lazy }](../assets/images/happyscreen/setup-changer.png)
-[![The last step](../assets/images/happyscreen/setup-done.png){  loading=lazy }](../assets/images/happyscreen/setup-done.png)
+![Step 4: fans and lights](../assets/images/happyscreen/setup-fans.png){  loading=lazy }
+![Step 5: the filament changer, if there is one](../assets/images/happyscreen/setup-changer.png){  loading=lazy }
+![The last step](../assets/images/happyscreen/setup-done.png){  loading=lazy }
 
 </div>
 

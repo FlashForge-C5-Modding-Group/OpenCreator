@@ -35,7 +35,7 @@ The graphs are saved to the config folder as `input_shaper/shaper_x.png` and
 `input_shaper/shaper_y.png`; open them from the config files in Fluidd or
 Mainsail.
 
-[![X axis graph from a Creator 5 Pro: one large resonance near 60 Hz, each shaper's vibration reduction, and the recommended MZV shaper at 61.0 Hz leaving almost none of it](../../assets/images/shaper-graph-example.png){ .oc-shot loading=lazy }](../../assets/images/shaper-graph-example.png)
+![X axis graph from a Creator 5 Pro: one large resonance near 60 Hz, each shaper's vibration reduction, and the recommended MZV shaper at 61.0 Hz leaving almost none of it](../../assets/images/shaper-graph-example.png){ .oc-shot loading=lazy }
 
 - **Left axis:** the measured vibrations (X, Y, Z and their sum) at each
   frequency. Peaks are resonances; *After shaper* is what the recommended

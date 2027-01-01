@@ -12,9 +12,9 @@ Need more speed? [Native apps](#native) in C, C++ or any other compiled language
 they draw on its pages and get your touches there, fast enough for games and smooth animations.
 
 <div class="oc-shots" markdown>
-[![A plugin's page with a graph, a bar and buttons](../assets/images/happyscreen/plugin-chamber.png){ loading=lazy }](../assets/images/happyscreen/plugin-chamber.png)
-[![A small game made as a plugin](../assets/images/happyscreen/plugin-bricks.png){ loading=lazy }](../assets/images/happyscreen/plugin-bricks.png)
-[![A Benchy in front of a sunset, painted in the Python example app](../assets/images/happyscreen/plugin-paint.png){ loading=lazy }](../assets/images/happyscreen/plugin-paint.png)
+![A plugin's page with a graph, a bar and buttons](../assets/images/happyscreen/plugin-chamber.png){ loading=lazy }
+![A small game made as a plugin](../assets/images/happyscreen/plugin-bricks.png){ loading=lazy }
+![A Benchy in front of a sunset, painted in the Python example app](../assets/images/happyscreen/plugin-paint.png){ loading=lazy }
 </div>
 
 - **Every plugin is a program of its own.** One that crashes, hangs or takes too much is stopped, and the
@@ -80,7 +80,7 @@ plugins/
 - **To open, turn off or check a plugin,** go to **Settings**, **HappyPlugins**. It shows what each one uses and
   why one was stopped. Without OpenCreator the section is there once a plugin is.
 
-[![The list of plugins in Settings, with a switch for each](../assets/images/happyscreen/plugins.png){ .oc-shot loading=lazy }](../assets/images/happyscreen/plugins.png)
+![The list of plugins in Settings, with a switch for each](../assets/images/happyscreen/plugins.png){ .oc-shot loading=lazy }
 
 ### What a plugin may do
 
@@ -93,7 +93,7 @@ Before a plugin is turned on, HappyScreen looks through its Lua code and tells y
 | Moonraker | Start prints, delete files, switch the printer off. The methods in its code are listed |
 | A Python or native app | Anything. HappyScreen doesn't scan these, and tells you so |
 
-[![The question before Paint is turned on: it runs a Python program that was not scanned](../assets/images/happyscreen/plugin-question.png){ .oc-shot loading=lazy }](../assets/images/happyscreen/plugin-question.png)
+![The question before Paint is turned on: it runs a Python program that was not scanned](../assets/images/happyscreen/plugin-question.png){ .oc-shot loading=lazy }
 
 - **It can't do more than you allowed.** If Lua code tries something you weren't asked about, it's stopped before it
   happens, and the plugin asks. So does an update that uses more than before.
@@ -106,9 +106,9 @@ HappyScreen 0.8.0 doesn't ask yet, and runs every plugin in the folder.
 
 <div class="oc-shots" markdown>
 
-[![DOOM's launcher with Continue and New game](../assets/images/happyscreen/plugin-doom.png){ loading=lazy }](../assets/images/happyscreen/plugin-doom.png)
+![DOOM's launcher with Continue and New game](../assets/images/happyscreen/plugin-doom.png){ loading=lazy }
 
-[![DOOM on the whole screen with its touch controls](../assets/images/happyscreen/plugin-doom-game.png){ loading=lazy }](../assets/images/happyscreen/plugin-doom-game.png)
+![DOOM on the whole screen with its touch controls](../assets/images/happyscreen/plugin-doom-game.png){ loading=lazy }
 
 </div>
 

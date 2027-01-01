@@ -19,12 +19,18 @@ theme:
     - navigation.top
     - navigation.footer
     - navigation.instant
+    - navigation.instant.prefetch
+    - navigation.instant.progress
+    - navigation.path
+    - navigation.tracking
     - toc.follow
     - content.action.edit
+    - content.action.copy
     - content.code.copy
     - search.suggest
     - search.highlight
     - content.tooltips
+    - content.tabs.link
   palette:
     # Follow the OS setting until the reader picks one
     - media: "(prefers-color-scheme)"
@@ -88,7 +94,11 @@ markdown_extensions:
   - md_in_html
   - pymdownx.blocks.caption
   - abbr
-  - pymdownx.snippets
+  # What the dotted words mean, on every page
+  - pymdownx.snippets:
+      check_paths: true
+      auto_append:
+        - includes/abbreviations.md
   - pymdownx.tasklist:
       custom_checkbox: true
   - pymdownx.emoji:
@@ -96,9 +106,49 @@ markdown_extensions:
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - toc:
       permalink: true
+  # Links to a section show it when you point at them
+  - zensical.extensions.preview:
+      configurations:
+        - sources:
+            exclude:
+              - index.md
+          targets:
+            include:
+              - "*"
 
 plugins:
   - search
+  # "Last update" at the end of a page. Needs the whole git history, see docs.yml
+  - git-revision-date-localized:
+      type: date
+      fallback_to_build_date: true
+      exclude:
+        - index.md
+  # Pictures open larger on the page
+  - glightbox
+  # The docs as plain text for AI assistants: /llms.txt lists the pages, /llms-full.txt has all of them
+  - llmstxt:
+      full_output: llms-full.txt
+      markdown_description: >-
+        OpenCreator replaces the software of the FlashForge Creator 5 and Creator 5 Pro, four-tool 3D printers, with
+        Klipper (the Kalico fork), Fluidd or Mainsail, and a new touchscreen. "SoC" is the printer's own computer and
+        "SBC" a separate one, such as a Raspberry Pi. Only suggest commands and settings that are on these pages.
+      sections:
+        Getting started:
+          - index.md
+          - beta-3.md
+          - getting-started/*.md
+          - getting-started/**/*.md
+        OpenCreator CFW:
+          - cfw/*.md
+          - cfw/**/*.md
+        HappyScreen:
+          - happyscreen/*.md
+        Technical reference:
+          - reference/*.md
+          - reference/**/*.md
+        Extras:
+          - extras/*.md
 
 nav:
   - Home: index.md
