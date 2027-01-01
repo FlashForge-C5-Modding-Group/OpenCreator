@@ -1,6 +1,6 @@
 ---
 full_title: "ACE Pro spool tags and firmware"
-description: Reading NFC spool tags and flashing ACE 2 Pro firmware from the printer.
+description: Reading NFC spool tags, recognizing spools by their tag, and flashing ACE Pro and ACE 2 Pro firmware from the printer.
 ---
 
 # Spool tags and firmware
@@ -19,40 +19,72 @@ one, set it with `SET_FILAMENT_INFO`. A temperature the tag gets wrong is
 ignored, and the lane loads at its material's usual temperature instead.
 `AFC_ACE_RFID_RESCAN UNIT=ACE_1 LANE=<lane>` reads a lane's tag again.
 
-## Flashing ACE 2 Pro firmware
+### Spoolman by the tag's UID
 
-You can flash an ACE 2 Pro from the printer. We use
+Every NFC tag has a number of its own, its UID. With firmware that reports it,
+a spool is recognized again: pick its Spoolman spool once, in Fluidd, Mainsail
+or with `SET_SPOOL_ID`, while it sits in the ACE. From then on that spool is
+set by itself whenever you insert it, in any slot of any of your ACEs. This
+also works with tags the ACE can't read anything else from.
+
+- **Needs** [Spoolman](../../reference/printer-features/other-features.md) and
+  OpenCubic's NFC beta: 1.0.8 or newer on an ACE 2 Pro, 1.1.3 or newer on an
+  ACE Pro. Other firmware works as before, without this.
+- **To change it,** pick another spool while the tag is in the ACE.
+- **Two tags on one spool** each have their own UID. Pick the spool once for
+  each of them.
+- `AFC_ACE_RFID_RESCAN` shows a tag's UID. They are kept in
+  `AFC.tag_spools.json` in the config folder's `AFC` folder.
+
+## Flashing ACE firmware
+
+You can flash an ACE Pro or an ACE 2 Pro from the printer. We use
 [OpenCubic](https://github.com/Jupsi/OpenCubic), custom firmware that reads the
-spool tags of more brands. Download the `ACE2_V….bin` from its
-[releases](https://github.com/Jupsi/OpenCubic/releases/latest).
+spool tags of more brands. Download the file for your ACE from its
+[releases](https://github.com/Jupsi/OpenCubic/releases/latest):
 
-!!! warning "Only the file that starts with `ACE2_`"
-    The one that starts with `ACE_` is for the older ACE Pro. Flashed onto an
-    ACE 2 Pro, it stops it from working until you flash the right one.
+| Your ACE | File |
+| --- | --- |
+| ACE Pro | starts with `ACE_`, such as `ACE_V1.3.863_20261103.bin` |
+| ACE 2 Pro | starts with `ACE2_`, such as `ACE2_V1.0.7_20261103.bin` |
+
+The wrong one would stop an ACE from working, so OpenCreator looks inside the
+file and refuses it.
+
+!!! note "New for the ACE Pro"
+    Flashing an ACE Pro from the printer hasn't been tried on many units yet.
+    Tell us how it goes on the [Discord](https://discord.gg/RsdkqDtfww).
 
 To go back, flash Anycubic's own firmware the same way. OpenCubic keeps it in
 [`originalFirmware`](https://github.com/Jupsi/OpenCubic/tree/main/originalFirmware).
-A Kobra S1 `.swu` update package works too: the updater takes the ACE firmware
-out of it.
+For an ACE 2 Pro, a Kobra S1 `.swu` update package works too: the updater takes
+the ACE firmware out of it.
 
 1. Run `AFC_ACE_FLASH UNIT=ACE_1`. It creates an `ace_firmware` folder next to
-   `printer.cfg`; upload your `.bin` or `.swu` into it from Fluidd or Mainsail.
+   `printer.cfg`; upload your file into it from Fluidd or Mainsail.
    Running it again lists what's there.
 2. Optional: `AFC_ACE_FLASH UNIT=ACE_1 FILE=ACE2_V1.0.7_20261103.bin DRY_RUN=1`, with
    your file's name, reads the unit's current version and checks the file without writing anything.
 3. `AFC_ACE_FLASH UNIT=ACE_1 FILE=ACE2_V1.0.7_20261103.bin` flashes it. It
    takes about a minute, with progress in the console. AFC lets go of the ACE meanwhile, so
    don't print or restart Klipper.
-4. When the console says so, switch the ACE off, then on again. It only runs
-   the new firmware after a power cycle. AFC reconnects by itself once it's
-   back; the `ACE device info` line in the AFC log shows the version it runs.
+4. An ACE Pro restarts into the new firmware by itself. Switch an **ACE 2 Pro**
+   off, then on again when the console says so: it only runs the new firmware
+   after that. AFC reconnects by itself; the `ACE device info` line in the AFC
+   log shows the version it runs.
 
-It won't run during a print or a pause. It skips a flash when the unit already
-reports the `VERSION=` you give (default `1.0.0`); add `FORCE=1` to flash
-anyway, for example after an interrupted flash. An interrupted flash leaves the
-ACE in its loader, from which it can be flashed again: power cycle it and run
-the same command with `FORCE=1`. If AFC never found the unit, give its port
-with `PORT=/dev/ttyACM0`. Keep a copy of the stock firmware before you start.
+It won't run during a print or a pause. If AFC never found the unit, give its
+port with `PORT=/dev/ttyACM0`. Keep a copy of the stock firmware before you start.
+
+If it's interrupted:
+
+- **ACE Pro:** it checks the whole file before it replaces anything, so until
+  then it keeps the firmware it had. Switch it off and on, and run the same
+  command again.
+- **ACE 2 Pro:** it stays in its loader, from which it can be flashed again.
+  Power cycle it and run the same command with `FORCE=1`. Without `FORCE=1` it
+  skips a flash when the unit already reports the `VERSION=` you give (default
+  `1.0.0`).
 
 The related material and raw-tag commands are listed in
 [Commands](commands.md). If the flash is interrupted or the unit disappears,

@@ -29,7 +29,7 @@ single ACE you can leave it out.
 | `AFC_ACE_FEED_TEST [SLOT=<n>] [LENGTH=100] [START=10] [END=250] [STEP=20]` | Feeds at a range of speeds to see whether the speed setting changes the feed rate. Moves filament. |
 | `AFC_ACE_RFID_DUMP [SLOT=<n>] [LANE=<lane>]` | The full raw tag read for a slot. |
 | `AFC_ACE_CMD METHOD=<method> [PARAMS=...]` | Send a raw ACE protocol command and print the reply, for example `METHOD=get_status`. For debugging only. |
-| `AFC_ACE_FLASH [FILE=<file>]` | Flash ACE 2 Pro firmware; without `FILE` it lists the firmware you've uploaded. See [Flashing ACE 2 Pro firmware](tags-and-firmware.md#flashing-ace-2-pro-firmware). |
+| `AFC_ACE_FLASH [FILE=<file>]` | Flash ACE Pro or ACE 2 Pro firmware; without `FILE` it lists the firmware you've uploaded. See [Flashing ACE firmware](tags-and-firmware.md#flashing-ace-firmware). |
 
 ## Normal AFC commands
 

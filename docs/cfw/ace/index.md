@@ -20,7 +20,7 @@ stops.
 | [Drying](drying.md) | The dryer, spool rotation, and the ACE's temperature and humidity on the dashboard |
 | [Multiplexing](multiplexing.md) | Several ACE slots feeding one head, with the filament swapped on a tool change |
 | [Several ACEs](several.md) | Two or more ACEs on one printer, also an ACE Pro and an ACE 2 Pro together |
-| [Spool tags and firmware](tags-and-firmware.md) | NFC spool tags, and flashing ACE 2 Pro firmware from the printer |
+| [Spool tags and firmware](tags-and-firmware.md) | NFC spool tags, and flashing ACE firmware from the printer |
 | [Troubleshooting](troubleshooting.md) | Running without the ACE, common messages, and what to send for support |
 
 ## Turning it on
