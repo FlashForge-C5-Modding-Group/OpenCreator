@@ -26,7 +26,8 @@ twice, so that tool extrudes about double.
 | UART transmit (`tx_pin`) | `eboard:PB10` |
 | `uart_address` | 0 |
 | Step / direction / enable | `eboard:PB14` / `eboard:PB15` / `eboard:PB12` |
-| `run_current`, `hold_current` | 0.70 A (approximates stock) |
+| `run_current` | 0.70 A (approximates stock) |
+| `hold_current` | 0.55 A, a few seconds after the last move |
 | `sense_resistor` | 0.110 ohm (verified working) |
 
 The eBoard uses USART3 for this driver. The host's Creator 5 UART transport

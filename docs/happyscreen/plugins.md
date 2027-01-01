@@ -236,6 +236,7 @@ with `printer.call`.
   `resume`, `cancel`, `layers`, `clock`, `hourglass`, `speed`, `flow`, `tune`, `console`, `switches`, `screen`, `info`,
   `refresh`, `egg`, `infinity`, `load`, `unload`, `power`, `sd`.
 - `ui.width`, `ui.height` and `ui.tall` describe the screen. Pages scroll and fit any size by themselves.
+- `ui.on_screen(fn)` calls `fn(state)` when the screen [turns off or on](#when-the-screen-turns-off).
 - `ui.notify("text")` puts a message under the bell, `ui.notify("text", true)` an error.
 
 ### The whole screen
@@ -247,6 +248,20 @@ local page = ui.page {title = "Game", full = true}
 A page with `full` has no header and no margins. All that's left of HappyScreen is a small × in the top left corner,
 which closes it, so keep your own buttons away from there. It's meant for a [stage](#games-and-animations) or an
 [app](#python-and-native-apps), which then get all of the screen. HappyScreen has had this since API 2.
+
+### When the screen turns off
+
+```lua
+ui.on_screen(function(state)
+  if state == "sleep" then
+    printer.gcode("SET_LED LED=chamber_led WHITE=0")
+  end
+end)
+```
+
+`state` is `"screensaver"` when the screensaver comes on, `"sleep"` when the display turns off and `"awake"` when it's
+back on. `ui.screen` is the state right now. Plugins keep running while the screen sleeps. This needs HappyScreen
+0.10.4: if your plugin should also run on older ones, check `if ui.on_screen then` first.
 
 ### Bind a value
 
@@ -398,6 +413,8 @@ for event in app:
 - **With `palette = true`** each pixel is one byte, the number of a colour in `app.palette`: 256 of them, each
   `0xRRGGBB`. It's less to draw, and on a Creator 5 the graphics chip looks the colours up. HappyScreen before 0.9.3
   leaves it out: then `getattr(app, "palette", None)` is `None` and the pixels are as above.
+- **`app.screen`** is `"awake"`, `"screensaver"` or `"sleep"`. When it changes, an event `"screen"` comes
+  (HappyScreen 0.10.4).
 - **`app.show()`** puts it on the screen, `app.show((x, y, w, h))` only that part.
 - **`app.next(timeout)`** waits at most that many seconds and returns the next event or `None`, for an app that has
   something else to do.
@@ -407,7 +424,7 @@ for event in app:
 ### Native
 
 C and C++ apps need one file, [happyapp.h](https://github.com/FlashForge-C5-Modding-Group/HappyScreen/blob/main/adapters/happyapp.h).
-It has the same functions, with an example at its top. With `palette = true` use `app.numbers` and `app.palette`. Other languages can speak the
+It has the same functions, with an example at its top. `HAPPY_SCREEN` is the event for the screen turning off and on. With `palette = true` use `app.numbers` and `app.palette`. Other languages can speak the
 [few lines of JSON](https://github.com/FlashForge-C5-Modding-Group/HappyScreen/blob/main/docs/plugins.md) themselves.
 
 A native app has to be built for each kind of printer, statically linked. `ui.arch` says which one is needed:

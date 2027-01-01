@@ -123,6 +123,8 @@ flowchart TD
     with room: front, left, back, right. The plate counts as 257 x 260 mm
     (`bed_x_max`, `bed_y_max`). Without room on any side it's skipped with
     `KAMP purge skipped: no room 10mm away from the objects on any side.`
+    At its end it retracts 0.5 mm, moves away and pushes 0.3 mm back
+    (`purge_retract`, `purge_unretract`).
 11. Arm notower if the print asked for it, and arm power-loss recovery. The
     slicer's print moves follow.
 
