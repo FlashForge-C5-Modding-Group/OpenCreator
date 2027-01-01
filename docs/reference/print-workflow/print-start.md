@@ -112,14 +112,16 @@ flowchart TD
 8. With **purge_line_all_tools** on, draw the other tools' purge lines
    (below).
 9. Select the job's initial tool. Apply its automatic nozzle Z, verify that a
-   safe nozzle Z is available, and smart park (KAMP's `SMART_PARK`, 5 mm above
-   the bed). The print's other tools are set to their slicer idle temperature
+   safe nozzle Z is available, and park 5 mm above the
+   start of the purge line, or without one 5 mm above where the print begins
+   (KAMP's `SMART_PARK`). The print's other tools are set to their slicer idle temperature
    (`IDLE<n>`), or 100 °C if it has none, two at a time. Then wait for the
    print tool's temperature and verify the nozzle Z once more.
 10. If the purge line is enabled, draw KAMP's purge line (`LINE_PURGE`). It
-    goes 10 mm from the printed objects (`purge_margin` in
-    `KAMP_Settings.cfg`), on the first side with room: front, left, back,
-    right. Without room on any side it's skipped with
+    goes 10 mm from everything the first layer prints, brims, supports and
+    skirts included (`purge_margin` in `KAMP_Settings.cfg`), on the first side
+    with room: front, left, back, right. The plate counts as 257 x 260 mm
+    (`bed_x_max`, `bed_y_max`). Without room on any side it's skipped with
     `KAMP purge skipped: no room 10mm away from the objects on any side.`
 11. Arm notower if the print asked for it, and arm power-loss recovery. The
     slicer's print moves follow.

@@ -66,11 +66,14 @@ and touchscreen again. See [Update available](../installer/walkthrough.md#update
 
 ## After updating
 
-When an update needs a restart, a **Restart needed** dialog opens in Fluidd,
+Few updates need the whole printer to restart. When one does, a **Restart needed** dialog opens in Fluidd,
 Mainsail and on the touchscreen, with a button that does it. It waits for a
 print to finish. If you close it, a warning stays in Fluidd, Mainsail and under
 the bell in HappyScreen until it's done. New firmware for the printer's boards
 needs the power switch instead, and the dialog says so.
+
+For new configs or Klipper code there is only a line in the console: restart
+Klipper when you want to use them.
 
 Then check the release notes for calibration or other one-off steps. Do not power off while new MCU
 firmware is being flashed. If the update leaves the printer unable to start
