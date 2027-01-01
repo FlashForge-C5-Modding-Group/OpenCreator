@@ -19,6 +19,7 @@ stops.
 | [Commands](commands.md) | The `AFC_ACE_*` commands and the AFC commands that work with an ACE |
 | [Drying](drying.md) | The dryer, spool rotation, and the ACE's temperature and humidity on the dashboard |
 | [Multiplexing](multiplexing.md) | Several ACE slots feeding one head, with the filament swapped on a tool change |
+| [Several ACEs](several.md) | Two or more ACEs on one printer, also an ACE Pro and an ACE 2 Pro together |
 | [Spool tags and firmware](tags-and-firmware.md) | NFC spool tags, and flashing ACE 2 Pro firmware from the printer |
 | [Troubleshooting](troubleshooting.md) | Running without the ACE, common messages, and what to send for support |
 
@@ -40,7 +41,7 @@ or Mainsail and restart Klipper to apply. Updates keep the values you change.
 
 Both files are the same apart from the unit type (`AFC_ACE` or `AFC_ACE2`)
 and the temperature sensor's `afc_type` (`ACE` or `ACE2`). Include only one of
-them. `ace-macros.cfg` is included by them and is not meant to be included on
+them, also with an ACE of each kind (see [Several ACEs](several.md)). `ace-macros.cfg` is included by them and is not meant to be included on
 its own.
 
 With no ACE line uncommented, the heads run as AFC standalone lanes

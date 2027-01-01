@@ -30,7 +30,10 @@ multiplex: True
 heads: 0, 0, 1, -
 ```
 
-The unit makes the lanes and hubs for those slots. Each head keeps its own
+The unit makes the lanes and hubs for those slots. A slot that already has an
+`[AFC_lane]` keeps it, and its `heads` entry does nothing: to feed several slots
+of a shipped config into one head, first delete their `[AFC_lane lane…]`
+sections from `ace/ace-pro.cfg` or `ace/ace-2-pro.cfg`. Each head keeps its own
 number for its first slot, and every other slot counts up from T4, so one ACE
 with all four slots into T0's head gives T0, T4, T5 and T6. In the slicer, each
 slot is a filament by its T number; pass the flush with

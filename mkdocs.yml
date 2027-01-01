@@ -212,6 +212,7 @@ nav:
       - Commands: cfw/ace/commands.md
       - Drying: cfw/ace/drying.md
       - Multiplexing: cfw/ace/multiplexing.md
+      - Several ACEs: cfw/ace/several.md
       - Spool tags and firmware: cfw/ace/tags-and-firmware.md
       - Troubleshooting: cfw/ace/troubleshooting.md
     - OpenCreator Legacy: legacy/index.md

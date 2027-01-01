@@ -25,8 +25,9 @@ The table gives the module's default. Where OpenCreator's `ace-pro.cfg` and
 
 | Option | Default | What it does |
 | --- | --- | --- |
-| `serial_port` | | `auto` finds the ACE on USB, or give the device path. With `auto`, an ACE 2 Pro is any CH34x serial device (USB vendor `1a86`) and an ACE Pro is an `ANYCUBIC` device link. |
-| `ace_index` | 1 | Which ACE this is, when there is more than one. |
+| `serial_port` | | `auto` finds the ACE on USB, or give the device path. With `auto`, an ACE 2 Pro is any CH34x serial device (USB vendor `1a86`) and an ACE Pro is an `ANYCUBIC` device link. An ACE 2 Pro that isn't on USB is also looked for on the [VDS port](vds-port.md). |
+| `ace_index` | 1 | Which ACE this is, when there is more than one. ACE Pros and ACE 2 Pros are counted apart. See [Several ACEs](several.md). |
+| `ace_uid` | | ACE 2 only: bind this unit to one box, whatever port it's on. See [Several ACEs](several.md#which-ace-is-which). |
 | `mode` | `combined` | `direct`: each slot feeds its own head (the Creator 5 setup). `combined`: slots share a hub. |
 | `feed_speed` / `retract_speed` | 100 | Feed and wind-back speed in mm/s. Capped at `max_feed_speed`. |
 | `max_feed_speed` | 100 | Upper limit for the speeds above. Stock ACE firmware refuses feeds faster than 100; raise it only on firmware that allows more. |

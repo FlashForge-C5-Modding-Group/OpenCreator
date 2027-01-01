@@ -12,6 +12,8 @@ into the printer:
 ssh opencreator@<printer IP>
 ```
 
+On Windows, run it in Windows Terminal; nothing extra has to be installed.
+
 Its default password is `FlashForge2026`. The installer's log shows it too
 (the *Root login added* line): tap **Log** on the installer, or open
 `opencreator/backups/opencreator-installer.log` on the USB drive.
@@ -58,8 +60,9 @@ instead.
 
 - Only interactive logins get it. SFTP, `scp` and `ssh <printer> <command>`
   aren't affected, so scripts and file transfers work as before.
-- The logo needs a UTF-8 terminal. Windows Terminal, PuTTY and the macOS and
-  Linux terminals all use UTF-8 by default.
+- The logo needs a terminal that can show Unicode symbols. Windows Terminal and the
+  macOS and Linux terminals do. We don't recommend PuTTY: some of the symbols are
+  missing there.
 - With bash, your own `~/.bashrc` can still set a different prompt.
 - Rolling back to stock removes it. It also turns itself off if FlashForge's
   firmware is put back any other way, such as a FlashForge update.

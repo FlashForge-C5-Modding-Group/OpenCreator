@@ -246,10 +246,19 @@ Check for shorts and make sure both **Open** contacts are isolated.
 ## Configuration
 
 The [FlashForge VDS dryer](../../reference/printer-features/other-features.md#filament-dryer-vds)
-uses the same port. Leave its include disabled. When
-[turning on the ACE 2 Pro](index.md#turning-it-on), set
-[`serial_port`](configuration.md#the-unit) to `/dev/ttyS3` in
-`ace/ace-2-pro.cfg` before restarting Klipper.
+uses the same port. Leave its include disabled, then
+[turn on the ACE 2 Pro](index.md#turning-it-on) and restart Klipper.
+
+With `serial_port: auto`, as shipped, Klipper looks on USB first. If the ACE 2 Pro
+isn't there, it asks for one on this port. `AFC.log` then says
+`ACE2 autodetect: /dev/ttyS3 (VDS port)`.
+
+- **Nothing found:** set [`serial_port`](configuration.md#the-unit) to
+  `/dev/ttyS3` in `ace/ace-2-pro.cfg`. Older versions of Klipper always need this.
+- **The port isn't asked** while the VDS dryer is turned on, or when Klipper runs on
+  an SBC.
+- **With another ACE 2 Pro on USB,** this one is numbered after it: `ace_index: 2`.
+  See [Several ACEs](several.md).
 
 ## Tested setup
 

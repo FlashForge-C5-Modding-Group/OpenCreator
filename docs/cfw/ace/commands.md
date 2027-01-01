@@ -5,7 +5,8 @@ description: ACE-specific AFC commands for status, calibration, feeding, materia
 
 # Commands
 
-All of these commands take `UNIT=ACE_1` (your unit's name).
+With more than one ACE, all of these commands need `UNIT=ACE_1` (the unit's name). With a
+single ACE you can leave it out.
 
 | Command | What it does |
 | --- | --- |
