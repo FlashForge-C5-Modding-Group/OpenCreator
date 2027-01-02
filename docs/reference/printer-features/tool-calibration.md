@@ -76,6 +76,26 @@ For example `C5_CALIBRATE_OFFSETS TOOL=ALL BUILDPLATE_REMOVED=1`.
 | `XY-only calibration needs scan_height or SCAN_Z=<height>` | Give `SCAN_Z`, or use `Z=1`. |
 | `TOOL=ALL always calibrates the levelboard reference` / `TOOL=ALL requires automatic Z probing (Z=1)` | Leave out `LEVELBOARD=0` and `Z=0` for all tools. |
 
+### Nozzle temperatures
+
+!!! note "Testing"
+    New, and not tried on a real printer yet. Check your first layer afterwards.
+
+`C5_CALIBRATE_NOZZLE_TEMPS` measures how far each nozzle grows from 120 to 190
+and 250 °C, in place of the factory's one value for every printer (0.045 mm for
+100 °C). Without parameters it asks which heads. **Unload the filament**, clean
+the nozzles and take the build plate out first: hot plastic would end up on the
+levelboard. It stops if a head still has filament. Between measurements the head
+heats and cools over the purge bucket.
+
+It takes the same `TOOL`, `SAVE` and `BUILDPLATE_REMOVED` as above, and `TEMPS`,
+such as `TEMPS=200,240`. Heights that aren't those of metal growing with heat
+aren't used.
+
+`C5_NOZZLE_TEMPS` shows what was measured, and `C5_NOZZLE_TEMPS CLEAR=1` goes
+back to the factory's value. Calibrating the offsets again keeps it. The
+temperatures are `offset_calibration_nozzle_temps` in `[creator5_toolchanger]`.
+
 ## Baby stepping
 
 Baby stepping a tool's Z offset during a print, from Fluidd's or Mainsail's
