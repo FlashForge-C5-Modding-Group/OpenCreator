@@ -12,7 +12,8 @@ back, it offers to go on from where it was. It's on for every print, and there's
 
 ## What happens
 
-1. **While it prints**, the printer saves its state every 10 seconds, from the first layer on.
+1. **While it prints**, the printer saves its state every 10 seconds and soon after each new layer, from the first
+   layer on.
 2. **When the power is back**, it heats the bed to the print's temperature again by itself, so the part stays stuck
    down. That goes on until you decide, also if you're only home hours later.
 3. **It asks you**, on the touchscreen and in Fluidd or Mainsail:
@@ -32,11 +33,22 @@ It never starts by itself: something could have fallen onto the bed meanwhile. C
 - **It comes back past the docks**, the same way as after a tool change, so it doesn't run into a parked tool.
 - **Everything is as it was:** the tool, all temperatures, the bed mesh, fan, speed and flow, the layer count, print
   time and estimates, and the notower purge settings.
+- **It never skips a piece.** Klipper plans up to seconds ahead of the nozzle, so a save only counts once the nozzle has
+  got there. What was printed after it is printed again.
+- **Another power cut while it resumes** doesn't lose the print: the save is kept until the next one replaces it.
 - **The hotends heat two at a time**, so the power supply isn't overloaded.
+
+## Does it wear out the storage?
+
+Hardly. A save rewrites one small block in a file that keeps its size and place, about 7 KB with everything the file
+system adds. That's around 2 to 5 MB for an hour of printing. Until January 2027 each save made a new file, which wrote 103 KB,
+or 37 MB an hour. Two copies take turns, so a power cut in the middle of a save leaves the one before it.
 
 ## What it can't do
 
-- Up to 10 seconds of the print are printed twice, because that's how often it saves. You may see a small mark there.
+- The last seconds before the power cut are printed twice, usually up to 13. You may see a small mark there.
+- If the power goes in the middle of a hop between two lines, or right after a layer change, the rest of the print can sit
+  that bit too high, and the seam is weaker there.
 - If the power is off long enough for the bed to cool down, the part can come loose. Check it before you resume.
 - Don't move the bed by hand and don't start another print before you've decided. A new print replaces the saved one.
 - The file has to be unchanged. If it was deleted or uploaded again with another size, it can't go on.
